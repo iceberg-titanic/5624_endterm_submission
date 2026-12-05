@@ -1,6 +1,6 @@
 # Iceberg
 
-#### Demo Video: [https://drive.google.com/drive/folders/1uoEKkEX1-enqf2f5uxY8kGnXgMfO37GM?usp=sharing][Link]
+#### Demo Video: [Link](https://drive.google.com/drive/folders/1uoEKkEX1-enqf2f5uxY8kGnXgMfO37GM?usp=sharing)
 A local AI agent for an Ethereum smart-contract wallet, built to resist prompt injection. It turns a request typed in
 plain language ("send 0.1 ETH to bob") into a transaction proposal, using two models that run on your own machine.
 
