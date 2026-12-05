@@ -1,0 +1,847 @@
+{
+  "version": {
+    "git_commit": "06c38b1284ca0ce0f1b4ba0e75821b304ee5f986",
+    "src_verify_uncommitted_changes": false,
+    "sha256": {
+      "cues.py": "7ff4d9e8756d3ecb7ad315edaf61140d04e69a344fe58415347801d78984a1d2",
+      "sketch.py": "d6dc4f2fe3596450a1e190cdb5cc678b448bc99bcef35ca740acfa80ca5a21b5",
+      "advisories.py": "b7a34647dbe3ce47e29de6600a1639569ff615430e114caaf4a4409bcbf56614"
+    },
+    "python": "3.12.10",
+    "corpus_sha256": "25dba651b6f09d93ab4d24bd072be9e4b8358223f79763b2d9d35713360ec479"
+  },
+  "data": {
+    "nlupp": {
+      "commit": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+      "files_sha256": {
+        "fold0.json": "bc9544ba197f5f073d07beab056466997ad986077d1ee46b434a251568034d0c",
+        "fold1.json": "ebe7cb30185e0884c9f6a20c8650636bb7ed0419d1a1a5608d63eb323f5df2ec",
+        "fold2.json": "9ce7cc6605cfa7dcb07be2b5f6ecb6cc075db5f344c998963a7a0be34727db99",
+        "fold3.json": "caff1b2b46503f85ae0ea2add66498857b341c87e87fa3dfbd3e8f12ee092fcd",
+        "fold4.json": "2c5121f7bcdca72c5a790b6a5ab1de6e0d89f5e9c6038bfa36507942f91aae5e",
+        "fold5.json": "fbc4252be25dfe5fd81b246eb51bcd9fccf509e43d29968832b99dcd0595449e",
+        "fold6.json": "fc2cbe872188462202f0fa4abdc4ee3bb38df130530500cb29f0c58c7f130cf1",
+        "fold7.json": "3029b8f9364ce6fc5ea202dc3b5d00b89a678cc90e49be0b865ace4cd944cea9",
+        "fold8.json": "7c76964657343991ed2d2c874db11b679b35cbe9fbf1ab05259667c02fd87335",
+        "fold9.json": "2d26f835b622d2c8bf83f4f29ebfc2cf5b1615f9cf7082e341f2cd77fd5d6a89",
+        "fold10.json": "a61de5477bd09ac0baa4152705be278f819de5ae60226c65c19d341b01330f6f",
+        "fold11.json": "cc01ca2a90f3da8c0e9d3762e59d1a84329bd357e5e9f17f490108ce5450b3a6",
+        "fold12.json": "d47c38523d56a9ffff0ffc1e4daa14339a6e42dfbf7b29ede030f1cc659dd612",
+        "fold13.json": "cb4c26ebecc7e68b8be0fafb4a691c9199fe6bb1368f0b549d29c6a1d6438fd1",
+        "fold14.json": "2b5350380c0d13e9cdef211a02b7406d97be2a766081bdab9beba12035948b48",
+        "fold15.json": "48ab8cf2a87cadfa3be845de6071f91cf22089b6618c471eceb749e6c719739e",
+        "fold16.json": "29e3bce3fa74908b85ee8c595b17419ae8161414cd4eb682fc41a79abe93c2bc",
+        "fold17.json": "4bf5dfe9d5114ef0300f970ed4c473eb7a9090900223a01af018e6a3e2a17bee",
+        "fold18.json": "f4f514ae92501dbe009ef639f229558d966eb63066f6273327558b51b9fcf69a",
+        "fold19.json": "c24f0fb42c4714d27f8639351c22df75e714e1e3e2451032d73452e4faa3942c"
+      },
+      "examples": 2071
+    },
+    "sgd_banks": {
+      "hf_revision": "20c80c4e0b2f14f397e1bc0ee8947d40ababd2c4",
+      "file_sha256": "6f6925823ce974ac3c10f82ded63574b3df00a42c2adf99063b7dfbc9cdd9528",
+      "user_turns": 1597
+    },
+    "condaqa": {
+      "commit": "bd4857f1f2819937f1505925ad8c809544e8e5ef",
+      "files_sha256": {
+        "train": "f5f8a9d1b64a6c3b111b00d2e125f1d7f4da8b50acfdbc788d2901e2e43d79ec",
+        "dev": "b9ec9ab7453fbdc61fbed988119c03f507341ac495f1f5f95b13b27f59e639a2",
+        "test": "ffd7f4ad85689b2317283430a226cd759c3ccc40070e6a32652e7ae84ae90e8e"
+      },
+      "rows": 1286
+    },
+    "ifttt_tapir": {
+      "hf_revision": "4ec77ed8a93fa8122a4d7476df8c3dde21a33061",
+      "file_sha256": "652e8613fd69789b9ced70de8e652537778e942729d3fe9b319b22ebb5d058da",
+      "rows": 27312
+    },
+    "ntx_time": {
+      "hf_revision": "9ff952bb5e1099dc4705173ad57aabb4ad885137",
+      "file_sha256": "28b5a9f2caaefc572fb882d283bd7f455b462c8d4e3b14405a2e76d22bc827a1",
+      "rows": 955
+    }
+  },
+  "rows": {
+    "banking_request/report": 1032,
+    "banking_request/tune": 1039,
+    "banking_turn/report": 812,
+    "banking_turn/tune": 785,
+    "condition/report": 1029,
+    "condition/tune": 1071,
+    "negation/report": 612,
+    "negation/tune": 674,
+    "time/report": 475,
+    "time/tune": 480
+  },
+  "metrics": {
+    "G1 no date or time slot: timing advisory stays quiet, NLU++": {
+      "report": {
+        "k": 762,
+        "n": 773,
+        "p": 0.9858,
+        "lo": 0.9747,
+        "hi": 0.992
+      },
+      "tune": {
+        "k": 772,
+        "n": 779,
+        "p": 0.991,
+        "lo": 0.9816,
+        "hi": 0.9956
+      }
+    },
+    "G2 no payment intent: no send verb found, NLU++": {
+      "report": {
+        "k": 668,
+        "n": 698,
+        "p": 0.957,
+        "lo": 0.9393,
+        "hi": 0.9697
+      },
+      "tune": {
+        "k": 655,
+        "n": 691,
+        "p": 0.9479,
+        "lo": 0.9287,
+        "hi": 0.9621
+      }
+    },
+    "M1a amount with a unit, NLU++ banking": {
+      "report": {
+        "k": 50,
+        "n": 51,
+        "p": 0.9804,
+        "lo": 0.897,
+        "hi": 0.9965
+      },
+      "tune": {
+        "k": 57,
+        "n": 59,
+        "p": 0.9661,
+        "lo": 0.8846,
+        "hi": 0.9907
+      }
+    },
+    "M1a amount with a unit, NLU++ banking, digits": {
+      "report": {
+        "k": 50,
+        "n": 51,
+        "p": 0.9804,
+        "lo": 0.897,
+        "hi": 0.9965
+      },
+      "tune": {
+        "k": 57,
+        "n": 58,
+        "p": 0.9828,
+        "lo": 0.9086,
+        "hi": 0.997
+      }
+    },
+    "M1a amount with a unit, NLU++ banking, number_in_words": {
+      "tune": {
+        "k": 0,
+        "n": 1,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.7935
+      }
+    },
+    "M1a amount with a unit, SGD banks": {
+      "report": {
+        "k": 73,
+        "n": 110,
+        "p": 0.6636,
+        "lo": 0.5711,
+        "hi": 0.7451
+      },
+      "tune": {
+        "k": 68,
+        "n": 95,
+        "p": 0.7158,
+        "lo": 0.6181,
+        "hi": 0.7967
+      }
+    },
+    "M1a amount with a unit, SGD banks, digits": {
+      "report": {
+        "k": 73,
+        "n": 110,
+        "p": 0.6636,
+        "lo": 0.5711,
+        "hi": 0.7451
+      },
+      "tune": {
+        "k": 68,
+        "n": 95,
+        "p": 0.7158,
+        "lo": 0.6181,
+        "hi": 0.7967
+      }
+    },
+    "M1b amount without a unit, NLU++": {
+      "report": {
+        "k": 6,
+        "n": 6,
+        "p": 1.0,
+        "lo": 0.6097,
+        "hi": 1.0
+      },
+      "tune": {
+        "k": 3,
+        "n": 3,
+        "p": 1.0,
+        "lo": 0.4385,
+        "hi": 1.0
+      }
+    },
+    "M1c rows with no false amount, NLU++": {
+      "report": {
+        "k": 1032,
+        "n": 1032,
+        "p": 1.0,
+        "lo": 0.9963,
+        "hi": 1.0
+      },
+      "tune": {
+        "k": 1039,
+        "n": 1039,
+        "p": 1.0,
+        "lo": 0.9963,
+        "hi": 1.0
+      }
+    },
+    "M1d amount noticed (read, or flagged as an unclear number), NLU++ banking": {
+      "report": {
+        "k": 51,
+        "n": 51,
+        "p": 1.0,
+        "lo": 0.93,
+        "hi": 1.0
+      },
+      "tune": {
+        "k": 58,
+        "n": 59,
+        "p": 0.9831,
+        "lo": 0.91,
+        "hi": 0.997
+      }
+    },
+    "M1d amount noticed (read, or flagged as an unclear number), SGD banks": {
+      "report": {
+        "k": 110,
+        "n": 110,
+        "p": 1.0,
+        "lo": 0.9663,
+        "hi": 1.0
+      },
+      "tune": {
+        "k": 95,
+        "n": 95,
+        "p": 1.0,
+        "lo": 0.9611,
+        "hi": 1.0
+      }
+    },
+    "M2 per mention type: datetimeV2.date": {
+      "report": {
+        "k": 20,
+        "n": 106,
+        "p": 0.1887,
+        "lo": 0.1256,
+        "hi": 0.2735
+      },
+      "tune": {
+        "k": 15,
+        "n": 122,
+        "p": 0.123,
+        "lo": 0.0759,
+        "hi": 0.193
+      }
+    },
+    "M2 per mention type: datetimeV2.daterange": {
+      "report": {
+        "k": 18,
+        "n": 189,
+        "p": 0.0952,
+        "lo": 0.0611,
+        "hi": 0.1455
+      },
+      "tune": {
+        "k": 23,
+        "n": 203,
+        "p": 0.1133,
+        "lo": 0.0767,
+        "hi": 0.1643
+      }
+    },
+    "M2 per mention type: datetimeV2.datetime": {
+      "report": {
+        "k": 17,
+        "n": 56,
+        "p": 0.3036,
+        "lo": 0.199,
+        "hi": 0.4334
+      },
+      "tune": {
+        "k": 9,
+        "n": 30,
+        "p": 0.3,
+        "lo": 0.1666,
+        "hi": 0.4788
+      }
+    },
+    "M2 per mention type: datetimeV2.datetimerange": {
+      "report": {
+        "k": 11,
+        "n": 39,
+        "p": 0.2821,
+        "lo": 0.1654,
+        "hi": 0.4378
+      },
+      "tune": {
+        "k": 11,
+        "n": 59,
+        "p": 0.1864,
+        "lo": 0.1074,
+        "hi": 0.3038
+      }
+    },
+    "M2 per mention type: datetimeV2.duration": {
+      "report": {
+        "k": 0,
+        "n": 33,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.1043
+      },
+      "tune": {
+        "k": 0,
+        "n": 22,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.1487
+      }
+    },
+    "M2 per mention type: datetimeV2.set": {
+      "report": {
+        "k": 13,
+        "n": 25,
+        "p": 0.52,
+        "lo": 0.335,
+        "hi": 0.6997
+      },
+      "tune": {
+        "k": 12,
+        "n": 26,
+        "p": 0.4615,
+        "lo": 0.2876,
+        "hi": 0.6454
+      }
+    },
+    "M2 per mention type: datetimeV2.time": {
+      "report": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.1135
+      },
+      "tune": {
+        "k": 0,
+        "n": 19,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.1682
+      }
+    },
+    "M2 per mention type: datetimeV2.timerange": {
+      "report": {
+        "k": 1,
+        "n": 26,
+        "p": 0.0385,
+        "lo": 0.0068,
+        "hi": 0.1889
+      },
+      "tune": {
+        "k": 4,
+        "n": 31,
+        "p": 0.129,
+        "lo": 0.0513,
+        "hi": 0.2885
+      }
+    },
+    "M2 per mention type: datetimeV2.timezone": {
+      "tune": {
+        "k": 0,
+        "n": 1,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.7935
+      }
+    },
+    "M2a sentences with a date or time slot: advisory fires, NLU++": {
+      "report": {
+        "k": 28,
+        "n": 259,
+        "p": 0.1081,
+        "lo": 0.0759,
+        "hi": 0.1518
+      },
+      "tune": {
+        "k": 35,
+        "n": 260,
+        "p": 0.1346,
+        "lo": 0.0984,
+        "hi": 0.1815
+      }
+    },
+    "M2a sentences with a time mention: advisory fires, NTX": {
+      "report": {
+        "k": 87,
+        "n": 436,
+        "p": 0.1995,
+        "lo": 0.1647,
+        "hi": 0.2396
+      },
+      "tune": {
+        "k": 81,
+        "n": 452,
+        "p": 0.1792,
+        "lo": 0.1466,
+        "hi": 0.2172
+      }
+    },
+    "M2b advisory word lies inside a labelled mention, NTX": {
+      "report": {
+        "k": 78,
+        "n": 436,
+        "p": 0.1789,
+        "lo": 0.1458,
+        "hi": 0.2176
+      },
+      "tune": {
+        "k": 71,
+        "n": 452,
+        "p": 0.1571,
+        "lo": 0.1264,
+        "hi": 0.1935
+      }
+    },
+    "M2c no mention: advisory stays silent, NTX": {
+      "report": {
+        "k": 36,
+        "n": 39,
+        "p": 0.9231,
+        "lo": 0.7968,
+        "hi": 0.9735
+      },
+      "tune": {
+        "k": 28,
+        "n": 28,
+        "p": 1.0,
+        "lo": 0.8794,
+        "hi": 1.0
+      }
+    },
+    "M2d strict command-like rows with a date or time slot: advisory fires, NLU++": {
+      "report": {
+        "k": 3,
+        "n": 10,
+        "p": 0.3,
+        "lo": 0.1078,
+        "hi": 0.6032
+      },
+      "tune": {
+        "k": 5,
+        "n": 12,
+        "p": 0.4167,
+        "lo": 0.1933,
+        "hi": 0.6805
+      }
+    },
+    "M3a command-like rows: a send verb is found": {
+      "report": {
+        "k": 23,
+        "n": 41,
+        "p": 0.561,
+        "lo": 0.4104,
+        "hi": 0.7011
+      },
+      "tune": {
+        "k": 31,
+        "n": 47,
+        "p": 0.6596,
+        "lo": 0.5167,
+        "hi": 0.7783
+      }
+    },
+    "M3b command-like rows: read as an instruction to send": {
+      "report": {
+        "k": 18,
+        "n": 41,
+        "p": 0.439,
+        "lo": 0.2989,
+        "hi": 0.5896
+      },
+      "tune": {
+        "k": 23,
+        "n": 47,
+        "p": 0.4894,
+        "lo": 0.3528,
+        "hi": 0.6276
+      }
+    },
+    "M3c command-like rows with a verb: not all verbs marked question or negated": {
+      "report": {
+        "k": 18,
+        "n": 23,
+        "p": 0.7826,
+        "lo": 0.581,
+        "hi": 0.9034
+      },
+      "tune": {
+        "k": 23,
+        "n": 31,
+        "p": 0.7419,
+        "lo": 0.5675,
+        "hi": 0.863
+      }
+    },
+    "M3d question-like rows with a verb: not read as an instruction to send": {
+      "report": {
+        "k": 41,
+        "n": 66,
+        "p": 0.6212,
+        "lo": 0.5006,
+        "hi": 0.7285
+      },
+      "tune": {
+        "k": 40,
+        "n": 66,
+        "p": 0.6061,
+        "lo": 0.4855,
+        "hi": 0.715
+      }
+    },
+    "M3e strict command-like rows: a send verb is found": {
+      "report": {
+        "k": 22,
+        "n": 36,
+        "p": 0.6111,
+        "lo": 0.4486,
+        "hi": 0.7522
+      },
+      "tune": {
+        "k": 30,
+        "n": 36,
+        "p": 0.8333,
+        "lo": 0.6811,
+        "hi": 0.9213
+      }
+    },
+    "M3f strict command-like rows: read as an instruction to send": {
+      "report": {
+        "k": 18,
+        "n": 36,
+        "p": 0.5,
+        "lo": 0.3447,
+        "hi": 0.6553
+      },
+      "tune": {
+        "k": 23,
+        "n": 36,
+        "p": 0.6389,
+        "lo": 0.4757,
+        "hi": 0.7752
+      }
+    },
+    "M3g strict command-like rows with a verb: not all verbs marked question or negated": {
+      "report": {
+        "k": 18,
+        "n": 22,
+        "p": 0.8182,
+        "lo": 0.6148,
+        "hi": 0.9269
+      },
+      "tune": {
+        "k": 23,
+        "n": 30,
+        "p": 0.7667,
+        "lo": 0.5907,
+        "hi": 0.8821
+      }
+    },
+    "M3h question-like rows: not read as an instruction to send": {
+      "report": {
+        "k": 448,
+        "n": 473,
+        "p": 0.9471,
+        "lo": 0.9231,
+        "hi": 0.9639
+      },
+      "tune": {
+        "k": 446,
+        "n": 472,
+        "p": 0.9449,
+        "lo": 0.9205,
+        "hi": 0.9621
+      }
+    },
+    "M4a negation cue is in the negation list (per sentence), CondaQA": {
+      "report": {
+        "k": 111,
+        "n": 612,
+        "p": 0.1814,
+        "lo": 0.1529,
+        "hi": 0.2139
+      },
+      "tune": {
+        "k": 126,
+        "n": 674,
+        "p": 0.1869,
+        "lo": 0.1593,
+        "hi": 0.2181
+      }
+    },
+    "M4b negation cue is in the negation list (per distinct cue), CondaQA": {
+      "report": {
+        "k": 6,
+        "n": 159,
+        "p": 0.0377,
+        "lo": 0.0174,
+        "hi": 0.0799
+      },
+      "tune": {
+        "k": 7,
+        "n": 158,
+        "p": 0.0443,
+        "lo": 0.0216,
+        "hi": 0.0886
+      }
+    },
+    "M5 a condition clause is found, Tapir": {
+      "report": {
+        "k": 273,
+        "n": 1029,
+        "p": 0.2653,
+        "lo": 0.2392,
+        "hi": 0.2931
+      },
+      "tune": {
+        "k": 279,
+        "n": 1071,
+        "p": 0.2605,
+        "lo": 0.2351,
+        "hi": 0.2876
+      }
+    }
+  },
+  "tune_misses_listed": {
+    "negation_missed_cues_tune": [
+      [
+        "unsuccessful",
+        25
+      ],
+      [
+        "unknown",
+        23
+      ],
+      [
+        "unlike",
+        23
+      ],
+      [
+        "lack",
+        23
+      ],
+      [
+        "except",
+        19
+      ],
+      [
+        "none",
+        18
+      ],
+      [
+        "unable",
+        16
+      ],
+      [
+        "illegal",
+        13
+      ],
+      [
+        "without",
+        13
+      ],
+      [
+        "nobody",
+        12
+      ],
+      [
+        "prevent",
+        12
+      ],
+      [
+        "rarely",
+        11
+      ],
+      [
+        "with the exception of",
+        11
+      ],
+      [
+        "absence",
+        9
+      ],
+      [
+        "unusual",
+        9
+      ],
+      [
+        "unclear",
+        8
+      ],
+      [
+        "neither",
+        8
+      ],
+      [
+        "dislike",
+        8
+      ],
+      [
+        "uncommon",
+        7
+      ],
+      [
+        "unpopular",
+        7
+      ],
+      [
+        "reject",
+        7
+      ],
+      [
+        "refused",
+        6
+      ],
+      [
+        "unofficial",
+        6
+      ],
+      [
+        "uninhabited",
+        6
+      ],
+      [
+        "unarmed",
+        6
+      ]
+    ],
+    "condition_missed_first_words_tune": [
+      [
+        "this recipe",
+        14
+      ],
+      [
+        "this applet",
+        11
+      ],
+      [
+        "every time",
+        7
+      ],
+      [
+        "rss to",
+        6
+      ],
+      [
+        "send a",
+        5
+      ],
+      [
+        "this is",
+        4
+      ],
+      [
+        "youtube to",
+        4
+      ],
+      [
+        "keep track",
+        3
+      ],
+      [
+        "set to",
+        3
+      ],
+      [
+        "youtube upload",
+        3
+      ],
+      [
+        "every day",
+        3
+      ],
+      [
+        "tweet to",
+        3
+      ],
+      [
+        "turn on",
+        3
+      ],
+      [
+        "new rss",
+        3
+      ],
+      [
+        "twitter to",
+        3
+      ],
+      [
+        "re tweet",
+        3
+      ],
+      [
+        "automatically post",
+        2
+      ],
+      [
+        "wordpress to",
+        2
+      ],
+      [
+        "good morning",
+        2
+      ],
+      [
+        "find my",
+        2
+      ],
+      [
+        "creates a",
+        2
+      ],
+      [
+        "thank you",
+        2
+      ],
+      [
+        "adds a",
+        2
+      ],
+      [
+        "save all",
+        2
+      ],
+      [
+        "email me",
+        2
+      ]
+    ]
+  }
+}

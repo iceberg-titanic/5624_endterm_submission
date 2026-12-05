@@ -1,0 +1,98 @@
+# Strict profile for Iceberg on Sepolia: no execution RPC at all, and every
+# transaction relayed from this crawler must carry a live local review.
+#
+# Run it from rpc-handler/ with the wallet's RPC URL pointing at rpc_listen_addr. The signer must
+# call crawler_prepareTransfer before it signs and submit those exact bytes; Iceberg's signer does
+# not do this yet, so without it every eth_sendRawTransaction is refused.
+#
+# Requirements: outbound UDP 30303/30304 (peer discovery), TCP 30303 (peers), and HTTPS to the
+# Beacon API (over Tor, below). Without UDP, list reachable peers in `bootnodes`.
+
+# Tor. Requests to the Beacon API and the peer lists (this profile has no
+# execution endpoints) go through the Tor client on this computer
+# (packaging/tor/torrc in Iceberg).
+# Names are resolved by the exit relay, and every wallet and endpoint gets its
+# own circuit. Ethereum peer traffic is NOT sent over Tor: peers see your IP.
+tor_enabled = true
+tor_socks_addr = "127.0.0.1:9150"
+tor_control_addr = "127.0.0.1:9151"
+# While Tor is unreachable or not bootstrapped, send these requests DIRECTLY,
+# so the endpoints see your IP. false: fail them instead. A request that only
+# times out over Tor is retried on a new circuit and never sent directly.
+tor_fallback_direct = true
+# How long requests wait for Tor at startup before the rule above applies. A
+# restart with saved Tor data bootstraps in about 4 s; a first run takes longer
+# and starts out direct.
+tor_startup_wait_secs = 6
+tor_first_connect_timeout_ms = 10000
+tor_keepalive_secs = 1800
+tor_for_beacon = true
+tor_for_discovery = true
+# No proof endpoints in this profile, so prewarming has nothing to open.
+tor_prewarm = false
+# Send your own transactions to peers through Tor, on sessions kept open for
+# that (each used once, with a fresh node key), so the peers that first
+# receive a transaction do not see your IP. With no session ready, or if all
+# fail, it goes out through the main node: peers then see your IP. Peers may
+# still link a transaction to you from your account lookups before it.
+# Strict mode: the review is checked again right before each session hands
+# the body to a peer, and the main-node fallback keeps its guarded relay.
+tor_broadcast = true
+tor_broadcast_sessions = 4
+# A peer gets this long to ask for an announced transaction; then it is sent
+# the transaction anyway.
+tor_broadcast_pull_timeout_ms = 10000
+
+# Web pages and extensions allowed to call the local RPC, by origin. Others get
+# HTTP 403, as do requests for a host name other than this computer's. Scripts
+# send no Origin and are not affected. The one below is MetaMask in Chrome and
+# Brave; Firefox gives every installation its own.
+rpc_allowed_origins = ["chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn"]
+
+chain = "sepolia"
+snap_enabled = true
+execution_rpc_enabled = false     # also removes state_rpc_url, proof_rpc_pool and provisional serving
+strict_review_enabled = true      # requires execution_rpc_enabled = false and guarded relay
+auto_complete_storage_slots = 2048
+auto_complete_after_misses = 4
+preload_contracts = []
+bootnodes = []                    # add enode:// URLs of peers you can reach over TCP
+discovery_list_url = "https://raw.githubusercontent.com/ethereum/discv4-dns-lists/master"
+# discovery_list_fallback_urls = ["https://<another copy of the repository>"]
+rpc_listen_addr = "127.0.0.1:8000"
+p2p_listen_addr = "0.0.0.0:30303"
+discv4_listen_addr = "0.0.0.0:30304"
+max_peers_outbound = 15
+max_peers_inbound = 10
+debug_logging = false
+
+# The approved PolicyWallet deployments strict mode may review (runtime code hash is pinned).
+strict_policy_wallets = []        # e.g. ["0x<your PolicyWallet>"]
+
+# Operations kept prepared ahead of any request, so a payment starts from verified local state.
+# `to` is the wallet and `recipient` the payee for a PolicyWallet payment; omit `recipient` for a plain transfer.
+# [[strict_watch]]
+# sender = "0x<session key address>"
+# to = "0x<your PolicyWallet>"
+# recipient = "0x<allowlisted recipient>"
+strict_watch = []
+
+watched_addresses = []
+bal_head_buffer = 32
+flat_state_budget_bytes = 1073741824
+beacon_api_url = "https://lodestar-sepolia.chainsafe.io"
+# beacon_api_fallback_urls = ["https://<second Beacon API>"]   # same light-client verification
+miss_jitter_ms_range = [0, 0]
+max_serving_lag_blocks = 2
+serving_lag_blocks = { reads = 2, nonce = 2, call = 2, estimate = 1 }
+catch_up_limit_blocks = 512
+audit_interval_secs = 300
+p2p_nat = "none"
+
+# Kept apart from the standard Iceberg profile's state.
+transaction_journal_path = ".state/iceberg-sepolia-strict/transactions.sqlite3"
+bal_store_path = ".state/iceberg-sepolia-strict/bal_state.sqlite3"
+layers_journal_path = ".state/iceberg-sepolia-strict/layers.journal"
+known_peers_path = ".state/iceberg-sepolia-strict/known_peers.json"
+good_peers_path = ".state/iceberg-sepolia-strict/good_peers.json"
+beacon_checkpoint_path = ".state/iceberg-sepolia-strict/beacon_checkpoint"

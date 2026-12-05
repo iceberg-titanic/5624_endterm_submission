@@ -1,0 +1,29 @@
+[package]
+name = "joint-tls"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Two-party joint TLS 1.2 handshake and record layer (spec section 7)"
+
+[dependencies]
+twopc = { path = "../twopc" }
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-memory-core = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+p256 = { version = "0.13", features = ["ecdh"] }
+rand = "0.10"
+rustls.workspace = true
+rustls-pemfile.workspace = true
+serio = "0.2"
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util = { version = "0.7", features = ["compat"] }
+webpki-roots.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88", features = ["test-utils"] }
+futures = "0.3"
+rcgen = "0.13"
+tokio-rustls.workspace = true

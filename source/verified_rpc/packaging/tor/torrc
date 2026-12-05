@@ -1,0 +1,34 @@
+# TUNABLE PARAMETERS: every setting of the Verified RPC demo's own Tor client.
+# Tor 0.4.8 or newer (the same verified Tor Expert Bundle as the app: packaging/tor/README.md).
+#
+# A separate Tor process from the core flow's (packaging/tor/torrc, 9150/9151) and the Cloud key
+# demo's (9050). It is started by the "Verified RPC · demo" page before this section's handler and
+# stopped with it, and by each background renewal for the length of that renewal
+# (packaging/checkpoint-renewal/). The ports must match tor_socks_addr and tor_control_addr in
+# config.verified.sepolia.toml, and TOR_SOCKS in src/iceberg_engine/vrpc.py.
+
+# Local only. IsolateSOCKSAuth (Tor's default, stated because the handler
+# depends on it) puts each SOCKS username and password on its own circuits.
+SocksPort 127.0.0.1:9160 IsolateSOCKSAuth
+# The handler asks here whether Tor is bootstrapped.
+ControlPort 127.0.0.1:9161
+CookieAuthentication 1
+
+# Client only: never relay other people's traffic.
+ClientOnly 1
+
+# DataDirectory is given on the command line: .state/verified-sepolia/tor in
+# this folder, kept between runs so the entry guards stay the same and the
+# cached directory makes Tor start in seconds.
+
+# Latency (as the app's Tor).
+# Choose stable relays for the long-lived HTTPS connections.
+LongLivedPorts 443
+# Keep using a circuit with the same credentials for 30 minutes.
+MaxCircuitDirtiness 1800
+# Split streams over two paths where the exit supports it, preferring latency.
+ConfluxEnabled auto
+ConfluxClientUX latency
+
+# Deliberately unset, because each trades anonymity for speed: ExitNodes,
+# single-hop modes, and a shorter or fixed CircuitBuildTimeout.

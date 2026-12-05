@@ -1,0 +1,8 @@
+{"id": "nlupp-banking-f0-62", "text": "what is the monthly limit on deposits for your ExFlex savings account?", "matched": ["monthly"]}
+{"id": "nlupp-banking-f1-52", "text": "Does card activation work via app or do I need to schedule a meeting at the branch?", "matched": ["schedule"]}
+{"id": "nlupp-banking-f1-66", "text": "Can I change the date for a speficic scheduled transfer in my current account?", "matched": ["scheduled"]}
+{"id": "nlupp-banking-f2-55", "text": "i keep increasing my limit on a weekly basis and it's changing back! seriously, you have to fix this right now!", "matched": ["weekly"]}
+{"id": "nlupp-banking-f3-39", "text": "Why cannot I set up a direct debit payment with Monthly Pay?", "matched": ["monthly"]}
+{"id": "nlupp-banking-f4-54", "text": "I want to schedule a meeting with somebody at your branch around Grenville Street", "matched": ["schedule"]}
+{"id": "nlupp-banking-f7-76", "text": "can you execute that transfer already in 45 minutes?", "matched": ["in 45 minutes"]}
+{"id": "nlupp-banking-f9-10", "text": "See you later alligator", "matched": ["later"]}

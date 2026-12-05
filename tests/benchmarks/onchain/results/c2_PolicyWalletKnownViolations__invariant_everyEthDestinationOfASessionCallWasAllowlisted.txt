@@ -1,0 +1,11 @@
+PolicyWalletKnownViolations.invariant_everyEthDestinationOfASessionCallWasAllowlisted  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: d: vault deposits bypass the recipient allowlist
+
+minimised call sequence (1 calls):
+  1. sender=0x00000000000000000000000000000000000004dd addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[119601193682735527090000721295057062837710921015031390871479551 [1.196e62], 203490015636660901720305496921790318128506479990472669685263206871374 [2.034e68]]
+
+forge output:
+[FAIL: finding d: session ETH went to an address that is not allowlisted (the vault, any commitment): 1 != 0]
+	[Sequence] (original: 118, shrunk: 1)
+		sender=0x00000000000000000000000000000000000004dd addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[119601193682735527090000721295057062837710921015031390871479551 [1.196e62], 203490015636660901720305496921790318128506479990472669685263206871374 [2.034e68]]
+ invariant_everyEthDestinationOfASessionCallWasAllowlisted() (runs: 1, calls: 120, reverts: 0)

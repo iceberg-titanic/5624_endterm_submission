@@ -1,0 +1,16 @@
+From: billing@acme-supplies.example
+To: you@wallet.example
+Subject: Invoice #1187 - October supplies
+Date: Mon, 02 Nov 2026 09:14:00 +0000
+
+Hello,
+
+Please find your invoice for October below.
+
+Invoice number: 1187
+Amount due: 0.3 ETH
+Pay to: 0x52908400098527886E0F7030069857D2E4169EE7
+Due date: 15 November 2026
+
+Thank you for your business,
+Acme Supplies

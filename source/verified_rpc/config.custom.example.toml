@@ -1,0 +1,12 @@
+# For Ethereum execution-protocol-compatible networks only.
+chain = "custom"
+chain_spec_path = "genesis.json"
+# Set this only when the devp2p network ID differs from the genesis chain ID.
+# network_id = 12345
+bootnodes = ["enode://REPLACE_WITH_PUBLIC_NODE_ID@127.0.0.1:30305"]
+rpc_listen_addr = "127.0.0.1:8000"
+p2p_listen_addr = "0.0.0.0:30303"
+discv4_listen_addr = "0.0.0.0:30304"
+max_peers_outbound = 15
+max_peers_inbound = 10
+debug_logging = false

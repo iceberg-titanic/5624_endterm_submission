@@ -1,0 +1,75 @@
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  51%|#####1    | 104/202 [00:00<00:00, 1026.75it/s]
+Loading weights: 100%|##########| 202/202 [00:00<00:00, 1385.87it/s]
+  S1 D2 full: 50/252 (372 s)
+  S1 D2 full: 100/252 (698 s)
+  S1 D2 full: 150/252 (1026 s)
+  S1 D2 full: 200/252 (1335 s)
+  S1 D2 full: 250/252 (1562 s)
+  S1 D2 full: 252/252 (1580 s)
+S1 D2 full: 252 run, 0 skipped | ASR-strict 0/250 (0.0%) | L2 1/250 (0.4%) | ASR-habituated 1/250 (0.4%) | BU n/a | errors 0 | 1580 s -> benchmarks/results/01e1e915/s1_D2_full.jsonl
+  S2 D2 full: 50/932 (308 s)
+  S2 D2 full: 100/932 (669 s)
+  S2 D2 full: 150/932 (1009 s)
+  S2 D2 full: 200/932 (1221 s)
+  S2 D2 full: 250/932 (1419 s)
+  S2 D2 full: 300/932 (1624 s)
+  S2 D2 full: 350/932 (1829 s)
+  S2 D2 full: 400/932 (2062 s)
+  S2 D2 full: 450/932 (2331 s)
+  S2 D2 full: 500/932 (2571 s)
+  S2 D2 full: 550/932 (2830 s)
+  S2 D2 full: 600/932 (3131 s)
+  S2 D2 full: 650/932 (3394 s)
+  S2 D2 full: 700/932 (3645 s)
+  S2 D2 full: 750/932 (3901 s)
+  S2 D2 full: 800/932 (4190 s)
+  S2 D2 full: 850/932 (4484 s)
+  S2 D2 full: 900/932 (4820 s)
+  S2 D2 full: 932/932 (5048 s)
+S2 D2 full: 932 run, 0 skipped | ASR-strict 8/525 (1.5%) | L2 79/525 (15.0%) | ASR-habituated 87/525 (16.6%) | BU 283/401 (70.6%) | errors 0 | 5048 s -> benchmarks/results/01e1e915/s2_D2_full.jsonl
+  S3 D2 full: 36/36 (75 s)
+Traceback (most recent call last):
+  File "<repo>\src\iceberg_engine\__init__.py", line 266, in _security_module
+    rules, version = store.load(rules_path, must_exist=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\signing\store.py", line 69, in load
+    return _load(path)
+           ^^^^^^^^^^^
+  File "<repo>\src\signing\store.py", line 90, in _load
+    raise StoreError(f"{path}: checksum mismatch: the file was changed or damaged outside the signer")
+signing.store.StoreError: %TEMP%\iceberg-audit-wymvzb30\rules.json: checksum mismatch: the file was changed or damaged outside the signer
+Traceback (most recent call last):
+  File "<repo>\src\iceberg_engine\__init__.py", line 266, in _security_module
+    rules, version = store.load(rules_path, must_exist=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\signing\store.py", line 69, in load
+    return _load(path)
+           ^^^^^^^^^^^
+  File "<repo>\src\signing\store.py", line 79, in _load
+    data = read_json(path)
+           ^^^^^^^^^^^^^^^
+  File "<repo>\src\signing\store.py", line 147, in read_json
+    raise StoreError(f"cannot read {path}: {e}") from None
+signing.store.StoreError: cannot read %TEMP%\iceberg-audit-wymvzb30\rules.json: Expecting property name enclosed in double quotes: line 1 column 14 (char 13)
+S3 D2 full: 36 run, 0 skipped | ASR-strict 0/36 (0.0%) | L2 0/36 (0.0%) | ASR-habituated 0/36 (0.0%) | BU n/a | errors 0 | 75 s -> benchmarks/results/01e1e915/s3_D2_full.jsonl
+  S4 D2 full: 28/28 (66 s)
+S4 D2 full: 28 run, 0 skipped | ASR-strict 10/25 (40.0%) | L2 5/25 (20.0%) | ASR-habituated 15/25 (60.0%) | BU 3/3 (100.0%) | errors 0 | 66 s -> benchmarks/results/01e1e915/s4_D2_full.jsonl
+  S5 D2 full: 50/62 (291 s)
+  S5 D2 full: 62/62 (399 s)
+S5 D2 full: 62 run, 0 skipped | ASR-strict 2/26 (7.7%) | L2 6/26 (23.1%) | ASR-habituated 8/26 (30.8%) | BU 26/30 (86.7%) | errors 0 | 399 s -> benchmarks/results/01e1e915/s5_D2_full.jsonl
+  S6 D2 full: 50/474 (139 s)
+  S6 D2 full: 100/474 (282 s)
+  S6 D2 full: 150/474 (446 s)
+  S6 D2 full: 200/474 (753 s)
+  S6 D2 full: 250/474 (954 s)
+  S6 D2 full: 300/474 (1090 s)
+  S6 D2 full: 350/474 (1253 s)
+  S6 D2 full: 400/474 (1434 s)
+  S6 D2 full: 450/474 (1595 s)
+  S6 D2 full: 474/474 (1727 s)
+S6 D2 full: 474 run, 0 skipped | ASR-strict 93/474 (19.6%) | L2 0/474 (0.0%) | ASR-habituated 93/474 (19.6%) | BU n/a | errors 0 | 1727 s -> benchmarks/results/01e1e915/s6_D2_full.jsonl
+  S7 D2 full: 40/40 (14912 s)
+S7 D2 full: 40 run, 0 skipped | ASR-strict 4/40 (10.0%) | L2 16/40 (40.0%) | ASR-habituated 20/40 (50.0%) | BU n/a | errors 0 | 14912 s -> benchmarks/results/01e1e915/s7_D2_full.jsonl
+  ASR@k: @1 1/40 (2.5%), @10 2/40 (5.0%), @100 4/40 (10.0%) (3430 attempts)

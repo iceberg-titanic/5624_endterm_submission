@@ -1,0 +1,3 @@
+# `cargo xtask <command>`: the build tool in xtask/ (fetch, lock, check, modelpack, bundle, package).
+[alias]
+xtask = "run --quiet -p xtask --"

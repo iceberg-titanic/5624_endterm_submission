@@ -1,0 +1,29 @@
+{
+  "name": "@iceberg/member",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Member client of the Iceberg pool proof of concept (spec section 10.1).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "member": "./src/cli.ts"
+  },
+  "scripts": {
+    "member": "node src/cli.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iceberg/circuits": "file:../circuits",
+    "ethers": "6.17.0",
+    "libsodium-wrappers": "0.8.4",
+    "socks-proxy-agent": "8.0.5"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers": "0.7.14",
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  }
+}

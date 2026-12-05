@@ -1,0 +1,72 @@
+<div id="wallet-mount"></div>
+<template id="wallet-template">
+  <div class="wallet-row">
+    <button type="button" id="connect-wallet" class="button primary">Connect MetaMask</button>
+    <p id="wallet-detail" class="field-note" aria-live="polite">Sepolia and Local Anvil</p>
+  </div>
+  <div id="wallet-account" class="wallet-account" hidden>
+    <div class="wallet-row">
+      <code id="receive-address" aria-label="Wallet address"></code>
+      <button type="button" id="copy-address" class="button" disabled>Copy address</button>
+    </div>
+    <div class="wallet-row">
+      <p id="balance" aria-live="polite"></p>
+      <button type="button" id="refresh-wallet-balance" class="button" disabled>Refresh balance</button>
+    </div>
+    <p id="receive-message" class="field-note" role="status" hidden></p>
+  </div>
+  <p id="send-message" class="feedback" role="status" hidden></p>
+
+  <details class="wallet-section">
+    <summary>Send manually</summary>
+    <form id="send-form" class="fields">
+      <label>Asset<select id="send-asset"><option value="eth">ETH</option></select></label>
+      <label>Recipient address<input id="send-recipient" placeholder="0x…" required maxlength="42" spellcheck="false" autocomplete="off" /></label>
+      <label>Amount<input id="send-amount" placeholder="0.00" required maxlength="100" inputmode="decimal" autocomplete="off" /></label>
+      <button type="submit" id="prepare-payment" class="button primary" disabled>Send with MetaMask</button>
+    </form>
+  </details>
+
+  <details class="wallet-section" id="transaction-status-controls">
+    <summary>Transaction status</summary>
+    <form id="status-form" class="fields">
+      <label>Network<select id="status-network"><option value="31337">Local Anvil</option><option value="11155111" selected>Sepolia</option></select></label>
+      <label>Transaction hash<input id="status-hash" placeholder="0x…" maxlength="66" required spellcheck="false" autocomplete="off" /></label>
+      <button type="submit" class="button">Check status</button>
+    </form>
+    <p id="status-message" class="feedback" role="status" hidden></p>
+  </details>
+
+  <details class="wallet-section">
+    <summary>Saved transfers</summary>
+    <form id="history-form" class="fields history-filters">
+      <label>From date<input type="date" id="history-start" /></label>
+      <label>Through date<input type="date" id="history-end" /></label>
+      <button type="submit" class="button">Filter</button>
+    </form>
+    <p id="history-message" class="field-note" role="status">Connect MetaMask to see your saved transfers.</p>
+    <ul id="history-list" class="history-list"></ul>
+    <div class="wallet-row">
+      <button type="button" class="button" id="history-more" hidden>Load older</button>
+      <button type="button" class="button" id="history-clear" hidden>Clear local history</button>
+    </div>
+    <details class="history-import">
+      <summary>Add a past transfer</summary>
+      <form id="history-import" class="fields">
+        <label>Transaction hash<input id="history-hash" placeholder="0x…" required maxlength="66" spellcheck="false" autocomplete="off" /></label>
+        <button type="submit" id="history-import-button" class="button" disabled>Add to history</button>
+        <p id="history-import-message" class="feedback" role="status" hidden></p>
+      </form>
+    </details>
+  </details>
+
+  <dialog id="transaction-dialog" aria-labelledby="transaction-title">
+    <h2 id="transaction-title">Transaction details</h2>
+    <dl id="transaction-details"></dl>
+    <p id="transaction-message" class="field-note" role="status"></p>
+    <div class="wallet-row dialog-actions">
+      <button type="button" id="transaction-copy" class="button">Copy hash</button>
+      <form method="dialog"><button class="button primary" autofocus>Close</button></form>
+    </div>
+  </dialog>
+</template>

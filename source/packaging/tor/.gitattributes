@@ -1,0 +1,2 @@
+# Tor on Linux and WSL reads this file from a Windows checkout too.
+torrc text eol=lf

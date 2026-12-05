@@ -1,0 +1,766 @@
+No files changed, compilation skipped
+
+Running 6 tests for test/symbolic/PolicyWalletLimits.t.sol:PolicyWalletLimitsSymbolic
+[PASS] check_ethSendWithinLimitsSucceeds(uint128,uint128,uint256) (paths: 4, time: 0.55s, bounds: [])
+[PASS] check_ethTwoSendsWithinLimits(uint128,uint128,uint256,uint256,uint8) (paths: 73, time: 3.68s, bounds: [])
+Counterexample: 
+    p_daily_uint128_7be878d_00 = 0x80000000000000000000000000000000
+    p_k_uint8_e71280c_00 = 0x03
+    p_perTx_uint128_01cc7fa_00 = 0x80000000000000000000000000000000
+    p_v1_uint256_044f191_00 = 0x01
+    p_v2_uint256_ee07b12_00 = 0x80000000000000000000000000000000
+Counterexample: 
+    p_daily_uint128_7be878d_00 = 0x80000000000000000000000000000000
+    p_k_uint8_e71280c_00 = 0x02
+    p_perTx_uint128_01cc7fa_00 = 0x80000000000000000000000000000000
+    p_v1_uint256_044f191_00 = 0x01
+    p_v2_uint256_ee07b12_00 = 0x80000000000000000000000000000000
+[FAIL] check_knownViolation_rolling24h(uint128,uint128,uint256,uint256,uint8) (paths: 59, time: 1.79s, bounds: [])
+[PASS] check_remainingTodayAfterOneSend(uint128,uint128,uint256,uint8) (paths: 35, time: 1.24s, bounds: [])
+[PASS] check_tokenRemainingTodayAfterOneSend(uint128,uint128,uint128,uint8) (paths: 24, time: 1.69s, bounds: [])
+[PASS] check_tokenTwoSendsWithinLimits(uint128,uint128,uint128,uint128,uint8) (paths: 75, time: 4.55s, bounds: [])
+Symbolic test result: 5 passed; 1 failed; time: 13.54s
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\IcebergNFT.sol:21:30
+   |
+21 |     address public immutable owner;   // receives every minted token; sets the minter
+   |                              ^^^^^ help: consider using: `OWNER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unsafe-cheatcode]: usage of unsafe cheatcodes that can perform dangerous operations
+  --> test\invariants\PolicyWalletInvariants.t.sol:43:40
+   |
+43 |         if (bytes(file).length > 0) vm.writeLine(file, string.concat(vm.toString(address(this)), " ", line));
+   |                                        ^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-cheatcode
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test\PolicyWalletLending.t.sol:42:9
+   |
+42 |         MockToken(asset).transfer(to, a);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test\PolicyWalletLending.t.sol:50:9
+   |
+50 |         MockToken(asset).transfer(msg.sender, amount);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> test\Audit.t.sol:72:32
+   |
+72 |             if (ok) okMask |= (1 << i);
+   |                                ^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test\PolicyWalletLendingFork.t.sol:80:18
+   |
+80 |         assertEq(bytes4(err), PolicyWallet.HealthFactorTooLow.selector);
+   |                  ^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes4' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\PrivateVault.sol:33:30
+   |
+33 |     IHasher public immutable hasher;
+   |                              ^^^^^^ help: consider using: `HASHER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\PrivateVault.sol:34:32
+   |
+34 |     IVerifier public immutable verifier;
+   |                                ^^^^^^^^ help: consider using: `VERIFIER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\PrivateVault.sol:35:30
+   |
+35 |     uint256 public immutable denomination;
+   |                              ^^^^^^^^^^^^ help: consider using: `DENOMINATION`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test\Audit.t.sol:83:9
+   |
+83 |         MockToken(p.tokenIn).transferFrom(msg.sender, address(this), p.amountIn);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test\Audit.t.sol:86:9
+   |
+86 |         MockToken(p.tokenOut).transfer(p.recipient, out);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test\Audit.t.sol:94:9
+   |
+94 |         MockToken(asset).transferFrom(msg.sender, address(this), amount);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> test\invariants\SessionHandler.sol:95:16
+   |
+95 |         uint96 minHF; uint24 pairFee; uint256 allowMask; uint256 queuedCount; uint256 mandateCount;
+   |                ^^^^^ help: consider using: `minHf`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+   --> src\PolicyWallet.sol:256:5
+    |
+256 | /     modifier onlyOwner() {
+257 | |         if (msg.sender != owner) revert NotOwner();
+258 | |         _;
+259 | |     }
+    | |_____^
+    |
+help: wrap modifier logic to reduce code size
+    |
+256 ~     modifier onlyOwner() {
+257 +         _onlyOwner();
+258 +         _;
+259 +     }
+260 + 
+261 +     function _onlyOwner() internal {
+262 +         if (msg.sender != owner) revert NotOwner();
+263 +     }
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+  --> test\symbolic\PolicyWalletLimits.t.sol:20:8
+   |
+20 | import "forge-std/Test.sol";
+   |        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+   --> test\invariants\SessionHandler.sol:229:101
+    |
+229 |         for (uint256 i; i < who.length; ++i) if (wallet.isAllowedRecipient(who[i])) c.allowMask |= (1 << i);
+    |                                                                                                     ^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+   --> src\PolicyWallet.sol:274:5
+    |
+274 | /     modifier nonReentrant() {
+275 | |         if (locked) revert Reentrancy();
+276 | |         locked = true;
+277 | |         _;
+278 | |         locked = false;
+279 | |     }
+    | |_____^
+    |
+help: wrap modifier logic to reduce code size
+    |
+274 ~     modifier nonReentrant() {
+275 +         _nonReentrantBefore();
+276 +         _;
+277 +         _nonReentrantAfter();
+278 +     }
+279 + 
+280 +     function _nonReentrantBefore() internal {
+281 +         if (locked) revert Reentrancy();
+282 +         locked = true;
+283 +     }
+284 + 
+285 +     function _nonReentrantAfter() internal {
+286 +         locked = false;
+287 +     }
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test\PolicyWalletTokens.t.sol:124:9
+    |
+124 |         MockToken(p.tokenOut).transfer(to, out);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src\PolicyWallet.sol:415:22
+    |
+415 |         spentToday = uint128(wouldSpend); // safe: wouldSpend <= dailyLimit (uint128)
+    |                      ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:382:14
+    |
+382 |     function sk_sendEth(uint256 keySeed, uint256 toSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^^^ help: consider using: `skSendEth`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test\symbolic\PolicyWalletLimits.t.sol:65:14
+   |
+65 |     function check_ethTwoSendsWithinLimits(uint128 perTx, uint128 daily, uint256 v1, uint256 v2, uint8 k) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkEthTwoSendsWithinLimits`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\Audit.t.sol:175:18
+    |
+175 |         expiry = uint64(T0 + 3 days);
+    |                  ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:396:14
+    |
+396 |     function sk_sendToken(uint256 keySeed, uint256 tokSeed, uint256 toSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^ help: consider using: `skSendToken`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src\PolicyWallet.sol:441:19
+    |
+441 |         t.spent = uint128(wouldSpend); // safe: wouldSpend <= daily (uint128)
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test\Audit.t.sol:186:9
+    |
+186 |         weth.transfer(address(router), 1_000 ether);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test\symbolic\PolicyWalletLimits.t.sol:79:14
+   |
+79 |     function check_ethSendWithinLimitsSucceeds(uint128 perTx, uint128 daily, uint256 v) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkEthSendWithinLimitsSucceeds`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\PrivateVault.sol:64:5
+   |
+64 | /     modifier nonReentrant() {
+65 | |         if (locked) revert Reentrancy();
+66 | |         locked = true;
+67 | |         _;
+68 | |         locked = false;
+69 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+64 ~     modifier nonReentrant() {
+65 +         _nonReentrantBefore();
+66 +         _;
+67 +         _nonReentrantAfter();
+68 +     }
+69 + 
+70 +     function _nonReentrantBefore() internal {
+71 +         if (locked) revert Reentrancy();
+72 +         locked = true;
+73 +     }
+74 + 
+75 +     function _nonReentrantAfter() internal {
+76 +         locked = false;
+77 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src\PolicyWallet.sol:628:31
+    |
+628 |             vaultSpentToday = uint128(wouldSpend);
+    |                               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\Audit.t.sol:441:55
+    |
+441 |         wallet.createMandate(bob, 1 ether, 1 days, 4, uint64(T0 + 1 days));
+    |                                                       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test\symbolic\PolicyWalletLimits.t.sol:87:14
+   |
+87 |     function check_remainingTodayAfterOneSend(uint128 perTx, uint128 daily, uint256 v, uint8 k) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkRemainingTodayAfterOneSend`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test\PolicyWalletTokens.t.sol:194:9
+    |
+194 |         weth.transfer(address(router), 1_000 ether);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:409:14
+    |
+409 |     function sk_swap(uint256 keySeed, uint256 pairSeed, uint256 rawAmount, uint256 minOut) external tracked(Role.Session) {
+    |              ^^^^^^^ help: consider using: `skSwap`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:423:14
+    |
+423 |     function sk_supply(uint256 keySeed, uint256 assetSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^^ help: consider using: `skSupply`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\Audit.t.sol:547:56
+    |
+547 |         wallet.createMandate(bob, 1 ether, 1 hours, 2, uint64(T0 + 1 days));
+    |                                                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\Audit.t.sol:580:56
+    |
+580 |         wallet.createMandate(bob, 1 ether, 1 hours, 2, uint64(T0 + 1 days));
+    |                                                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\symbolic\PolicyWalletLimits.t.sol:102:14
+    |
+102 |     function check_tokenTwoSendsWithinLimits(uint128 perTx, uint128 daily, uint128 a1, uint128 a2, uint8 k) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkTokenTwoSendsWithinLimits`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:434:14
+    |
+434 |     function sk_withdraw(uint256 keySeed, uint256 assetSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^ help: consider using: `skWithdraw`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> src\PolicyWallet.sol:693:23
+    |
+693 |         mandates.push(Mandate(to, amount, period, total, 0, firstDue, false));
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Mandate({ to: to, amount: amount, period: period, total: total, paid: 0, nextDue: firstDue, cancelled: false })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:443:14
+    |
+443 |     function sk_borrow(uint256 keySeed, uint256 assetSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^^ help: consider using: `skBorrow`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:455:14
+    |
+455 |     function sk_repay(uint256 keySeed, uint256 assetSeed, uint256 rawAmount) external tracked(Role.Session) {
+    |              ^^^^^^^^ help: consider using: `skRepay`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> src\PolicyWallet.sol:760:21
+    |
+760 |         queued.push(QueuedCall(keccak256(data), eta, slow, false, false));
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `QueuedCall({ dataHash: keccak256(data), eta: eta, slow: slow, executed: false, cancelled: false })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:464:14
+    |
+464 |     function sk_vaultDeposit(uint256 keySeed, uint256 commitment) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^^^ help: consider using: `skVaultDeposit`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:475:14
+    |
+475 |     function sk_nftMint(uint256 keySeed, uint256 uriLen) external tracked(Role.Session) {
+    |              ^^^^^^^^^^ help: consider using: `skNftMint`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> src\PolicyWallet.sol:849:19
+    |
+849 |         session = Session(key, expiry, perTxLimit, dailyLimit);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Session({ key: key, expiry: expiry, perTxLimit: perTxLimit, dailyLimit: dailyLimit })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:488:14
+    |
+488 |     function sk_lowerLimit(uint256 keySeed, uint256 a, uint256 b) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^ help: consider using: `skLowerLimit`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:498:14
+    |
+498 |     function sk_setTokenLimits(uint256 keySeed, uint256 tokSeed, uint256 a, uint256 b) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^^^^^ help: consider using: `skSetTokenLimits`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:508:14
+    |
+508 |     function sk_pause(uint256 keySeed) external tracked(Role.Session) {
+    |              ^^^^^^^^ help: consider using: `skPause`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:513:14
+    |
+513 |     function sk_revoke(uint256 keySeed) external tracked(Role.Session) {
+    |              ^^^^^^^^^ help: consider using: `skRevoke`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:518:14
+    |
+518 |     function sk_cancelMandate(uint256 keySeed, uint256 idSeed) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^^^^ help: consider using: `skCancelMandate`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:524:14
+    |
+524 |     function sk_tryOwnerOnly(uint256 keySeed, uint256 pick, uint128 x, uint64 t) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^^^ help: consider using: `skTryOwnerOnly`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:564:14
+    |
+564 |     function anyone_triggerMandate(uint256 idSeed) external tracked(Role.Session) {
+    |              ^^^^^^^^^^^^^^^^^^^^^ help: consider using: `anyoneTriggerMandate`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:592:14
+    |
+592 |     function owner_pause(uint256 seed) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^ help: consider using: `ownerPause`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:597:14
+    |
+597 |     function owner_revoke(uint256 seed) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^^ help: consider using: `ownerRevoke`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:602:14
+    |
+602 |     function owner_lowerLimit(uint256 a, uint256 b) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^^^^^^ help: consider using: `ownerLowerLimit`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:609:14
+    |
+609 |     function owner_removeRecipient(uint256 seed) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^^^^^^^^^^^ help: consider using: `ownerRemoveRecipient`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:615:14
+    |
+615 |     function owner_tryDirect(uint256 pick, uint128 x) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^^^^^ help: consider using: `ownerTryDirect`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:648:14
+    |
+648 |     function owner_queue(uint256 pick, uint256 a, uint256 b) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^ help: consider using: `ownerQueue`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:654:14
+    |
+654 |     function owner_executeQueued(uint256 idx) external tracked(Role.OwnerQueued) {
+    |              ^^^^^^^^^^^^^^^^^^^ help: consider using: `ownerExecuteQueued`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:675:14
+    |
+675 |     function owner_queueRecovery(uint256 a, uint256 b) external tracked(Role.OwnerInstant) {
+    |              ^^^^^^^^^^^^^^^^^^^ help: consider using: `ownerQueueRecovery`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:692:14
+    |
+692 |     function guardian_pause(uint256 seed) external tracked(Role.Guardian) {
+    |              ^^^^^^^^^^^^^^ help: consider using: `guardianPause`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:697:14
+    |
+697 |     function guardian_cancelQueued(uint256 idx) external tracked(Role.Guardian) {
+    |              ^^^^^^^^^^^^^^^^^^^^^ help: consider using: `guardianCancelQueued`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:702:14
+    |
+702 |     function guardian_lowerLimit(uint256 a, uint256 b) external tracked(Role.Guardian) {
+    |              ^^^^^^^^^^^^^^^^^^^ help: consider using: `guardianLowerLimit`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\invariants\SessionHandler.sol:711:14
+    |
+711 |     function venue_misbehave(uint256 seed) external tracked(Role.None) {
+    |              ^^^^^^^^^^^^^^^ help: consider using: `venueMisbehave`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> test\invariants\SessionHandler.sol:161:24
+    |
+161 |             items.push(Queued(wallet.queueCall(data, false), data, uint64(block.timestamp)));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Queued({ id: wallet.queueCall(data, false), data: data, queuedAt: uint64(block.timestamp) })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test\invariants\SessionHandler.sol:174:9
+    |
+174 |         weth.transfer(address(router), 2_000 ether);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\invariants\SessionHandler.sol:192:46
+    |
+192 |         w = new PolicyWallet(owner, keys[0], uint64(T0) + SESSION_LIFE, ETH_PER_TX, ETH_DAILY, rec, 0, guardian, 0, toks, v);
+    |                                              ^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> test\invariants\SessionHandler.sol:305:24
+    |
+305 |         ethSpends.push(Spend(uint64(block.timestamp), amount, daily));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Spend({ ts: uint64(block.timestamp), amount: amount, limit: daily })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> test\invariants\SessionHandler.sol:316:26
+    |
+316 |         vaultSpends.push(Spend(uint64(block.timestamp), amount, vaultDaily));
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Spend({ ts: uint64(block.timestamp), amount: amount, limit: vaultDaily })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> test\invariants\SessionHandler.sol:327:31
+    |
+327 |         tokenSpends[tok].push(Spend(uint64(block.timestamp), amount, daily));
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Spend({ ts: uint64(block.timestamp), amount: amount, limit: daily })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\invariants\SessionHandler.sol:628:124
+    |
+628 | ...(block.timestamp + bound(b, 4 hours, 5 days)), p, p * uint128(1 + b % 3)));
+    |                                                          ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\invariants\SessionHandler.sol:638:70
+    |
+638 |             return abi.encodeCall(PolicyWallet.setTokenLimits, (tok, uint128(tp + 1 + a % 1e6), uint128(td + 2 + a % 1e6 + b % 1e6)));
+    |                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\invariants\SessionHandler.sol:638:97
+    |
+638 |             return abi.encodeCall(PolicyWallet.setTokenLimits, (tok, uint128(tp + 1 + a % 1e6), uint128(td + 2 + a % 1e6 + b % 1e6)));
+    |                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint128' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test\invariants\SessionHandler.sol:643:73
+    |
+643 | ...   (actors[b % 2], amt, uint64(bound(b, 1 hours, 2 days)), uint32(1 + b % 3), uint64(block.timestamp + 1 days + 2 * DELAY)));
+    |                                                               ^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[named-struct-fields]: prefer initializing structs with named fields
+   --> test\invariants\SessionHandler.sol:686:24
+    |
+686 |             items.push(Queued(id, data, uint64(block.timestamp)));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using named fields: `Queued({ id: id, data: data, queuedAt: uint64(block.timestamp) })`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#named-struct-fields
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\symbolic\PolicyWalletLimits.t.sol:117:14
+    |
+117 |     function check_tokenRemainingTodayAfterOneSend(uint128 perTx, uint128 daily, uint128 a, uint8 k) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkTokenRemainingTodayAfterOneSend`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test\symbolic\PolicyWalletLimits.t.sol:132:14
+    |
+132 |     function check_knownViolation_rolling24h(uint128 perTx, uint128 daily, uint256 v1, uint256 v2, uint8 k) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkKnownViolationRolling24h`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+

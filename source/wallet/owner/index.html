@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- TUNABLE PARAMETERS: none (see owner.ts) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PolicyWallet owner</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6b6b70; --bg: #fafafa; --card: #fff; --line: #ddd; --bad: #b3261e; --ok: #1b6e3a; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #a0a0a8; --bg: #16161a; --card: #1f1f24; --line: #34343c; --bad: #ff8a80; --ok: #7fd49b; } }
+    body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 760px; margin: auto; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    h1 { font-size: 20px; } h2 { font-size: 16px; margin: 0 0 8px; }
+    label { display: block; margin: 6px 0; } input, select { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
+    button { padding: 6px 12px; margin: 4px 4px 4px 0; font: inherit; cursor: pointer; }
+    code, pre { font: 13px ui-monospace, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .muted { color: var(--muted); } .bad { color: var(--bad); } .ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>PolicyWallet owner</h1>
+  <p class="muted">Owner actions are signed by your MetaMask <b>owner</b> account (Sepolia or Local Anvil only).
+    The session key lives in the Iceberg signer and is never entered here.</p>
+
+  <section>
+    <button id="connect">Connect MetaMask</button>
+    <p id="account" class="muted">Not connected.</p>
+  </section>
+
+  <section>
+    <h2>1. Wallet contract</h2>
+    <button id="deploy">Deploy a new PolicyWallet (owner = this account)</button>
+    <label>Existing PolicyWallet address <input id="wallet" placeholder="0x…" spellcheck="false" autocomplete="off" /></label>
+    <button id="load">Load</button>
+    <pre id="status" class="muted"></pre>
+  </section>
+
+  <section>
+    <h2>2. Session key (the signer's key)</h2>
+    <p class="muted">The session address is shown in Iceberg's Admin panel (it is also the
+      <code>address</code> field of <code>session_keystore.json</code>). It pays gas for every payment, so send it a
+      little Sepolia ETH from MetaMask too.</p>
+    <label>Session address <input id="session" placeholder="0x…" spellcheck="false" autocomplete="off" /></label>
+    <label>Per-payment limit (ETH) <input id="perTx" value="0.05" inputmode="decimal" /></label>
+    <label>Daily limit (ETH) <input id="daily" value="0.1" inputmode="decimal" /></label>
+    <label>Valid for <input id="validFor" value="30" inputmode="numeric" /></label>
+    <label>Unit <select id="validUnit"><option value="days" selected>days</option><option value="minutes">minutes (testing)</option></select></label>
+    <button id="setSession">Set session</button> <button id="revokeSession">Revoke session</button>
+  </section>
+
+  <section>
+    <h2>3. Allowed recipients</h2>
+    <label>Recipient address <input id="recipient" placeholder="0x…" spellcheck="false" autocomplete="off" /></label>
+    <button id="allow">Allow</button> <button id="disallow">Remove</button>
+  </section>
+
+  <section>
+    <h2>4. Private payments</h2>
+    <p class="muted">Address of a deployed PrivateVault. The 0 address turns private payments off.</p>
+    <label>Vault address <input id="vault" placeholder="0x…" spellcheck="false" autocomplete="off" /></label>
+    <label>Private daily limit (ETH) <input id="vaultDaily" value="0.03" inputmode="decimal" /></label>
+    <button id="setVault">Set vault</button>
+  </section>
+
+  <section>
+    <h2>5. Freeze</h2>
+    <label>Guardian address (can only freeze; 0 clears) <input id="guardian" placeholder="0x…" spellcheck="false" autocomplete="off" /></label>
+    <button id="setGuardian">Set guardian</button>
+    <button id="pause">Freeze (pause)</button> <button id="unpause">Unfreeze (owner only)</button>
+  </section>
+
+  <section>
+    <h2>6. Fund the wallet</h2>
+    <label>Amount (ETH) <input id="fund" value="0.1" inputmode="decimal" /></label>
+    <button id="sendFund">Send ETH to the PolicyWallet</button>
+  </section>
+
+  <p id="message" role="status"></p>
+</main>
+<script type="module" src="./owner.ts"></script>
+</body>
+</html>

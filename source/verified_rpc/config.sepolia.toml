@@ -1,0 +1,122 @@
+# Sepolia uses Reth's legacy seeds plus current EF NodeOps discovery servers.
+
+# Tor. Requests to the execution endpoints, the Beacon API and the peer lists
+# go through the Tor client on this computer (packaging/tor/torrc in Iceberg).
+# Names are resolved by the exit relay, and every wallet and endpoint gets its
+# own circuit. Ethereum peer traffic is NOT sent over Tor: peers see your IP.
+tor_enabled = true
+tor_socks_addr = "127.0.0.1:9150"
+tor_control_addr = "127.0.0.1:9151"
+# While Tor is unreachable or not bootstrapped, send these requests DIRECTLY,
+# so the endpoints see your IP. false: fail them instead. A request that only
+# times out over Tor is retried on a new circuit and never sent directly.
+tor_fallback_direct = true
+# How long requests wait for Tor at startup before the rule above applies. A
+# restart with saved Tor data bootstraps in about 4 s; a first run takes longer
+# and starts out direct.
+tor_startup_wait_secs = 6
+tor_first_connect_timeout_ms = 10000
+tor_keepalive_secs = 1800
+tor_for_beacon = true
+tor_for_discovery = true
+# Open a wallet's cold connection to the proof endpoints while a lookup still
+# waits for peers (a request naming no account). Saves 1 to 2 s on a fallback;
+# the endpoint learns that the circuit became active even if peers answer.
+tor_prewarm = true
+
+# Web pages and extensions allowed to call the local RPC, by origin. Others get
+# HTTP 403, as do requests for a host name other than this computer's. Scripts
+# send no Origin and are not affected. The one below is MetaMask in Chrome and
+# Brave; Firefox gives every installation its own.
+rpc_allowed_origins = ["chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn"]
+
+chain = "sepolia"
+# Where answers come from, in this order: verified local state; Ethereum
+# peers (SNAP for state not known yet; blocks, receipts and logs checked
+# against verified headers); then the execution endpoints below.
+# snap_enabled = false skips the SNAP peers. execution_rpc_enabled = false
+# never contacts state_rpc_url or proof_rpc_pool: nothing about a wallet
+# leaves this machine, and what peers cannot answer fails instead.
+snap_enabled = true
+execution_rpc_enabled = true
+# SNAP coverage: a contract whose storage is missed this many times is
+# acquired whole (every page range-proven, then the full set checked against
+# its storage root) when it holds at most this many slots; 0 disables.
+auto_complete_storage_slots = 2048
+auto_complete_after_misses = 4
+# Popular contracts kept completely covered (up to 16384 slots each), e.g.
+# WETH: "0xfff9976782d46cc05630d1f6ebab18b2324d6b14".
+preload_contracts = []
+bootnodes = []
+# Signed peer lists (EIP-1459 trees) downloaded from the Ethereum Foundation's
+# repository instead of looked up over DNS; reth checks the root signature
+# against the key in the chain spec, so the file host cannot add peers. This is
+# NOT a transaction/state RPC. Remove it to use system DNS and UDP discovery.
+discovery_list_url = "https://raw.githubusercontent.com/ethereum/discv4-dns-lists/master"
+rpc_listen_addr = "127.0.0.1:8000"
+p2p_listen_addr = "0.0.0.0:30303"
+discv4_listen_addr = "0.0.0.0:30304"
+max_peers_outbound = 15
+max_peers_inbound = 10
+debug_logging = false
+
+# Public provider, listed in MetaMask's Sepolia documentation and
+# ethereum-lists/chains. It answers what local state and peers cannot (before
+# the first sync, older blocks, long log ranges) and so sees those requests,
+# never signed submissions. Replace it with your own synced node, or set
+# execution_rpc_enabled = false to never contact it.
+state_rpc_url = "https://ethereum-sepolia-rpc.publicnode.com"
+
+# EIP-7928: balance, nonce, code and storage reads for these addresses are
+# answered from verified block access lists instead of state_rpc_url. Senders of
+# submitted transactions are added automatically; crawler_watchAddress adds more.
+watched_addresses = []
+# Recent blocks kept as in-memory diff layers, so a reorg is followed without
+# a restart; older blocks are flattened into the on-disk verified state.
+bal_head_buffer = 32
+# Size limit of the verified state database (bytes). Rows of watched addresses
+# are never evicted; other accounts' rows are, least recently used first.
+flat_state_budget_bytes = 1073741824
+# Beacon light client: the BAL sync follows the head proven by Sepolia's sync
+# committee instead of trusting state_rpc_url. This API receives only global
+# light-client requests, never addresses. On first start its finalized block is
+# used as the trust anchor; set beacon_checkpoint to pin one you checked.
+beacon_api_url = "https://lodestar-sepolia.chainsafe.io"
+# No configured checkpoint: trust the Beacon API's finalized block on first start.
+# Recorded as "first use" provenance; set beacon_checkpoint to a root you checked instead.
+beacon_checkpoint_first_use = true
+
+# Merkle-proof-verified lookups at HTTP endpoints, used only for state SNAP
+# peers could not provide. Each lookup is a single request, and consecutive
+# lookups go to different endpoints. Answers are checked against the verified
+# state root, so these endpoints are not trusted.
+# Jitter between lookups is off: lookups run in parallel.
+miss_jitter_ms_range = [0, 0]
+# Endpoints that returned correct proofs for recent blocks in testing.
+# publicnode sometimes serves proofs only for the newest block (refusing a
+# block makes it skipped for that block only); ethPandaOps (Ethereum
+# Foundation) serves 32+ blocks back but answers in about 2 s, so the pool
+# uses it after faster endpoints. Removed after testing: Pocket and Tatum
+# ("witness root" and "proof window" errors, HTTP 429), 1RPC and ZAN (HTTP
+# 429, rate limits), dRPC, BlockPI, Blast, Omnia (no keyless access), and
+# Tenderly (HTTP 403 to most requests from Tor exits: 0 of 30 and 5 of 50
+# answered on 2026-12-01).
+proof_rpc_pool = ["https://ethereum-sepolia-rpc.publicnode.com", "https://rpc.sepolia.ethpandaops.io"]
+# Follow the provider's newest block above the light client's verified head
+# (about two slots newer), confirmed or replaced when the light client catches
+# up. State, blocks, logs and receipts are then served at that block too.
+# false: only consensus-verified blocks are served, about one slot later.
+provisional_tip = true
+
+# When peers drop and the block access list sync falls behind the verified
+# head, keep answering from the last verified block for at most this many
+# blocks (and never longer than 30 s), then forward to state_rpc_url.
+max_serving_lag_blocks = 2
+# The same bound per request kind; gas estimates only one block behind.
+serving_lag_blocks = { reads = 2, nonce = 2, call = 2, estimate = 1 }
+# After downtime, gaps up to this many blocks are bridged block by block.
+catch_up_limit_blocks = 512
+# Seconds between proof audits of one random local value (0 disables).
+audit_interval_secs = 300
+# Address advertised for inbound peers: "none", "upnp" or "extip:<ip>".
+p2p_nat = "none"

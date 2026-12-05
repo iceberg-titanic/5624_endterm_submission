@@ -1,0 +1,21 @@
+{
+  "name": "@iceberg/circuits",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Spend circuit, test-only trusted setup, and the shared note/tree/prover library",
+  "exports": {
+    ".": { "types": "./lib/index.d.ts", "default": "./lib/index.mjs" }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  },
+  "devDependencies": {
+    "circomlib": "2.0.5"
+  }
+}

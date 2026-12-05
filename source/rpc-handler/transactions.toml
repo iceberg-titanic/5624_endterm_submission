@@ -1,0 +1,28 @@
+# Copy to transactions.local.toml for private recipient/call configuration.
+# Entries are immutable once signed. Add a NEW id to create a new transaction.
+[queue]
+chain_id = 11155111
+rpc_url = "http://127.0.0.1:8000/rpc"
+private_key_env = "SEPOLIA_PRIVATE_KEY"
+state_file = ".state/transactions.sqlite3"
+stable_seconds = 30
+retry_seconds = 30
+poll_seconds = 5
+# 0 = keep retrying the SAME signed transaction until a receipt is available.
+max_attempts = 0
+# With no state_rpc_url: set the next unused sender nonce ONCE to initialize.
+# initial_nonce = 0
+
+[[transactions]]
+id = "self-transfer-001"
+enabled = false
+type = "eip1559"
+# "self" resolves to the signing wallet's address.
+to = "self"
+value_wei = "0"
+gas = 21000
+max_fee_gwei = "2"
+priority_fee_gwei = "1"
+data = "0x"
+
+# Add further [[transactions]] entries with unique IDs. Nonces are automatic.

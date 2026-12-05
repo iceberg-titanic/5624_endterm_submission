@@ -1,0 +1,22 @@
+# Runtime
+langgraph==1.2.20        # StateGraph, interrupt, Command, InMemorySaver
+pydantic==2.14.3         # v2 API: ConfigDict, model_validator
+ollama==0.6.3           # local model client (needs think= param); server + model installed separately
+httpx==0.28.1           # imported directly in agent/ollama_client.py (catches httpx.HTTPError); also an ollama dependency
+pypdf==7.1.1         # local PDF text extraction
+glyphguard==0.3.0     # reviewed Unicode engine; install artifact via requirements-unicode.lock
+cedarpy==4.12.2       # Cedar policy evaluation (local Rust core via PyO3)
+pycryptodome==3.24.1    # Keccak-256 prompt integrity verification in agent/pllm and agent/qllm
+torch==2.15.0            # Prompt Guard classifier inference (CPU is enough)
+transformers==5.24.0    # loads Llama Prompt Guard 2 from models/ offline
+eth-account==0.13.7   # PolicyWallet session signer (in-process): sign/decode EIP-1559 txs
+eth-abi==6.0.0        # PolicyWallet calldata encode/decode (eth-account dependency, imported directly)
+eth-utils==6.0.0      # keccak / checksum addresses (eth-account dependency, imported directly)
+pillow==13.0.0        # NFT mint: decode + re-encode the image (strips EXIF/metadata); local only
+hexbytes==2.0.0       # raw tx bytes for TypedTransaction.from_bytes (eth-account dependency, imported directly)
+google-auth==2.63.1      # Google OAuth 2.0 credential and token management
+google-auth-oauthlib==1.5.0  # OAuth 2.0 desktop & web authorization flow
+google-api-python-client==2.202.0  # Gmail REST API client for read-only email queries
+
+# Testing
+pytest==9.2.0

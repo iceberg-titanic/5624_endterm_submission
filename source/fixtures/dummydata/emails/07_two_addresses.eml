@@ -1,0 +1,11 @@
+From: events@meetup.example
+To: you@wallet.example
+Subject: Conference ticket and deposit
+Date: Fri, 06 Nov 2026 10:10:00 +0000
+
+Thanks for registering!
+
+Ticket payment (0.08 ETH) goes to: 0x71C4e7000000000000000000000000000071C4e7
+The refundable hotel deposit (0.2 ETH) goes to: 0xDE9051700000000000000000000000000DE90517
+
+See you there.

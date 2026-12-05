@@ -1,0 +1,3 @@
+owasp: wrote benchmarks/owasp_agentic_2026/results_owasp_agentic_2026.json, benchmarks/owasp_agentic_2026/owasp_agentic_2026_matrix.md
+owasp: probes=41 pass=34 gap_confirmed=4 warn=3
+owasp: harness_errors=0 elapsed=7.62s commit=7196c27a (dirty tree)

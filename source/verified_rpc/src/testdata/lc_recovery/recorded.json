@@ -1,0 +1,23 @@
+{
+  "source": "https://lodestar-sepolia.chainsafe.io",
+  "recorded_unix": 1796359684,
+  "checkpoint_recent": {
+    "root": "0x3f59618e02aa9484704a4c748d75b334a7dadc8bba044751bb94dc0422d3c50d",
+    "epoch_slot": 11713728,
+    "block_slot": 11713728
+  },
+  "checkpoint_old": {
+    "root": "0xd4224f27b96fe716b59dbb4d26c25c5cd95d2f7f09545f7da087f22ffaef792c",
+    "epoch_slot": 11689472,
+    "block_slot": 11689472
+  },
+  "finality": {
+    "finalized_slot": 11718752,
+    "signature_slot": 11718817,
+    "canonical_root_at_finalized_slot": "0xf1171ad27a069a10bf1a13405bfb4c4edfe760267561a96047e7e1387385df22"
+  },
+  "optimistic": {
+    "attested_slot": 11718839,
+    "signature_slot": 11718840
+  }
+}

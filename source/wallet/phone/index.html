@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>Iceberg phone</title>
+<style nonce="__NONCE__">
+  /* Figma "Ethereum (Copy)", phone frames P1-P5 (dark) and PL1-PL5 (light). The CSP allows no font downloads:
+     Google Sans Flex / Code are used when the phone has them, otherwise the system font. */
+  :root {
+    color-scheme: dark;
+    --panel: #04060a; --card: #090d13; --raised: #10151d; --input: #07090e;
+    --line: #131921; --line2: #1c252f;
+    --text: #eef6fc; --muted: #94a8ba; --faint: #5d7286;
+    --ok: #6fdcb4; --ok-rgb: 111,220,180; --info: #7cd3f7; --info-rgb: 124,211,247;
+    --bad: #c25468; --bad-rgb: 194,84,104; --dim-rgb: 148,168,186; --tint: .14;
+    --pri-bg: #eef6fc; --pri-fg: #04060a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --panel: #f7f9f9; --card: #ffffff; --raised: #eef2f4; --input: #fdfefe;
+      --line: #e0e6e9; --line2: #cbd5db;
+      --text: #0b1a2b; --muted: #435f7b; --faint: #6e88a3;
+      --ok: #1d8a62; --ok-rgb: 29,138,98; --info: #1d7fb8; --info-rgb: 29,127,184;
+      --bad: #b2384e; --bad-rgb: 178,56,78; --dim-rgb: 67,95,123; --tint: .12;
+      --pri-bg: #1d7fb8; --pri-fg: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--panel); color: var(--text); overflow-wrap: anywhere;
+         font: 400 13.5px/20px "Google Sans Flex", "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mono, textarea, .pre { font-family: "Google Sans Code", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  main { max-width: 520px; margin: 0 auto; }
+
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 20px 14px; border-bottom: 1px solid var(--line); }
+  .logo { width: 30px; height: 30px; border-radius: 15px; background: var(--text); display: flex; align-items: center; justify-content: center; flex: none; }
+  .logo svg { width: 15px; height: 15px; display: block; }
+  .logo path { fill: var(--panel); }
+  .brand { flex: 1; min-width: 0; display: grid; gap: 1px; line-height: normal; white-space: nowrap; }
+  .brand b { font-size: 16px; font-weight: 500; }
+  .brand span { font-size: 12px; color: var(--faint); }
+
+  #app { display: grid; gap: 12px; padding: 16px 16px 24px; }
+  #app:empty { display: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .card.raised { background: var(--raised); gap: 12px; }
+  .card:empty { display: none; }
+  h2 { font-size: 15px; font-weight: 500; line-height: normal; margin: 0; }
+  h3 { font-size: 15.5px; font-weight: 500; line-height: normal; margin: 0; flex: 1; min-width: 0; }
+  .head { display: flex; align-items: center; gap: 8px; }
+  p { margin: 0; }
+
+  .muted { color: var(--muted); } .faint { color: var(--faint); font-size: 13px; line-height: 19px; }
+  .good { color: var(--ok); } .warn, .bad { color: var(--bad); }
+
+  .chip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px;
+          font-size: 12px; font-weight: 500; line-height: normal; white-space: nowrap; flex: none;
+          color: var(--muted); background: rgba(var(--dim-rgb), var(--tint)); }
+  .chip::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+  .chip.ok { color: var(--ok); background: rgba(var(--ok-rgb), var(--tint)); }
+  .chip.info { color: var(--info); background: rgba(var(--info-rgb), var(--tint)); }
+  .chip.bad { color: var(--bad); background: rgba(var(--bad-rgb), var(--tint)); }
+  .chip[hidden] { display: none; }
+
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 19px;
+          color: var(--info); background: rgba(var(--info-rgb), .1); border: 1px solid rgba(var(--info-rgb), .3); }
+  .note::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 4px; margin-top: 6px; background: currentColor; }
+  .note.good { color: var(--ok); background: rgba(var(--ok-rgb), .1); border-color: rgba(var(--ok-rgb), .3); }
+  .note.bad, .note.warn { color: var(--bad); background: rgba(var(--bad-rgb), .1); border-color: rgba(var(--bad-rgb), .3); }
+  .note > div { flex: 1; min-width: 0; }
+
+  .field { display: grid; gap: 3px; min-width: 0; }
+  .field > span { font-size: 11.5px; line-height: normal; color: var(--faint); }
+  .field > .mono { font-size: 12.5px; line-height: 18px; color: var(--text); }
+  .well { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; }
+  .well.msg { gap: 4px; font-size: 12px; line-height: 18px; color: var(--muted); }
+  .well.msg > :first-child { color: var(--text); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .amount { display: flex; align-items: baseline; gap: 6px; line-height: normal; white-space: nowrap; }
+  .amount b { font-size: 30px; font-weight: 400; }
+  .amount span { font-size: 14px; color: var(--faint); }
+  .amount.dim b { color: var(--faint); }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); }
+
+  label { display: grid; gap: 6px; font-size: 11.5px; line-height: normal; color: var(--faint); }
+  input, textarea { font: inherit; font-size: 13px; color: var(--text); background: var(--input); border: 1px solid var(--line2);
+                    border-radius: 10px; padding: 12px; width: 100%; }
+  textarea { min-height: 84px; resize: vertical; font-size: 12px; line-height: 18px; }
+  input::placeholder, textarea::placeholder { color: var(--faint); font-family: "Google Sans Flex", "Google Sans", Roboto, system-ui, sans-serif; font-size: 13px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--info); }
+
+  .actions { display: grid; gap: 8px; }
+  .row { display: flex; gap: 10px; }
+  .row > button { flex: 1; min-width: 0; }
+  button { font: inherit; font-size: 14.5px; font-weight: 500; line-height: normal; height: 44px; padding: 0 14px; width: 100%;
+           border-radius: 10px; cursor: pointer; color: var(--text); background: var(--raised); border: 1px solid var(--line2); }
+  button.primary { background: var(--pri-bg); color: var(--pri-fg); border-color: transparent; }
+  button.danger { color: var(--bad); background: rgba(var(--bad-rgb), .1); border-color: rgba(var(--bad-rgb), .3); }
+  button:active { opacity: .85; }
+  .pre { white-space: pre-wrap; font-size: 12px; line-height: 18px; }
+  .wrap { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 2.14286L12.8571 11.7857H2.14286L7.5 2.14286Z"/></svg></div>
+    <div class="brand"><b>Iceberg</b><span>Phone companion</span></div>
+    <span id="pc" class="chip ok" hidden>PC connected</span>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="module" nonce="__NONCE__">/*__BUNDLE__*/</script>
+</body>
+</html>

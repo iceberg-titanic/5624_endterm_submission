@@ -1,0 +1,18 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Iceberg build tool: fetch pinned dependencies, lock, check, bundle and package the installers (cargo xtask ...)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+toml = "0.9"
+sha2 = "0.10"
+flate2 = "1"
+tar = "0.4"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+lzma-rs = "0.3"
+ruzstd = "0.8"

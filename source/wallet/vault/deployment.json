@@ -1,0 +1,11 @@
+{
+  "hasher": "0x8180266d4c23ceb16334c92cbd9d379a6ddcab00",
+  "verifier": "0x1733788ffa6a25bc4f4dd7ab40aa3fb6405f4eae",
+  "vault": "0x4ad9b8c3e0baf22f4a8e27b521b59aca5d0bca63",
+  "denomination": "10000000000000000",
+  "fromBlock": "12255517",
+  "previous": [
+    {"vault": "0xa854327e4efd96238ef6d21adb3244de939749b3", "denomination": "100000000000000000", "fromBlock": "12249450"},
+    {"vault": "0xc86be4ae9d883ed96ba498341ff82af21f191db9", "denomination": "100000000000000000", "fromBlock": "12241915"}
+  ]
+}

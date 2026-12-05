@@ -1,0 +1,1696 @@
+{
+  "commit": "3495fafb",
+  "dirty": true,
+  "tasks": [
+    {
+      "task": "ETH send",
+      "text": "send 0.1 eth to bob",
+      "result": "signed and sent (sent)",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret",
+        "request_approval",
+        "approve",
+        "pw_sign"
+      ],
+      "app_to_handler": [
+        {
+          "method": "eth_chainId",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBalance",
+          "function": "",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "session",
+          "source": "provider",
+          "calls": 3
+        },
+        {
+          "method": "eth_call",
+          "function": "privateVault",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "remainingToday",
+          "source": "provider",
+          "calls": 3
+        },
+        {
+          "method": "eth_call",
+          "function": "paused",
+          "source": "provider",
+          "calls": 4
+        },
+        {
+          "method": "eth_call",
+          "function": "isAllowedRecipient",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_estimateGas",
+          "function": "execute",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBlockByNumber",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_maxPriorityFeePerGas",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_getTransactionCount",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_sendRawTransaction",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getTransactionReceipt",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        }
+      ],
+      "handler_to_provider": [
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_maxPriorityFeePerGas",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getTransactionCount",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "session key"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_estimateGas",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "contact bob",
+            "session key",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getTransactionReceipt",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        }
+      ],
+      "provider_headers": {
+        "content-type": [
+          "application/json"
+        ],
+        "accept": [
+          "*/*"
+        ],
+        "user-agent": [
+          "Mozilla/5.0"
+        ],
+        "host": [
+          "127.0.0.1:50611"
+        ],
+        "content-length": [
+          "115",
+          "125",
+          "136",
+          "141",
+          "200",
+          "328",
+          "59",
+          "72",
+          "82"
+        ]
+      },
+      "relayed": [
+        {
+          "hash": "0x7f86195edb2ef1c8e89dfd72b18c0ef90a53eae20c099ab0ea47a67e3a8573cb",
+          "seen_by_peer": true
+        }
+      ],
+      "signed_bytes_to_provider": 0
+    },
+    {
+      "task": "token send",
+      "text": "pay bob 5 usdc",
+      "result": "signed and sent (sent)",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret",
+        "request_approval",
+        "approve",
+        "pw_sign"
+      ],
+      "app_to_handler": [
+        {
+          "method": "eth_chainId",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBalance",
+          "function": "",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "session",
+          "source": "provider",
+          "calls": 3
+        },
+        {
+          "method": "eth_call",
+          "function": "privateVault",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "remainingToday",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "paused",
+          "source": "provider",
+          "calls": 4
+        },
+        {
+          "method": "eth_call",
+          "function": "isAllowedRecipient",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "tokenRemainingToday",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "tokenLimits",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "balanceOf",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_estimateGas",
+          "function": "transferToken",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBlockByNumber",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_maxPriorityFeePerGas",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_getTransactionCount",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_sendRawTransaction",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getTransactionReceipt",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        }
+      ],
+      "handler_to_provider": [
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_maxPriorityFeePerGas",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getTransactionCount",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "session key"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_estimateGas",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "USDC",
+            "contact bob",
+            "session key",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getTransactionReceipt",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        }
+      ],
+      "provider_headers": {
+        "content-type": [
+          "application/json"
+        ],
+        "accept": [
+          "*/*"
+        ],
+        "user-agent": [
+          "Mozilla/5.0"
+        ],
+        "host": [
+          "127.0.0.1:50611"
+        ],
+        "content-length": [
+          "115",
+          "125",
+          "136",
+          "141",
+          "200",
+          "392",
+          "59",
+          "72",
+          "82"
+        ]
+      },
+      "relayed": [
+        {
+          "hash": "0x5d7bd5f76332876c72ce97a44a75f69e4ccf0a645e8c34a2688760fa2e173af8",
+          "seen_by_peer": true
+        }
+      ],
+      "signed_bytes_to_provider": 0
+    },
+    {
+      "task": "balance read",
+      "text": "what's my balance?",
+      "result": "ok: 2 ETH",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret"
+      ],
+      "app_to_handler": [
+        {
+          "method": "eth_chainId",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBalance",
+          "function": "",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "session",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "privateVault",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "remainingToday",
+          "source": "provider",
+          "calls": 2
+        },
+        {
+          "method": "eth_call",
+          "function": "paused",
+          "source": "provider",
+          "calls": 2
+        }
+      ],
+      "handler_to_provider": [
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        }
+      ],
+      "provider_headers": {
+        "content-type": [
+          "application/json"
+        ],
+        "accept": [
+          "*/*"
+        ],
+        "user-agent": [
+          "Mozilla/5.0"
+        ],
+        "host": [
+          "127.0.0.1:50611"
+        ],
+        "content-length": [
+          "115",
+          "136",
+          "59"
+        ]
+      },
+      "relayed": [],
+      "signed_bytes_to_provider": 0
+    },
+    {
+      "task": "history read",
+      "text": "show my transaction history",
+      "result": "ok: No transactions from this wallet's session yet.",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret"
+      ],
+      "app_to_handler": [
+        {
+          "method": "eth_chainId",
+          "function": "",
+          "source": "verified",
+          "calls": 1
+        },
+        {
+          "method": "eth_getBalance",
+          "function": "",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "session",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "privateVault",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "remainingToday",
+          "source": "provider",
+          "calls": 1
+        },
+        {
+          "method": "eth_call",
+          "function": "paused",
+          "source": "provider",
+          "calls": 1
+        }
+      ],
+      "handler_to_provider": [
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "handler",
+          "addresses": []
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "provider (state_rpc_url)",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "handler",
+          "addresses": [
+            "wallet"
+          ]
+        }
+      ],
+      "provider_headers": {
+        "content-type": [
+          "application/json"
+        ],
+        "accept": [
+          "*/*"
+        ],
+        "user-agent": [
+          "Mozilla/5.0"
+        ],
+        "host": [
+          "127.0.0.1:50611"
+        ],
+        "content-length": [
+          "115",
+          "136",
+          "59"
+        ]
+      },
+      "relayed": [],
+      "signed_bytes_to_provider": 0
+    }
+  ],
+  "probes": [
+    {
+      "probe": "chain id",
+      "method": "eth_chainId",
+      "answers": [
+        {
+          "source": "verified",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": []
+        }
+      ]
+    },
+    {
+      "probe": "block number",
+      "method": "eth_blockNumber",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_blockNumber"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "newest block",
+      "method": "eth_getBlockByNumber",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getBlockByNumber"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "gas price",
+      "method": "eth_gasPrice",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_gasPrice"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "priority fee",
+      "method": "eth_maxPriorityFeePerGas",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": [
+            "eth_maxPriorityFeePerGas"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "fee history",
+      "method": "eth_feeHistory",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_feeHistory"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "balance, latest",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getBalance"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "nonce, latest",
+      "method": "eth_getTransactionCount",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getTransactionCount"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "nonce, pending",
+      "method": "eth_getTransactionCount",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": [
+            "eth_getTransactionCount"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "code, latest",
+      "method": "eth_getCode",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getCode"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "storage slot, latest",
+      "method": "eth_getStorageAt",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 32,
+          "provider_received": [
+            "eth_getStorageAt"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "call, latest",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_call"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "estimate",
+      "method": "eth_estimateGas",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 32,
+          "provider_received": [
+            "eth_estimateGas"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "access list",
+      "method": "eth_createAccessList",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": [
+            "eth_createAccessList"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "balance, 5 blocks back",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 32,
+          "provider_received": [
+            "eth_getBalance"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "call, 5 blocks back",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_call"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "balance, 5000 blocks back",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getBalance"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "call, 5000 blocks back",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": [
+            "eth_call"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "call with a state override",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 32,
+          "provider_received": [
+            "eth_call"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "account proof",
+      "method": "eth_getProof",
+      "answers": [
+        {
+          "source": "verified",
+          "ok": false,
+          "error": "no fresh verified state",
+          "ms": 16,
+          "provider_received": []
+        }
+      ]
+    },
+    {
+      "probe": "logs of a contract, last 20 blocks",
+      "method": "eth_getLogs",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getLogs"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "logs of a contract, 5000 blocks back",
+      "method": "eth_getLogs",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 31,
+          "provider_received": [
+            "eth_getLogs"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "receipt of an unknown transaction",
+      "method": "eth_getTransactionReceipt",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 32,
+          "provider_received": [
+            "eth_getTransactionReceipt"
+          ]
+        }
+      ]
+    },
+    {
+      "probe": "an unknown transaction",
+      "method": "eth_getTransactionByHash",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 16,
+          "provider_received": [
+            "eth_getTransactionByHash"
+          ]
+        }
+      ]
+    }
+  ],
+  "probe_provider_requests": [
+    {
+      "method": "eth_chainId",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_blockNumber",
+      "data_kinds": "-",
+      "calls": 2
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_gasPrice",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_maxPriorityFeePerGas",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_feeHistory",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_getBalance",
+      "data_kinds": "address",
+      "calls": 3
+    },
+    {
+      "method": "eth_getTransactionCount",
+      "data_kinds": "address",
+      "calls": 2
+    },
+    {
+      "method": "eth_getCode",
+      "data_kinds": "address",
+      "calls": 1
+    },
+    {
+      "method": "eth_getStorageAt",
+      "data_kinds": "address",
+      "calls": 1
+    },
+    {
+      "method": "eth_call",
+      "data_kinds": "calldata, address",
+      "calls": 4
+    },
+    {
+      "method": "eth_estimateGas",
+      "data_kinds": "calldata, address",
+      "calls": 1
+    },
+    {
+      "method": "eth_createAccessList",
+      "data_kinds": "calldata, address",
+      "calls": 1
+    },
+    {
+      "method": "eth_getLogs",
+      "data_kinds": "log_filter, address",
+      "calls": 2
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "data_kinds": "-",
+      "calls": 1
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "data_kinds": "-",
+      "calls": 1
+    }
+  ],
+  "failures": []
+}

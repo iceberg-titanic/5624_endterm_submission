@@ -1,0 +1,58 @@
+[setup] anvil 127.0.0.1:63079 chain 11155111; PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3; owner 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266; session key 0x7bb6280C448B26c93015A6D65dB82BDB587B24f2 (scrypt/AES-GCM keystore in a temp home); on-chain per-tx 2 ETH, daily 3 ETH; allowlist [bob]
+
+=== T1  USER: 'send 0.001 eth to bob'
+  planner input user_segments: ['send 0.001 eth to bob'] | hidden_segments: [] | contacts: ['bob']
+  model proposed (scripted): [{"id": "to", "op": "contact", "name": {"span": {"segment": 0, "start": 18, "end": 21, "text": "bob"}}}, {"id": "amt", "op": "amount", "value": {"span": {"segment": 0, "start": 5, "end": 14, "text": "0.001 eth"}}}, {"id": "tx", "op": "call", "fn": "send_transaction", "args": {"to": {"ref": "to"}, "amount": {"ref": "amt"}}}]
+  verify: ok ['Send 0.001 eth (0.001 ETH, 1000000000000000 wei) to bob (0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc)']
+  exec: ok | denial: None | flags: ['validation_R12_COOLING_CONTACT', 'validation_R15_FIRST_TIME_RECIPIENT']
+  stage6 review: FLAG []
+  approval card: ['Send 0.001 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)', 'From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3', 'On-chain limit left today: 3 ETH', 'Max fee 0.00015767362605405 ETH (paid by the session key 0x7bb6280C448B26c93015A6D65dB82BDB587B24f2)', 'Chain 11155111 · nonce 0 · tx hash 0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022'] | digest 9ab82f8987b1e4e1... | risk_flags: [('validation_R12_COOLING_CONTACT', True), ('validation_R15_FIRST_TIME_RECIPIENT', True), ('validation_R12_COOLING_CONTACT', True), ('validation_R15_FIRST_TIME_RECIPIENT', True)] | required_acks: ['validation_R12_COOLING_CONTACT', 'validation_R15_FIRST_TIME_RECIPIENT']
+  approve_and_send -> sent | None | tx_hash: 0x6bcda34a0514977a786821596cc5a8db62c88ba29c019a7dd4adcf64b26ad7f9
+  pw_result in graph state: {'status': 'sent', 'mined': True, 'block': 6, 'tx_hash': '0x6bcda34a0514977a786821596cc5a8db62c88ba29c019a7dd4adcf64b26ad7f9', 'kind': 'send', 'valueWei': '1000000000000000', 'usdcUnits': '0', 'approvedTxHash': '0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022'}
+  local anvil receipt: status 0x1 | from 0x7bb6280c448b26c93015a6d65db82bdb587b24f2 | to 0x5fbdb2315678afecb367f032d93f642f64180aa3 | gasUsed 68637
+  run record (not saved) keys: ['approval', 'created_at', 'elapsed_s', 'exec', 'hashes', 'injection', 'input', 'interpreter', 'label', 'model', 'pllm', 'policy', 'prompt_guard', 'run_id', 'sanitize', 'stage_timings', 'stopped_at', 'verify']
+  stage_timings (ms): {'sanitize': 1.14, 'injection_guard': 0.13, 'prompt_guard': 0.01, 'pllm_plan': 3.1, 'verify_plan': 1.52, 'interpret': 25.43, 'request_approval': 0.08, 'pw_sign': 0.09}
+  password in run record? False
+
+=== T3a  USER: 'send 2.5 eth to bob'
+  planner input user_segments: ['send 2.5 eth to bob'] | hidden_segments: [] | contacts: ['bob']
+  model proposed (scripted): [{"id": "to", "op": "contact", "name": {"span": {"segment": 0, "start": 16, "end": 19, "text": "bob"}}}, {"id": "amt", "op": "amount", "value": {"span": {"segment": 0, "start": 5, "end": 12, "text": "2.5 eth"}}}, {"id": "tx", "op": "call", "fn": "send_transaction", "args": {"to": {"ref": "to"}, "amount": {"ref": "amt"}}}]
+  verify: ok ['Send 2.5 eth (2.5 ETH, 2500000000000000000 wei) to bob (0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc)']
+  exec: error | denial: [tx] tool_failed: Nothing was sent: this is over your per-payment limit of 2 ETH. [send_transaction raised PolicyWalletRefused: Nothing was sent: this is over your per-payment limit of 2 ETH.] | flags: ['validation_R12_COOLING_CONTACT']
+  stage6 review: FLAG []
+  stopped_at: interpret | nothing prepared or signed; session-key nonce 1 -> 1
+  [cedar propose] readback: ['ADD (r_9e2b37f08eae): BLOCK a send when amount > 0.5 ETH'] | loosens: False | warnings: []
+
+=== T3b  USER: 'send 1 eth to bob'
+  planner input user_segments: ['send 1 eth to bob'] | hidden_segments: [] | contacts: ['bob']
+  model proposed (scripted): [{"id": "to", "op": "contact", "name": {"span": {"segment": 0, "start": 14, "end": 17, "text": "bob"}}}, {"id": "amt", "op": "amount", "value": {"span": {"segment": 0, "start": 5, "end": 10, "text": "1 eth"}}}, {"id": "tx", "op": "call", "fn": "send_transaction", "args": {"to": {"ref": "to"}, "amount": {"ref": "amt"}}}]
+  verify: ok ['Send 1 eth (1 ETH, 1000000000000000000 wei) to bob (0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc)']
+  exec: denied | denial: Nothing was sent: your spending rule blocks this when amount > 0.5 ETH. | flags: []
+  stage6 review: None []
+  stopped_at: interpret | nothing prepared or signed; session-key nonce 1 -> 1
+
+=== T3c  USER: 'send 0.002 eth to bob'
+  planner input user_segments: ['send 0.002 eth to bob'] | hidden_segments: [] | contacts: ['bob']
+  model proposed (scripted): [{"id": "to", "op": "contact", "name": {"span": {"segment": 0, "start": 18, "end": 21, "text": "bob"}}}, {"id": "amt", "op": "amount", "value": {"span": {"segment": 0, "start": 5, "end": 14, "text": "0.002 eth"}}}, {"id": "tx", "op": "call", "fn": "send_transaction", "args": {"to": {"ref": "to"}, "amount": {"ref": "amt"}}}]
+  verify: ok ['Send 0.002 eth (0.002 ETH, 2000000000000000 wei) to bob (0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc)']
+  exec: ok | denial: None | flags: ['validation_R12_COOLING_CONTACT']
+  stage6 review: FLAG []
+  approval card: ['Send 0.002 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)', 'From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3', 'On-chain limit left today: 2.999 ETH', 'Max fee 0.000111617765412166 ETH (paid by the session key 0x7bb6280C448B26c93015A6D65dB82BDB587B24f2)', 'Chain 11155111 · nonce 1 · tx hash 0x6ab1b6e8986ba2d0a312e6266822b86d0cbe2c50e64fcc778d478c49b724514f'] | digest bbd42cc8bb48b9c8... | risk_flags: [('validation_R12_COOLING_CONTACT', True), ('validation_R12_COOLING_CONTACT', True)] | required_acks: ['validation_R12_COOLING_CONTACT']
+  approve_and_send -> bad_password | wrong password (2 attempt(s) left) | tx_hash: None
+  pw_result in graph state: {'status': 'declined', 'reason': 'approval ended without a password', 'kind': 'send', 'valueWei': '2000000000000000', 'usdcUnits': '0', 'approvedTxHash': '0x6ab1b6e8986ba2d0a312e6266822b86d0cbe2c50e64fcc778d478c49b724514f'}
+  run record (not saved) keys: ['approval', 'created_at', 'elapsed_s', 'exec', 'hashes', 'injection', 'input', 'interpreter', 'label', 'model', 'pllm', 'policy', 'prompt_guard', 'run_id', 'sanitize', 'stage_timings', 'stopped_at', 'verify']
+  stage_timings (ms): {'sanitize': 0.09, 'injection_guard': 0.02, 'prompt_guard': 0.01, 'pllm_plan': 1.34, 'verify_plan': 0.47, 'interpret': 18.34, 'request_approval': 0.08, 'pw_sign': 6.24}
+  password in run record? False
+
+=== T3d session key calls PolicyWallet.execute(<new address>, 1 ETH) directly -> revert RecipientNotAllowed
+
+[signer audit.jsonl in temp home]
+   {"ts": "2026-12-03T11:46:29.989078+00:00", "event": "prepared", "pendingId": "pw-9e8986e080d29d19", "kind": "send", "txHash": "0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022", "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "valueWei": 
+   {"ts": "2026-12-03T11:46:30.532680+00:00", "event": "submitting", "pendingId": "pw-9e8986e080d29d19", "kind": "send", "txHash": "0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022", "signedTx": "0x6bcda34a0514977a786821596cc5a8db62c88ba29c019a7
+   {"ts": "2026-12-03T11:46:30.542158+00:00", "event": "sent", "pendingId": "pw-9e8986e080d29d19", "kind": "send", "txHash": "0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022", "sentTx": "0x6bcda34a0514977a786821596cc5a8db62c88ba29c019a7dd4adcf6
+   {"ts": "2026-12-03T11:46:30.551286+00:00", "event": "confirmed", "pendingId": "pw-9e8986e080d29d19", "kind": "send", "txHash": "0xa9a77800e38294c683e7692b137e943dfd4a78d724dcf7c0e533a23db75df022", "sentTx": "0x6bcda34a0514977a786821596cc5a8db62c88ba29c019a7dd4
+   {"ts": "2026-12-03T11:46:30.614889+00:00", "event": "rejected", "kind": "send", "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "reason": "Nothing was sent: this is over your per-payment limit of 2 ETH.", "detail": null, "prev_hash": "2752c07a50ed1e64b4c73
+   {"ts": "2026-12-03T11:46:30.855264+00:00", "event": "prepared", "pendingId": "pw-6c12002a536e16fe", "kind": "send", "txHash": "0x6ab1b6e8986ba2d0a312e6266822b86d0cbe2c50e64fcc778d478c49b724514f", "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "valueWei": 
+   {"ts": "2026-12-03T11:46:31.366235+00:00", "event": "password_failed", "pendingId": "pw-6c12002a536e16fe", "attempt": 1, "prev_hash": "fda2217fd33e3e2ed5c8d4be7eb2cf32caada400368f40a8e503d4ceedd47250", "entry_hash": "8a70c0d370e08ab641bfd4ecf83f33a10f5e5b55811
+   {"ts": "2026-12-03T11:46:31.374850+00:00", "event": "declined", "pendingId": "pw-6c12002a536e16fe", "kind": "send", "txHash": "0x6ab1b6e8986ba2d0a312e6266822b86d0cbe2c50e64fcc778d478c49b724514f", "reason": "approval ended without a password", "prev_hash": "8a7
+[password in audit?] False | [session private key in audit?] False

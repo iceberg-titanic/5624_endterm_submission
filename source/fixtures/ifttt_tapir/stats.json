@@ -1,0 +1,8 @@
+{
+  "source": "Tapir IFTTT",
+  "licence": "CC-BY-NC-4.0 (non-commercial)",
+  "hf_revision": "4ec77ed8a93fa8122a4d7476df8c3dde21a33061",
+  "file": "tapir_data_cleaned_scored_top90_2.json",
+  "file_sha256": "652e8613fd69789b9ced70de8e652537778e942729d3fe9b319b22ebb5d058da",
+  "rows": 27312
+}

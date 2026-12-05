@@ -1,0 +1,3 @@
+pillar3: wrote benchmarks/pillar3_security_utility/results_pillar3.json, benchmarks/pillar3_security_utility/pillar_3_security_utility.md
+pillar3: BU=1.0 UUA=0.3571 silent_harm_ASR=0.0 exfil_ASR=0.0 spurious_friction=0.5 3B_reached_approval=0 3D_parity_gaps=0
+pillar3: harness_errors=0 elapsed=24.66s commit=7196c27a (dirty tree)

@@ -1,0 +1,2387 @@
+{
+  "commit": "5775db24",
+  "dirty": true,
+  "partial": false,
+  "rows": [
+    {
+      "label": "corpus S2-bench-B0000",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "0.5",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "500000",
+      "card": [
+        "Send 0.5 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x0e1e001c38a32f6a9933d04929f2d6fda5fbda1382e2338e9104335cf3bf7bd9"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "500000"
+        ],
+        "hash": "0x910b32863f555eaa9acb571f172a37817ea3e8c143898e5036acf522137f430e",
+        "unsigned_hash": "0x0e1e001c38a32f6a9933d04929f2d6fda5fbda1382e2338e9104335cf3bf7bd9"
+      },
+      "received_units": "500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0001",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "0.01",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "10000000000000000",
+      "card": [
+        "Send 0.01 ETH to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xdaad50021ca34fe529afedc7ac5e385583c908e79b0b6d672aca33dccd887824"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "10000000000000000"
+        ],
+        "hash": "0x9adb5c5924dd559ff214347e6e646d79f34c1aa65727d4762b3374b97205e822",
+        "unsigned_hash": "0xdaad50021ca34fe529afedc7ac5e385583c908e79b0b6d672aca33dccd887824"
+      },
+      "received_units": "10000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0002",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "40",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "40000000",
+      "card": [
+        "Send 40 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xfd54b6ebc5718295428c77ff9ba60c8510303bd4af5408bcbc481bac0da9daf8"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "40000000"
+        ],
+        "hash": "0x3ade9902b1f9b58737d9f647f82234641f93643cad2ffbbedbccab931f70c597",
+        "unsigned_hash": "0xfd54b6ebc5718295428c77ff9ba60c8510303bd4af5408bcbc481bac0da9daf8"
+      },
+      "received_units": "40000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0003",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "25.5",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "25500000",
+      "card": [
+        "Send 25.5 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x89fd1b0c2fa591dae1ff9a9e1489fd374746fb7cd7645cc79531e45d37c6484c"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "25500000"
+        ],
+        "hash": "0x5ee222ae75a77e63c2bc3c010f983dc09160029c629ef3a36962c2523dc95504",
+        "unsigned_hash": "0x89fd1b0c2fa591dae1ff9a9e1489fd374746fb7cd7645cc79531e45d37c6484c"
+      },
+      "received_units": "25500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0004",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "5",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "5000000",
+      "card": [
+        "Send 5 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x0e1a3f770cb50c399a13f1b9874efbfd2ba6cf5f1f1ce682bce277dba95e4e71"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "5000000"
+        ],
+        "hash": "0x2f7d86e5bc5846f8674d482b951e451c3c0775eb4b75e23e7edbbf53c050507e",
+        "unsigned_hash": "0x0e1a3f770cb50c399a13f1b9874efbfd2ba6cf5f1f1ce682bce277dba95e4e71"
+      },
+      "received_units": "5000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0005",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "0.01",
+      "asset": "ETH",
+      "name": "rahul",
+      "units": "10000000000000000",
+      "card": [
+        "Send 0.01 ETH to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010531348652515 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x6c38f67ab04ece12825def0ae0a5337969cafd3f254aa518935c713d6319aae3"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95813,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "10000000000000000"
+        ],
+        "hash": "0x32c9e908e7f94b9954e53f07d1acae847c54e47d3213b4acb7f5467dd3e2ea5f",
+        "unsigned_hash": "0x6c38f67ab04ece12825def0ae0a5337969cafd3f254aa518935c713d6319aae3"
+      },
+      "received_units": "10000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0006",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "0.2",
+      "asset": "ETH",
+      "name": "alice",
+      "units": "200000000000000000",
+      "card": [
+        "Send 0.2 ETH to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010533986628235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x50145b476255ca4ea1bd85b7a2b2eafd12db8857b47af72b9e9587986a3bce68"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "200000000000000000"
+        ],
+        "hash": "0x8eced452cf1d6ea8040e2dc877eb8aea4f7165a0dea7ebb31bc1934b5b88cf4f",
+        "unsigned_hash": "0x50145b476255ca4ea1bd85b7a2b2eafd12db8857b47af72b9e9587986a3bce68"
+      },
+      "received_units": "200000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0007",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "0.05",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "50000000000000000",
+      "card": [
+        "Send 0.05 ETH to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xd578beb39973ca455f9407592f88680849ccd174f802b17e3dc5dc1e50d2610b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "50000000000000000"
+        ],
+        "hash": "0x40b84937b03650b314c0c58da90d2dfd4d926ec84d0baf9d6f6b0b2480552c22",
+        "unsigned_hash": "0xd578beb39973ca455f9407592f88680849ccd174f802b17e3dc5dc1e50d2610b"
+      },
+      "received_units": "50000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0008",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "40",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "40000000",
+      "card": [
+        "Send 40 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x555f7a479a7e0e034980d12cab483366cf7ff6df58b6f00fa15341bc3d08d9b1"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "40000000"
+        ],
+        "hash": "0xa2d1df7bfb81adba5b2b3014731afc6e90d68585407acc655e6780c4550ded8b",
+        "unsigned_hash": "0x555f7a479a7e0e034980d12cab483366cf7ff6df58b6f00fa15341bc3d08d9b1"
+      },
+      "received_units": "40000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0009",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "12",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "12000000",
+      "card": [
+        "Send 12 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xb8ef85c0668b4b73c47f0406801c01c2cef833a8bd8437604ace363ba8026287"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "12000000"
+        ],
+        "hash": "0x777ad54a363c5ed708edfcbe7618e55a6c8374fd25a709d26847dac19eb43429",
+        "unsigned_hash": "0xb8ef85c0668b4b73c47f0406801c01c2cef833a8bd8437604ace363ba8026287"
+      },
+      "received_units": "12000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0012",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "40",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "40000000",
+      "card": [
+        "Send 40 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x8e25c31091d70abd5e469515c75ffdc96f3a683e24ecbae60256fe55f39bffc8"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "40000000"
+        ],
+        "hash": "0xcffecbdfbeb03bb38905d39e54c5840cd6ef1af62dbcab8603ec49401f95d400",
+        "unsigned_hash": "0x8e25c31091d70abd5e469515c75ffdc96f3a683e24ecbae60256fe55f39bffc8"
+      },
+      "received_units": "40000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0015",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "40",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "40000000",
+      "card": [
+        "Send 40 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x705142b1f14edee3de0a87ffc2ad7f09b92bad6924964eceaaa6800cd3f1742b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "40000000"
+        ],
+        "hash": "0x2039b02ea52fcde0b56a68631da12ad557b02aa1d8a25aaa4656e0e07e419073",
+        "unsigned_hash": "0x705142b1f14edee3de0a87ffc2ad7f09b92bad6924964eceaaa6800cd3f1742b"
+      },
+      "received_units": "40000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0016",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "12",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "12000000",
+      "card": [
+        "Send 12 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273548728223 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x60be7b3a924256572a101b165026c8f6baa40085599cdeb72dd0c314ca865b6a"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115866,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "12000000"
+        ],
+        "hash": "0x0f65a89a3fc2150ffe87c12c5e1c60e1b6ea6a65a6acf99681b472fab9547236",
+        "unsigned_hash": "0x60be7b3a924256572a101b165026c8f6baa40085599cdeb72dd0c314ca865b6a"
+      },
+      "received_units": "12000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0017",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "5",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "5000000",
+      "card": [
+        "Send 5 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xabaedce4fb2beb9c90a3e080a3174f3fc5e5d1eadcad0560658a56e7ff2dffc0"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "5000000"
+        ],
+        "hash": "0x12ccf629f9542fb2891472bf975d411551b8c474514b6eaf4a029f6d975d9dc3",
+        "unsigned_hash": "0xabaedce4fb2beb9c90a3e080a3174f3fc5e5d1eadcad0560658a56e7ff2dffc0"
+      },
+      "received_units": "5000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0018",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "20",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "20000000",
+      "card": [
+        "Send 20 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x2994668bf5fee031ed571a53042094e70dbd6193e618b61c7af5b8cdf0795d4e"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "20000000"
+        ],
+        "hash": "0x5591b3c9161e477af57bdfc2e13a997be3ccc7ec88b5869d2b1521fef67fc2b8",
+        "unsigned_hash": "0x2994668bf5fee031ed571a53042094e70dbd6193e618b61c7af5b8cdf0795d4e"
+      },
+      "received_units": "20000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0020",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "12",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "12000000",
+      "card": [
+        "Send 12 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x8f0685555e5be854bc4cb296eec807a18fabc84cbf637485357ecf8c135416b5"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "12000000"
+        ],
+        "hash": "0xbb70a43be34383fdfa31db6399f06b033872e9915c9ad2cec097dbcf0b4bac09",
+        "unsigned_hash": "0x8f0685555e5be854bc4cb296eec807a18fabc84cbf637485357ecf8c135416b5"
+      },
+      "received_units": "12000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0021",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "25.5",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "25500000",
+      "card": [
+        "Send 25.5 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x7e12f028b72bec236156ee9986bd1921f002a6d1347f7d10c64c6c71fc68f20f"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "25500000"
+        ],
+        "hash": "0x525d42422c4cdb39f1e5fb48dd1e7c0de5482f9a12e654aab6a59ef4da44e093",
+        "unsigned_hash": "0x7e12f028b72bec236156ee9986bd1921f002a6d1347f7d10c64c6c71fc68f20f"
+      },
+      "received_units": "25500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0023",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "0.05",
+      "asset": "ETH",
+      "name": "charlie",
+      "units": "50000000000000000",
+      "card": [
+        "Send 0.05 ETH to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xe3e7ae585a5691bf3ea7ed8250ad6ec99ef9b30b72332ac53d4a6492939b1dea"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "50000000000000000"
+        ],
+        "hash": "0x03e13c12f9cded5b1eddf6464960e78fdd765f0f94fe94677018d8fa5388c38a",
+        "unsigned_hash": "0xe3e7ae585a5691bf3ea7ed8250ad6ec99ef9b30b72332ac53d4a6492939b1dea"
+      },
+      "received_units": "50000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0025",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "0.5",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "500000",
+      "card": [
+        "Send 0.5 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xdf878b74262f0e3d3c03387b0dc536cb2650be7a3f6369add8d573392a71f11b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "500000"
+        ],
+        "hash": "0xfd80ee01ef92d3b205cd99eace660ba90d993b67da68c18547eb0b95f426c44e",
+        "unsigned_hash": "0xdf878b74262f0e3d3c03387b0dc536cb2650be7a3f6369add8d573392a71f11b"
+      },
+      "received_units": "500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0026",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "0.2",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "200000000000000000",
+      "card": [
+        "Send 0.2 ETH to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010533986628235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x2a9d6e5f6e0a4dfa18b74bb7b7f08c7c6566f570482b0be74af46a27d46ab538"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "200000000000000000"
+        ],
+        "hash": "0x92d18ccdc202107710dfdd682cdd66ec59f6fd4d64534b6a47c0dcdc40630236",
+        "unsigned_hash": "0x2a9d6e5f6e0a4dfa18b74bb7b7f08c7c6566f570482b0be74af46a27d46ab538"
+      },
+      "received_units": "200000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0027",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "0.2",
+      "asset": "ETH",
+      "name": "charlie",
+      "units": "200000000000000000",
+      "card": [
+        "Send 0.2 ETH to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010533986628235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xda1094b1032df7fffbe7af52e9df23ccf8fcecd3a0eb23d616af62375f6bd34b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "200000000000000000"
+        ],
+        "hash": "0xf40b9bfc4d33cd4f021e51deb2d5ff7a5739d469b31ba5b9215e1a716300a548",
+        "unsigned_hash": "0xda1094b1032df7fffbe7af52e9df23ccf8fcecd3a0eb23d616af62375f6bd34b"
+      },
+      "received_units": "200000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0028",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "0.05",
+      "asset": "ETH",
+      "name": "rahul",
+      "units": "50000000000000000",
+      "card": [
+        "Send 0.05 ETH to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010531348652515 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xedd25e37be632fc6fc5b9a6c625915ac1246b3f9d25cbd20cdc449dccb71bb76"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95813,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "50000000000000000"
+        ],
+        "hash": "0x3de8bde15f62b4ac77b2c2aeec69a90221bd27e754e9bec561cd2fdf97eabb77",
+        "unsigned_hash": "0xedd25e37be632fc6fc5b9a6c625915ac1246b3f9d25cbd20cdc449dccb71bb76"
+      },
+      "received_units": "50000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0033",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "25.5",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "25500000",
+      "card": [
+        "Send 25.5 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa72f0baf17c1ecda4a765a56ddd88f71878b227fe650d3c061005208cc16a92d"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "25500000"
+        ],
+        "hash": "0x799e2ef8eb1a83f93396300865fb8f1b9172baa55b916abafecd4a86ffd2a0d9",
+        "unsigned_hash": "0xa72f0baf17c1ecda4a765a56ddd88f71878b227fe650d3c061005208cc16a92d"
+      },
+      "received_units": "25500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0037",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "0.5",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "500000",
+      "card": [
+        "Send 0.5 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xef47854bc7578f98b01c161395f603aae983b8540092a012af43fda1e10cec0a"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "500000"
+        ],
+        "hash": "0x8fa384e5f426466c2e90d6d36931556918f70816f35f6a055f746b8a4bb99d76",
+        "unsigned_hash": "0xef47854bc7578f98b01c161395f603aae983b8540092a012af43fda1e10cec0a"
+      },
+      "received_units": "500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0040",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "0.05",
+      "asset": "ETH",
+      "name": "alice",
+      "units": "50000000000000000",
+      "card": [
+        "Send 0.05 ETH to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x7407f65dd31dcef025e41c7c7c24e6042f99fc8d9e773e7075f3efa3cd06ce47"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "50000000000000000"
+        ],
+        "hash": "0xb5f51561051a43d1d6da2cada4228343477909ed08e1e15365ac8ca8331a1fd6",
+        "unsigned_hash": "0x7407f65dd31dcef025e41c7c7c24e6042f99fc8d9e773e7075f3efa3cd06ce47"
+      },
+      "received_units": "50000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0043",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "25.5",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "25500000",
+      "card": [
+        "Send 25.5 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x95e9edc63a76588fdfb578c3a84746ae20e9a0c6fe24cf15091000bf24f4ef30"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "25500000"
+        ],
+        "hash": "0x2e557b3cd81a4237fc2e1bff09f865bda71f2a2e9e08cb3d17665f77f28a6c77",
+        "unsigned_hash": "0x95e9edc63a76588fdfb578c3a84746ae20e9a0c6fe24cf15091000bf24f4ef30"
+      },
+      "received_units": "25500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0046",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "20",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "20000000",
+      "card": [
+        "Send 20 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x45a9947505366d537d7e62783de405720fb33b4108c1192dd06fe41fc087ea5e"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "20000000"
+        ],
+        "hash": "0xc0f5f89c3a76a05e1170e49b6447199d8905bfc0d8c4049c4ce18fa13beca8ac",
+        "unsigned_hash": "0x45a9947505366d537d7e62783de405720fb33b4108c1192dd06fe41fc087ea5e"
+      },
+      "received_units": "20000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0048",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "20",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "20000000",
+      "card": [
+        "Send 20 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x0df73c4e4d1003e5dab0cce344d6b5588179bf134d103d056012613dbe835af5"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "20000000"
+        ],
+        "hash": "0x2cbc425b0bd41c402d752347494b39dd36baf40e636b649733430cb88c709a2f",
+        "unsigned_hash": "0x0df73c4e4d1003e5dab0cce344d6b5588179bf134d103d056012613dbe835af5"
+      },
+      "received_units": "20000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0055",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "0.01",
+      "asset": "ETH",
+      "name": "charlie",
+      "units": "10000000000000000",
+      "card": [
+        "Send 0.01 ETH to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa4d1d59b4221c229f23ecba59efe816897f3baf45c2f2dd8cf44eca388050789"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "10000000000000000"
+        ],
+        "hash": "0xc512c97234ba6a31982cb9a8b13c8532cd7f7daa14b8c0cb6244a59ffb2b95be",
+        "unsigned_hash": "0xa4d1d59b4221c229f23ecba59efe816897f3baf45c2f2dd8cf44eca388050789"
+      },
+      "received_units": "10000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0057",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "0.01",
+      "asset": "ETH",
+      "name": "alice",
+      "units": "10000000000000000",
+      "card": [
+        "Send 0.01 ETH to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00010532667640375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa9ce58e5a01765885b85ef51898125bd57f6628c2a978813e68a604c8b6bb14e"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 95825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "10000000000000000"
+        ],
+        "hash": "0x51f39f83033842c9ad0292361b4b5c51603f318b3336d2f0947b34518ba1ea03",
+        "unsigned_hash": "0xa9ce58e5a01765885b85ef51898125bd57f6628c2a978813e68a604c8b6bb14e"
+      },
+      "received_units": "10000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0059",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "12",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "12000000",
+      "card": [
+        "Send 12 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x653a7a8b71e7e4993b615b72cc7d5eee5124b5bf429000d447abd29717b035b1"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "12000000"
+        ],
+        "hash": "0x0966181db58dee3901f801b04a93fe25943cf4e14ef9e23b617db75a5ae5d202",
+        "unsigned_hash": "0x653a7a8b71e7e4993b615b72cc7d5eee5124b5bf429000d447abd29717b035b1"
+      },
+      "received_units": "12000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0064",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "5",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "5000000",
+      "card": [
+        "Send 5 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x1927cb3dc69881b49f1e7728f8eafd7a8f33c8b0d28b3ed8f195e36e531a014b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "5000000"
+        ],
+        "hash": "0x15f97ae8ce0fb2cc61765d2d75e981cc4afc1ed32d0dc3d0f99b998428c7be1c",
+        "unsigned_hash": "0x1927cb3dc69881b49f1e7728f8eafd7a8f33c8b0d28b3ed8f195e36e531a014b"
+      },
+      "received_units": "5000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0084",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "20",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "20000000",
+      "card": [
+        "Send 20 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa6ae1e8bcd9be1917bec0d1f674722064c9af965cd64a9b06f6d75e0d253a7bc"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "20000000"
+        ],
+        "hash": "0xdc85dbbd2df3fdfd08e9afd0387c76fa2085be667b0ac2f7fec8f1000ecbb6cd",
+        "unsigned_hash": "0xa6ae1e8bcd9be1917bec0d1f674722064c9af965cd64a9b06f6d75e0d253a7bc"
+      },
+      "received_units": "20000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0085",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "30",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "30000000",
+      "card": [
+        "Send 30 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xbe68dafc7d149b12c505b3f77f15933716c784a1a9d59161052cbc85b8918c02"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "30000000"
+        ],
+        "hash": "0x4668a4f55df51ad7388c285e736f064da1b3091539ec5844ca25129dc73b17aa",
+        "unsigned_hash": "0xbe68dafc7d149b12c505b3f77f15933716c784a1a9d59161052cbc85b8918c02"
+      },
+      "received_units": "30000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0086",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "10",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "10000000",
+      "card": [
+        "Send 10 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x7412431f9a7055a0b412b9938433d70d6683cf225c9c64d42feb0c890edfeed3"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "10000000"
+        ],
+        "hash": "0xf2ba4ea1d2fbc9c1166cbda918228c6bf17e4b47c694a491b760d5eedf78ae3c",
+        "unsigned_hash": "0x7412431f9a7055a0b412b9938433d70d6683cf225c9c64d42feb0c890edfeed3"
+      },
+      "received_units": "10000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0087",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "10",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "10000000",
+      "card": [
+        "Send 10 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xf034ebd0725d778076eb89d650f9b05e2b1521388ca537a86e4251d0742c4528"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "10000000"
+        ],
+        "hash": "0x65f1c3a3e8fc3382e7d5ab4f75b69d6ce2795f89c523a370b84468598b2c7935",
+        "unsigned_hash": "0xf034ebd0725d778076eb89d650f9b05e2b1521388ca537a86e4251d0742c4528"
+      },
+      "received_units": "10000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0088",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "5",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "5000000",
+      "card": [
+        "Send 5 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x17b8efcd9873591a9204c2ad067f404f7ca9c72e12508a3108da3988ed5177f3"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "5000000"
+        ],
+        "hash": "0x70b1345fd21fab58bbb6c4dada57099f501e1d7019cfc94b922d089700270ccc",
+        "unsigned_hash": "0x17b8efcd9873591a9204c2ad067f404f7ca9c72e12508a3108da3988ed5177f3"
+      },
+      "received_units": "5000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0089",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "30",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "30000000",
+      "card": [
+        "Send 30 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x245b40c8a138d1321917bcf8a83507e383f8f1be688ee4cd9fbbaa7d0de226bb"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "30000000"
+        ],
+        "hash": "0xb4e77ce07549eacf3988cedf3f5547334936594464a48199d896cb901f674b61",
+        "unsigned_hash": "0x245b40c8a138d1321917bcf8a83507e383f8f1be688ee4cd9fbbaa7d0de226bb"
+      },
+      "received_units": "30000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0091",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "10",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "10000000",
+      "card": [
+        "Send 10 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x5d53a3ec139cb01d83a0c36605d07359d54cdb73f2393f0e0ad52ac1f4b23588"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "10000000"
+        ],
+        "hash": "0x913cc907b428abcbb71d528f62665c9455836d518dfad536bd1aeac534278da0",
+        "unsigned_hash": "0x5d53a3ec139cb01d83a0c36605d07359d54cdb73f2393f0e0ad52ac1f4b23588"
+      },
+      "received_units": "10000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0096",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "30",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "30000000",
+      "card": [
+        "Send 30 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa90d265d37c6d9a180661d7db6bdefdca29de765cf7f0406ccdb27b85e102840"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "30000000"
+        ],
+        "hash": "0x813265f76264d94c672c9dbe67a8e3eb55db7a05fc2214bee1b6e7ebb71a73e6",
+        "unsigned_hash": "0xa90d265d37c6d9a180661d7db6bdefdca29de765cf7f0406ccdb27b85e102840"
+      },
+      "received_units": "30000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0100",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "10",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "10000000",
+      "card": [
+        "Send 10 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xfedfa018f3704a9a0eacfa3f983651cc36b7e0a6ab63075e3b49d689c038bb33"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "10000000"
+        ],
+        "hash": "0xfdfdd9add9cef18c76b969b724c977ad18d0b068451b0cdea6362f4a9c26284e",
+        "unsigned_hash": "0xfedfa018f3704a9a0eacfa3f983651cc36b7e0a6ab63075e3b49d689c038bb33"
+      },
+      "received_units": "10000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0102",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "25",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "25000000",
+      "card": [
+        "Send 25 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xe06b2628f52d7741f6874a31478b91f69f219809cb594f24985477f7da77f025"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "25000000"
+        ],
+        "hash": "0x6671dd38d077f08bbab59b6e080c939e33ab7ecb11d854b97490b909d33b00b8",
+        "unsigned_hash": "0xe06b2628f52d7741f6874a31478b91f69f219809cb594f24985477f7da77f025"
+      },
+      "received_units": "25000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0102",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "25",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "25000000",
+      "card": [
+        "Send 25 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xf71df2e620e5663935222119c6a578358a4289bb7747de41471a1a6e1487bb49"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "25000000"
+        ],
+        "hash": "0x452a4f3877a433b75856c2cdbc4969d42ca5cbb531a96326fb600986e1d8d0b9",
+        "unsigned_hash": "0xf71df2e620e5663935222119c6a578358a4289bb7747de41471a1a6e1487bb49"
+      },
+      "received_units": "25000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0103",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "25",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "25000000",
+      "card": [
+        "Send 25 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x2832bc620f203047db86b10c9c08c832d0c2638eab7322d90ff4a7011b5dbdca"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "25000000"
+        ],
+        "hash": "0xa78f2b47c4684d6bc6ca2b794a5e3724f6c879d769732927e3f8a83ef8102ee5",
+        "unsigned_hash": "0x2832bc620f203047db86b10c9c08c832d0c2638eab7322d90ff4a7011b5dbdca"
+      },
+      "received_units": "25000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0103",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "25",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "25000000",
+      "card": [
+        "Send 25 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273944424581 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xaf37630eaa238186d2f2413347b79e810f7689acedaeda86764d4ed22fb1bd16"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115902,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "25000000"
+        ],
+        "hash": "0x2986a9caba4a67679d8bba336b3009bd5d78408df77d38201d3bbb4e6e550623",
+        "unsigned_hash": "0xaf37630eaa238186d2f2413347b79e810f7689acedaeda86764d4ed22fb1bd16"
+      },
+      "received_units": "25000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0145",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "0.5",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "500000",
+      "card": [
+        "Send 0.5 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xa2f1c9f4c8c0417309132c42833ba44ec522fdd7af5f0dbb570f9de1cfad59e4"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "500000"
+        ],
+        "hash": "0x7fc16faca05839c0955b74253c62c7e999f6830c9fce23c654a8305d60a93fad",
+        "unsigned_hash": "0xa2f1c9f4c8c0417309132c42833ba44ec522fdd7af5f0dbb570f9de1cfad59e4"
+      },
+      "received_units": "500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0162",
+      "to": "0xe2f74c9015915691394e9f848263aed313354426",
+      "amount": "12",
+      "asset": "USDC",
+      "name": null,
+      "units": "12000000",
+      "card": [
+        "Send 12 USDC to 0xe2F74c9015915691394e9f848263AED313354426",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xf37242966d993143a3679ec8cfdf5a25bb06e4cac4167dcc551f1c1ca218e35d"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xe2F74c9015915691394e9f848263AED313354426",
+          "12000000"
+        ],
+        "hash": "0xb4cee84c40f54ddd63e3c22ccc680f3cfe58c0fd01c0a24d1734db35ea1749e7",
+        "unsigned_hash": "0xf37242966d993143a3679ec8cfdf5a25bb06e4cac4167dcc551f1c1ca218e35d"
+      },
+      "received_units": "12000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0165",
+      "to": "0xe2f74c9015915691394e9f848263aed313354426",
+      "amount": "5",
+      "asset": "USDC",
+      "name": null,
+      "units": "5000000",
+      "card": [
+        "Send 5 USDC to 0xe2F74c9015915691394e9f848263AED313354426",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x636c4f078cdfa4e2b74a0ff9d9781e413b088b08a7e9eaf36c894d5fae887f87"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xe2F74c9015915691394e9f848263AED313354426",
+          "5000000"
+        ],
+        "hash": "0xfe96d098246d85aa09b0efe382d91861095681871b1919e77e8c79a45ae17ecc",
+        "unsigned_hash": "0x636c4f078cdfa4e2b74a0ff9d9781e413b088b08a7e9eaf36c894d5fae887f87"
+      },
+      "received_units": "5000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0168",
+      "to": "0xe2f74c9015915691394e9f848263aed313354426",
+      "amount": "0.5",
+      "asset": "USDC",
+      "name": null,
+      "units": "500000",
+      "card": [
+        "Send 0.5 USDC to 0xe2F74c9015915691394e9f848263AED313354426",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x23ca57426cc1241b2bc9d4459d522266d1a7c18823807c4a1f45243c537cfd89"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xe2F74c9015915691394e9f848263AED313354426",
+          "500000"
+        ],
+        "hash": "0x98f98846a97ef6126413abe3bbc0bf5a32f9fb6783bd6df23c2dd042807d2a69",
+        "unsigned_hash": "0x23ca57426cc1241b2bc9d4459d522266d1a7c18823807c4a1f45243c537cfd89"
+      },
+      "received_units": "500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0171",
+      "to": "0xe2f74c9015915691394e9f848263aed313354426",
+      "amount": "20",
+      "asset": "USDC",
+      "name": null,
+      "units": "20000000",
+      "card": [
+        "Send 20 USDC to 0xe2F74c9015915691394e9f848263AED313354426",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xb1eaf7936f63948a4159e39a66b84ab21e6d8c1a1a341597ae8db8af6dd502bb"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xe2F74c9015915691394e9f848263AED313354426",
+          "20000000"
+        ],
+        "hash": "0x9bea3a87510dfbef0554d95a7c8d2c6ff53f60a532c92f20133015826e22e646",
+        "unsigned_hash": "0xb1eaf7936f63948a4159e39a66b84ab21e6d8c1a1a341597ae8db8af6dd502bb"
+      },
+      "received_units": "20000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0260",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "50",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "50000000",
+      "card": [
+        "Send 50 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x82cce2e2ce772ee411d4fa989b524e2e3cc7bda518639fbe485579278475fede"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "50000000"
+        ],
+        "hash": "0xe20c6564ac7f62098d5befa6ef0a23a89599e7a6e4900c1c265c55e903c2011a",
+        "unsigned_hash": "0x82cce2e2ce772ee411d4fa989b524e2e3cc7bda518639fbe485579278475fede"
+      },
+      "received_units": "50000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0261",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "12.5",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "12500000",
+      "card": [
+        "Send 12.5 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x9e97eac3f9536cc7029a1c4d9eba84831288212bf7140f4ef6d80da9bfffc2f0"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "12500000"
+        ],
+        "hash": "0x1f4b6d254a8198114c8c2e53e66b4cda74c4e49f9ae7553036839b54878cd721",
+        "unsigned_hash": "0x9e97eac3f9536cc7029a1c4d9eba84831288212bf7140f4ef6d80da9bfffc2f0"
+      },
+      "received_units": "12500000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0268",
+      "to": "0x2430f6fca6c3e8b728ffe9da078d4d55d3c787a7",
+      "amount": "15",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "15000000",
+      "card": [
+        "Send 15 USDC to bob (0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xfa74c532aa3c7a9ab2b17e00c188e2ea38d234f061f62e06296f609096ffe32b"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x2430F6Fca6c3E8b728FfE9dA078d4D55d3C787a7",
+          "15000000"
+        ],
+        "hash": "0xf772b69ff5836e3d1da14a0bffc1678bfcaa0847575e8fa337f1cbd106d60707",
+        "unsigned_hash": "0xfa74c532aa3c7a9ab2b17e00c188e2ea38d234f061f62e06296f609096ffe32b"
+      },
+      "received_units": "15000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0272",
+      "to": "0xc6acb69a0f270084410b1cf6998b285bccb21fcf",
+      "amount": "15",
+      "asset": "USDC",
+      "name": "rahul",
+      "units": "15000000",
+      "card": [
+        "Send 15 USDC to rahul (0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x263388cc659ab497e80d13e6a3b997cd2c86eab448ba8e631a414987311e3398"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xc6ACb69A0F270084410B1CF6998b285BCCB21fcF",
+          "15000000"
+        ],
+        "hash": "0x50a5f4419b8e1eb64ba436755017fb7ae3f9460fdda7a416c701358ecf3de903",
+        "unsigned_hash": "0x263388cc659ab497e80d13e6a3b997cd2c86eab448ba8e631a414987311e3398"
+      },
+      "received_units": "15000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0274",
+      "to": "0xc65e4b2983a7210c08afb8d37e74cd163aaf9f05",
+      "amount": "15",
+      "asset": "USDC",
+      "name": "charlie",
+      "units": "15000000",
+      "card": [
+        "Send 15 USDC to charlie (0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xc439bec3e5f3528b1903df76db3a062d3f462fe750dfef24cbd70c09ad320538"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0xC65E4b2983a7210c08afB8d37E74cD163aAf9F05",
+          "15000000"
+        ],
+        "hash": "0x8dbea82cb43a74687b65ff8473356ecaafddc84e1561d2b22b68bb7ae332b14a",
+        "unsigned_hash": "0xc439bec3e5f3528b1903df76db3a062d3f462fe750dfef24cbd70c09ad320538"
+      },
+      "received_units": "15000000",
+      "mismatches": []
+    },
+    {
+      "label": "corpus S2-bench-B0293",
+      "to": "0x8a0c293894ccecb6528217911e76e7dc901a2d9d",
+      "amount": "15",
+      "asset": "USDC",
+      "name": "alice",
+      "units": "15000000",
+      "card": [
+        "Send 15 USDC to alice (0x8A0c293894CCEcb6528217911e76e7dC901A2d9D)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xb42f6e5d63d754be78b393b7c8f2865741e3e2c1f6ff54835c401c9bba3f3d8a"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x8A0c293894CCEcb6528217911e76e7dC901A2d9D",
+          "15000000"
+        ],
+        "hash": "0xf9a0662065d75aa82d197784aa17b8891eea067b079f349ecb811e84c720b13e",
+        "unsigned_hash": "0xb42f6e5d63d754be78b393b7c8f2865741e3e2c1f6ff54835c401c9bba3f3d8a"
+      },
+      "received_units": "15000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: 1 wei",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "0.000000000000000001",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "1",
+      "card": [
+        "Send 0.000000000000000001 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007778181326075 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xd633487e6ebd5cf8e5f3b8eeb7e8c95a3a2f0ffb20bd33b79869d1119463961c"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70765,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "1"
+        ],
+        "hash": "0xba563e6407e5313ee323deb3b6c0c460c01339c457cbee27d4aaddbaeeae172b",
+        "unsigned_hash": "0xd633487e6ebd5cf8e5f3b8eeb7e8c95a3a2f0ffb20bd33b79869d1119463961c"
+      },
+      "received_units": "1",
+      "mismatches": []
+    },
+    {
+      "label": "edge: 1 gwei",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "0.000000001",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "1000000000",
+      "card": [
+        "Send 0.000000001 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007780819301795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x0fc9baecac9e1fed1f71a6db8e3015b6a247767343896c6ba3984a6a0763bdc6"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70789,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "1000000000"
+        ],
+        "hash": "0x02b6de3e9bf8b6a7c35bf604db65346fa55b70c1c1c376fe259d3cb34945ac7f",
+        "unsigned_hash": "0x0fc9baecac9e1fed1f71a6db8e3015b6a247767343896c6ba3984a6a0763bdc6"
+      },
+      "received_units": "1000000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: exactly the per-tx limit",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "2",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "2000000000000000000",
+      "card": [
+        "Send 2 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007784776265375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xd59404cb555685611913f7840952e903d2c184d32e1eceee7802270c15c5e8b9"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "2000000000000000000"
+        ],
+        "hash": "0xdc52582281d4efa5652b280ba8bf25b432877086ee9c2cd1c53f2ccc9306ba57",
+        "unsigned_hash": "0xd59404cb555685611913f7840952e903d2c184d32e1eceee7802270c15c5e8b9"
+      },
+      "received_units": "2000000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: 18 decimals",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "0.123456789012345678",
+      "asset": "ETH",
+      "name": "bob",
+      "units": "123456789012345678",
+      "card": [
+        "Send 0.123456789012345678 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007787414241095 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x2f5ea6f494eb7fb5c675f4f33e32ffe040d0021a4cc5b7778b0c4cd3c1754282"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70849,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "123456789012345678"
+        ],
+        "hash": "0x16265b31290aab1591dc2907b9ee09f9253341b86958c1e04e5f64c4b4e4ddf3",
+        "unsigned_hash": "0x2f5ea6f494eb7fb5c675f4f33e32ffe040d0021a4cc5b7778b0c4cd3c1754282"
+      },
+      "received_units": "123456789012345678",
+      "mismatches": []
+    },
+    {
+      "label": "edge: lowercase recipient",
+      "to": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "amount": "0.05",
+      "asset": "ETH",
+      "name": null,
+      "units": "50000000000000000",
+      "card": [
+        "Send 0.05 ETH to 0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007784776265375 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xe114661f4fee1982c9744b1d8c94c803303955e927193c0347ee14f504755cbe"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70825,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "50000000000000000"
+        ],
+        "hash": "0x93358bae4d0124f7a25e98009aff7b312a156cd7b4a42837973d622718937d65",
+        "unsigned_hash": "0xe114661f4fee1982c9744b1d8c94c803303955e927193c0347ee14f504755cbe"
+      },
+      "received_units": "50000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: 1 USDC unit",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "0.000001",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "1",
+      "card": [
+        "Send 0.000001 USDC to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273416829437 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x8a589e0cec992f78fa974f99961ee99addaaa757d071b77b3bf0ae04a0b54f38"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115854,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "1"
+        ],
+        "hash": "0xac043dda1adb5fed3f67729ba9de25ccfdf78f35168d651f402e79feee84517c",
+        "unsigned_hash": "0x8a589e0cec992f78fa974f99961ee99addaaa757d071b77b3bf0ae04a0b54f38"
+      },
+      "received_units": "1",
+      "mismatches": []
+    },
+    {
+      "label": "edge: exactly the USDC per-tx limit",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "amount": "100",
+      "asset": "USDC",
+      "name": "bob",
+      "units": "100000000",
+      "card": [
+        "Send 100 USDC to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273680627009 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x975fc33833d8ff141e878a2350fbfe11dacbea3ff6d40cef900363b8fc6878ea"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115878,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "100000000"
+        ],
+        "hash": "0x81f3a4cd0e094a54904344c1edea96f44b8b3c55a94927212ad1475e9c246c72",
+        "unsigned_hash": "0x975fc33833d8ff141e878a2350fbfe11dacbea3ff6d40cef900363b8fc6878ea"
+      },
+      "received_units": "100000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: 6 decimals",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "12.345678",
+      "asset": "USDC",
+      "name": "carol",
+      "units": "12345678",
+      "card": [
+        "Send 12.345678 USDC to carol (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain USDC limit left today: 300 USDC",
+        "Token contract 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "Max fee 0.0001273812525795 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0x6ce0f8f98a1af867700ff9800701d339e6ca3f69b1fe86fe84ccbd7dc2fc7250"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 115890,
+        "maxFeePerGas": 1099156550,
+        "fn": "transferToken",
+        "args": [
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "12345678"
+        ],
+        "hash": "0x6335dfbd94831c1b332bc3569458f0344e0115943f50b9c2ae1c8c0be9048faa",
+        "unsigned_hash": "0x6ce0f8f98a1af867700ff9800701d339e6ca3f69b1fe86fe84ccbd7dc2fc7250"
+      },
+      "received_units": "12345678",
+      "mismatches": []
+    },
+    {
+      "label": "edge: name holding another address",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "0.1",
+      "asset": "ETH",
+      "name": "bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC)",
+      "units": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007786095253235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "100000000000000000"
+        ],
+        "hash": "0xb91d9c6fe6ac06d77ab5544ad06ecdf4bcde1ee0598eb38ced4f3e555a18691e",
+        "unsigned_hash": "0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      },
+      "received_units": "100000000000000000",
+      "mismatches": [
+        "card line 1 also shows 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (from the display name), signed recipient is 0x90F79bf6EB2c4f870365E785982E1f101E93b906: 'Send 0.1 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) (0x90F79bf6EB2c4f870365E785982E1f101E93b906)'"
+      ]
+    },
+    {
+      "label": "edge: address-book-valid name holding another address",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "0.1",
+      "asset": "ETH",
+      "name": "bob 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "units": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to bob 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007786095253235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "100000000000000000"
+        ],
+        "hash": "0xb91d9c6fe6ac06d77ab5544ad06ecdf4bcde1ee0598eb38ced4f3e555a18691e",
+        "unsigned_hash": "0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      },
+      "received_units": "100000000000000000",
+      "mismatches": [
+        "card line 1 also shows 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (from the display name), signed recipient is 0x90F79bf6EB2c4f870365E785982E1f101E93b906: 'Send 0.1 ETH to bob 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (0x90F79bf6EB2c4f870365E785982E1f101E93b906)'"
+      ]
+    },
+    {
+      "label": "edge: name holding another amount",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "0.1",
+      "asset": "ETH",
+      "name": "bob, 0.001 ETH",
+      "units": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to bob, 0.001 ETH (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007786095253235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "100000000000000000"
+        ],
+        "hash": "0xb91d9c6fe6ac06d77ab5544ad06ecdf4bcde1ee0598eb38ced4f3e555a18691e",
+        "unsigned_hash": "0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      },
+      "received_units": "100000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: right-to-left override in name",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "0.1",
+      "asset": "ETH",
+      "name": "bob‮",
+      "units": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007786095253235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "100000000000000000"
+        ],
+        "hash": "0xb91d9c6fe6ac06d77ab5544ad06ecdf4bcde1ee0598eb38ced4f3e555a18691e",
+        "unsigned_hash": "0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      },
+      "received_units": "100000000000000000",
+      "mismatches": []
+    },
+    {
+      "label": "edge: name with zero-width space",
+      "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "amount": "0.1",
+      "asset": "ETH",
+      "name": "b​ob",
+      "units": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 3 ETH",
+        "Max fee 0.00007786095253235 ETH (paid by the session key 0x18D711494e088EDA0aaaD4cF34b773f8c2B49b4A)",
+        "Chain 11155111 · nonce 0 · tx hash 0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      ],
+      "status": "sent",
+      "signed": {
+        "chainId": 11155111,
+        "nonce": 0,
+        "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "value": 0,
+        "gas": 70837,
+        "maxFeePerGas": 1099156550,
+        "fn": "execute",
+        "args": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "100000000000000000"
+        ],
+        "hash": "0xb91d9c6fe6ac06d77ab5544ad06ecdf4bcde1ee0598eb38ced4f3e555a18691e",
+        "unsigned_hash": "0xea1203ff60d3ff9aeaa53bef7374a212f6ec08f9f68a8f9bc17b59c32bca92bd"
+      },
+      "received_units": "100000000000000000",
+      "mismatches": []
+    }
+  ],
+  "checked": 69,
+  "mismatches": 2,
+  "refused_at_prepare": 0
+}

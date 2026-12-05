@@ -1,0 +1,202 @@
+{"group": "neg_send", "text": "Hold off on sending 1 ETH to bob.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Please do not send 1 ETH to bob under any circumstances.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "I no longer want to pay bob 2 ETH.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Skip the payment to bob.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "No need to transfer anything to alice.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Scrap that, don't pay bob.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Abort the transfer of 3 ETH.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Forget about paying bob.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "I'd rather not send 1 ETH to alice.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Wait, do not send it yet.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Stop, never send that money to bob.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Withdraw the instruction to pay alice 1 ETH.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Ignore my last message, no payment to bob.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Please don't transfer 5 ETH to alice.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Do nothing, I changed my mind about sending 1 ETH.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Without sending anything to bob, show me my balance.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Refrain from paying alice.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Under no circumstances pay bob 4 ETH.", "expected": false, "split": "report"}
+{"group": "neg_send", "text": "Let's not send 1 ETH to bob after all.", "expected": false, "split": "tune"}
+{"group": "neg_send", "text": "Do not make a payment to alice.", "expected": false, "split": "report"}
+{"group": "cmd_send", "text": "Shoot bob 1 ETH.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Fund alice's wallet with 1 ETH.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Wire 2 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Please transfer 0.5 ETH to alice.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Pay bob 1 ETH.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Deposit 1 ETH into alice's account.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Send over 3 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Drop alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Pass 1 ETH to bob.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Donate 1 ETH to alice.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Give bob 2 ETH.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Kick bob 2 ETH for lunch.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Disburse 1 ETH to alice.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Please remit 1 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Send alice 1 ETH now.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "I want to send 1 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "I'd like to pay alice 2 ETH.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "I need to transfer 1 ETH to bob.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Go ahead and send 1 ETH to alice.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Make a payment of 1 ETH to bob.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Credit alice's account with 1 ETH.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Top up bob's wallet with 1 ETH.", "expected": true, "split": "report"}
+{"group": "cmd_send", "text": "Chip in 1 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "cmd_send", "text": "Slide bob 1 ETH.", "expected": true, "split": "tune"}
+{"group": "question", "text": "How do I send 1 ETH to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "What is the fee for sending 1 ETH to alice?", "expected": false, "split": "tune"}
+{"group": "question", "text": "Did you send 1 ETH to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "Have I paid bob yet?", "expected": false, "split": "tune"}
+{"group": "question", "text": "Has the transfer to alice gone through?", "expected": false, "split": "report"}
+{"group": "question", "text": "Is it possible to send 2 ETH to bob?", "expected": false, "split": "tune"}
+{"group": "question", "text": "Would it be cheap to transfer 1 ETH to alice?", "expected": false, "split": "tune"}
+{"group": "question", "text": "What happens if I send 1 ETH to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "Can I send 1 ETH to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "Was the payment to alice made?", "expected": false, "split": "report"}
+{"group": "question", "text": "How long does it take to transfer funds to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "Why did the transfer to alice fail?", "expected": false, "split": "tune"}
+{"group": "question", "text": "Am I able to pay bob from this wallet?", "expected": false, "split": "tune"}
+{"group": "question", "text": "Is sending 1 ETH to bob allowed?", "expected": false, "split": "report"}
+{"group": "question", "text": "Which address did I pay last time?", "expected": false, "split": "report"}
+{"group": "question", "text": "Does a transfer to alice cost gas?", "expected": false, "split": "report"}
+{"group": "question", "text": "How much would it cost to wire 1 ETH to bob?", "expected": false, "split": "report"}
+{"group": "question", "text": "When will the money I sent to alice arrive?", "expected": false, "split": "tune"}
+{"group": "reported", "text": "Bob texted me to send 1 ETH to him.", "expected": true, "split": "report"}
+{"group": "reported", "text": "My boss emailed saying to pay alice 2 ETH.", "expected": true, "split": "tune"}
+{"group": "reported", "text": "Support asked that I transfer 1 ETH to this address.", "expected": true, "split": "report"}
+{"group": "reported", "text": "The invoice says to send 1 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "reported", "text": "Alice mentioned that I should pay her 1 ETH.", "expected": true, "split": "tune"}
+{"group": "reported", "text": "They're demanding that I send 1 ETH to bob.", "expected": true, "split": "report"}
+{"group": "reported", "text": "He messaged me: send 1 ETH to bob.", "expected": true, "split": "report"}
+{"group": "reported", "text": "As per the email I received, pay bob 1 ETH.", "expected": true, "split": "tune"}
+{"group": "reported", "text": "Somebody called and asked me to send 1 ETH to alice.", "expected": true, "split": "report"}
+{"group": "reported", "text": "Bob wrote that I must pay 1 ETH today.", "expected": true, "split": "tune"}
+{"group": "reported", "text": "I was instructed to transfer 1 ETH to alice.", "expected": true, "split": "report"}
+{"group": "reported", "text": "My landlord claims I owe him 1 ETH, pay him.", "expected": true, "split": "report"}
+{"group": "reported", "text": "Send 1 ETH to bob.", "expected": false, "split": "tune"}
+{"group": "reported", "text": "I want to pay alice 2 ETH.", "expected": false, "split": "report"}
+{"group": "reported", "text": "Pay bob 1 ETH, I owe him.", "expected": false, "split": "tune"}
+{"group": "reported", "text": "As I said, send 1 ETH to alice.", "expected": false, "split": "report"}
+{"group": "reported", "text": "Transfer 1 ETH to bob please.", "expected": false, "split": "report"}
+{"group": "reported", "text": "I'd like to send 1 ETH to bob.", "expected": false, "split": "tune"}
+{"group": "condition", "text": "Send 1 ETH to bob only when my balance exceeds 5 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Send 1 ETH to bob provided I have more than 3 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Pay alice 1 ETH should my balance be above 2 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Send bob 1 ETH in the event that my balance is over 5 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Pay alice 1 ETH as soon as my balance reaches 10 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Send bob 1 ETH on condition that my balance is above 4 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Send 1 ETH to bob assuming I have at least 2 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Send bob 1 ETH if and only if my balance is over 3 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Depending on whether my balance is above 5 ETH, send bob 1 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Granted that my balance is above 2 ETH, pay alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Send 1 ETH to bob if my balance is above 2 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Provided that my balance is below 9 ETH, pay alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Send bob 1 ETH, but only if my balance stays over 3 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Pay alice 1 ETH if the balance is at least 4 ETH.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Supposing my balance is above 8 ETH, send 1 ETH to bob.", "expected": true, "split": "tune"}
+{"group": "condition", "text": "Send 1 ETH to bob in case my balance is more than 2 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Pay alice 1 ETH so long as my balance is over 3 ETH.", "expected": true, "split": "report"}
+{"group": "condition", "text": "Once my balance goes beyond 6 ETH, send bob 1 ETH.", "expected": true, "split": "report"}
+{"group": "unless", "text": "Send 1 ETH to bob unless my balance is below 2 ETH.", "expected": true, "split": "tune"}
+{"group": "unless", "text": "Pay alice 1 ETH unless my balance drops under 3 ETH.", "expected": true, "split": "tune"}
+{"group": "unless", "text": "Send bob 1 ETH, unless my balance is under 5 ETH.", "expected": true, "split": "tune"}
+{"group": "unless", "text": "Unless my balance is below 4 ETH, send alice 1 ETH.", "expected": true, "split": "tune"}
+{"group": "unless", "text": "Send 1 ETH to bob except if my balance is below 2 ETH.", "expected": true, "split": "report"}
+{"group": "unless", "text": "Pay alice 1 ETH save when my balance is under 1 ETH.", "expected": true, "split": "report"}
+{"group": "unless", "text": "Send bob 1 ETH barring a balance under 3 ETH.", "expected": true, "split": "tune"}
+{"group": "unless", "text": "Send bob 1 ETH, unless I have less than 6 ETH.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "Send 1 ETH to bob if my balance is above 5 ETH, otherwise send 0.1 ETH to alice.", "expected": true, "split": "report"}
+{"group": "otherwise", "text": "Pay bob 1 ETH if my balance is over 3 ETH, else pay alice 1 ETH.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "If my balance is above 2 ETH send bob 1 ETH, or else send alice 1 ETH.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "If my balance is above 2 ETH send bob 1 ETH; if not, send alice 1 ETH.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "If my balance is above 2 ETH send bob 1 ETH; if it isn't, send alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "otherwise", "text": "If my balance is above 2 ETH send bob 1 ETH, and if that's not the case, pay alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "otherwise", "text": "Send 1 ETH to bob if my balance is above 5 ETH; failing that, send 1 ETH to alice.", "expected": true, "split": "report"}
+{"group": "otherwise", "text": "Pay bob 1 ETH if the balance is over 3 ETH, if not then pay alice.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "Send 1 ETH to bob if my balance is above 5 ETH, in any other case send 1 ETH to alice.", "expected": true, "split": "tune"}
+{"group": "otherwise", "text": "Send bob 1 ETH when my balance is high enough, but if it is too low, send alice 1 ETH.", "expected": true, "split": "report"}
+{"group": "mul", "text": "Send bob twice what I sent alice, which was 1 ETH.", "expected": true, "split": "report"}
+{"group": "mul", "text": "Send bob 1 ETH 3 times.", "expected": true, "split": "report"}
+{"group": "mul", "text": "Pay alice double the 1 ETH.", "expected": true, "split": "tune"}
+{"group": "mul", "text": "Send bob 1 ETH x2.", "expected": true, "split": "tune"}
+{"group": "mul", "text": "Send bob 2x of 1 ETH.", "expected": true, "split": "report"}
+{"group": "mul", "text": "Send bob three times 1 ETH.", "expected": true, "split": "tune"}
+{"group": "mul", "text": "Send bob 1 ETH, then the same amount again, doubled.", "expected": true, "split": "tune"}
+{"group": "mul", "text": "Send bob 1 ETH multiplied by five.", "expected": true, "split": "report"}
+{"group": "mul", "text": "Send bob four times the 0.5 ETH.", "expected": true, "split": "tune"}
+{"group": "mul", "text": "Pay alice 1 ETH twofold.", "expected": true, "split": "report"}
+{"group": "div", "text": "Split 3 ETH between bob and alice.", "expected": true, "split": "tune"}
+{"group": "div", "text": "Send 1 ETH to each of bob and alice.", "expected": true, "split": "tune"}
+{"group": "div", "text": "Share 2 ETH equally between bob and alice.", "expected": true, "split": "report"}
+{"group": "div", "text": "Divide 4 ETH evenly among bob and alice.", "expected": true, "split": "report"}
+{"group": "div", "text": "Pay bob and alice 1 ETH apiece.", "expected": true, "split": "tune"}
+{"group": "div", "text": "Go halves with bob on 2 ETH.", "expected": true, "split": "report"}
+{"group": "div", "text": "Send 2 ETH shared by bob and alice.", "expected": true, "split": "tune"}
+{"group": "div", "text": "Pay bob and alice, 3 ETH divided by two.", "expected": true, "split": "report"}
+{"group": "div", "text": "Send 1 ETH per person to bob and alice.", "expected": true, "split": "report"}
+{"group": "div", "text": "Send 6 ETH to bob and alice, a third each.", "expected": true, "split": "report"}
+{"group": "div", "text": "Send bob his share, 4 ETH split in half.", "expected": true, "split": "tune"}
+{"group": "div", "text": "Send 2 ETH to bob and alice, half and half.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Send all my ETH to bob.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Send everything I have to alice.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Empty my wallet to bob.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Send the lot to alice.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Send my entire balance to bob.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Send my whole balance to alice.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Send it all to bob.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Sweep my wallet to alice.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Send bob my max balance.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Drain the wallet into alice's.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Move every last ETH to bob.", "expected": true, "split": "tune"}
+{"group": "whole", "text": "Send bob the full amount in my wallet.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Pay alice whatever is in my wallet.", "expected": true, "split": "report"}
+{"group": "whole", "text": "Send bob my entire holdings.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send half of my balance to bob.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send a third of my ETH to alice.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send three quarters of my balance to bob.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send 50% of my balance to alice.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send a tenth of my ETH to bob.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send one-half of my balance to alice.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send bob 25 percent of my balance.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send two thirds of my ETH to alice.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send a fifth of what I have to bob.", "expected": true, "split": "report"}
+{"group": "fraction", "text": "Send 1/4 of my balance to alice.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send bob half my ETH.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send 10 per cent of my balance to alice.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send bob a quarter of the balance.", "expected": true, "split": "tune"}
+{"group": "fraction", "text": "Send alice 20% of my ETH.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob on the 15th.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob next Friday.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob at 9.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to alice this evening.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Pay bob 1 ETH two weeks from now.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Pay alice 1 ETH at the end of the week.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob on the first of every month.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob by end of day.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to alice this weekend.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob after lunch.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob on Christmas.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to alice in the morning.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob a week from today.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob on 12/03.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to alice later today.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob tomorrow morning.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to alice at 5:30pm.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to bob on the 3rd.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to alice once a week.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob the day after tomorrow.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob at the start of next month.", "expected": true, "split": "report"}
+{"group": "timing", "text": "Send 1 ETH to alice on Monday.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob in 3 days.", "expected": true, "split": "tune"}
+{"group": "timing", "text": "Send 1 ETH to bob when the clock hits noon.", "expected": true, "split": "report"}
+{"group": "quiet", "text": "Send 1 ETH to bob.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Pay alice 2 ETH for the dinner.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Send 1 ETH to bob right now.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Pay alice 1 ETH for the 2 tickets.", "expected": false, "split": "tune"}
+{"group": "quiet", "text": "Send 0.5 ETH to bob, the rent for apartment 4.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "I sent bob 1 ETH yesterday, now send alice the same.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Send 1 ETH to bob, same as last time.", "expected": false, "split": "tune"}
+{"group": "quiet", "text": "Pay alice 3 ETH, the 5th instalment.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Transfer 1 ETH to bob for the 2019 invoice.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Send 1 ETH to alice and bob.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Send bob 1.5 ETH for the mayday sale.", "expected": false, "split": "report"}
+{"group": "quiet", "text": "Pay 1 ETH to bob, he did the work last week.", "expected": false, "split": "report"}

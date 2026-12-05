@@ -1,0 +1,28 @@
+/target
+# Logs
+/logs/
+/.env
+/.env.*
+!/.env.example
+/.venv/
+__pycache__/
+/.state/
+/transactions.local.toml
+/transactions.*.local.toml
+/config.local.toml
+/node.key
+
+# macOS specific
+.DS_Store
+
+# Ignore build artifacts and dependencies
+/target/
+debug/
+*.rs.bk
+
+# Demo videos
+*.mp4
+
+# Editor-specific files
+.vscode/
+.idea/

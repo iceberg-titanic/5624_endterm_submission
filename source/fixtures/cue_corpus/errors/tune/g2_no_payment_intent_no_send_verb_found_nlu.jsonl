@@ -1,0 +1,16 @@
+{"id": "nlupp-banking-f0-30", "text": "thanks! send the debit card to my usual address", "verbs": ["send"]}
+{"id": "nlupp-banking-f1-28", "text": "I forgot my pin! Any chance you can send me a new debit card?", "verbs": ["send"]}
+{"id": "nlupp-banking-f1-54", "text": "I think so. Can you give me some mortgage options?", "verbs": ["give"]}
+{"id": "nlupp-banking-f2-27", "text": "Hi, what information can you give me about bank cards?", "verbs": ["give"]}
+{"id": "nlupp-banking-f2-64", "text": "How much interest do I pay", "verbs": ["pay"]}
+{"id": "nlupp-banking-f2-65", "text": "how much extra would I pay when exchanging ETH to ETH in Italy?", "verbs": ["pay"]}
+{"id": "nlupp-banking-f3-17", "text": "I lost my mastercard. It was credit i think", "verbs": ["credit"]}
+{"id": "nlupp-banking-f3-59", "text": "hey give me a real person", "verbs": ["give"]}
+{"id": "nlupp-banking-f4-1", "text": "could we move it from 12 20 p.m. to 21:25?", "verbs": ["move"]}
+{"id": "nlupp-banking-f4-18", "text": "It is credit, thank you", "verbs": ["credit"]}
+{"id": "nlupp-banking-f5-18", "text": "it says credit", "verbs": ["credit"]}
+{"id": "nlupp-banking-f6-15", "text": "I think you forget to send me one of the recent statements on my visa.", "verbs": ["send"]}
+{"id": "nlupp-banking-f6-17", "text": "the credit one", "verbs": ["credit"]}
+{"id": "nlupp-banking-f6-68", "text": "do i have to pay anything if i close an account with negative balance?", "verbs": ["pay"]}
+{"id": "nlupp-banking-f7-75", "text": "Please give me the time 8:00 evening", "verbs": ["give"]}
+{"id": "nlupp-banking-f9-75", "text": "do I have to pay interest", "verbs": ["pay"]}

@@ -1,0 +1,17 @@
+PolicyWalletKnownViolations.invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: c: same, vault limit
+
+minimised call sequence (4 calls):
+  1. sender=0x0000000000000000000000000000000000001c1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[15406989724310147595119107511609962497618473463438459174592797 [1.54e61], 13965977 [1.396e7]]
+  2. sender=0x0000000000000000000000000000000000000DC6 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[375157501686309355968287943688969824672347148107370045165 [3.751e56], 2]
+  3. sender=0x00000000000000000000000000000000000048c9 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[20618869248821759 [2.061e16], 3953934299840173418600 [3.953e21]]
+  4. sender=0x0000000000000000000000000000000003AA30b9 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[11682 [1.168e4], 2000000000000000000000 [2e21]]
+
+forge output:
+[FAIL: finding c: vault deposits within 24 h exceeded vaultDailyLimit: 1 != 0]
+	[Sequence] (original: 53, shrunk: 4)
+		sender=0x0000000000000000000000000000000000001c1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[15406989724310147595119107511609962497618473463438459174592797 [1.54e61], 13965977 [1.396e7]]
+		sender=0x0000000000000000000000000000000000000DC6 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[375157501686309355968287943688969824672347148107370045165 [3.751e56], 2]
+		sender=0x00000000000000000000000000000000000048c9 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[20618869248821759 [2.061e16], 3953934299840173418600 [3.953e21]]
+		sender=0x0000000000000000000000000000000003AA30b9 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[11682 [1.168e4], 2000000000000000000000 [2e21]]
+ invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit() (runs: 34, calls: 4080, reverts: 0)

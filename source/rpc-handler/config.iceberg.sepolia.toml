@@ -1,0 +1,84 @@
+# Profile for running inside Iceberg (from rpc-handler/). Same settings as
+# config.sepolia.toml, where each one is explained; only the state files at
+# the end differ. A test in src/config.rs keeps the two profiles in step.
+
+# Tor. Requests to the execution endpoints, the Beacon API and the peer lists
+# go through the Tor client on this computer (packaging/tor/torrc in Iceberg).
+# Names are resolved by the exit relay, and every wallet and endpoint gets its
+# own circuit. Ethereum peer traffic is NOT sent over Tor: peers see your IP.
+tor_enabled = true
+tor_socks_addr = "127.0.0.1:9150"
+tor_control_addr = "127.0.0.1:9151"
+# While Tor is unreachable or not bootstrapped, send these requests DIRECTLY,
+# so the endpoints see your IP. false: fail them instead. A request that only
+# times out over Tor is retried on a new circuit and never sent directly.
+tor_fallback_direct = true
+# How long requests wait for Tor at startup before the rule above applies. A
+# restart with saved Tor data bootstraps in about 4 s; a first run takes longer
+# and starts out direct.
+tor_startup_wait_secs = 6
+tor_first_connect_timeout_ms = 10000
+tor_keepalive_secs = 1800
+tor_for_beacon = true
+tor_for_discovery = true
+# Open a wallet's cold connection to the proof endpoints while a lookup still
+# waits for peers (a request naming no account). Saves 1 to 2 s on a fallback;
+# the endpoint learns that the circuit became active even if peers answer.
+tor_prewarm = true
+# Send your own transactions to peers through Tor, on sessions kept open for
+# that (each used once, with a fresh node key), so the peers that first
+# receive a transaction do not see your IP. With no session ready, or if all
+# fail, it goes out through the main node: peers then see your IP. Peers may
+# still link a transaction to you from your account lookups before it.
+tor_broadcast = true
+tor_broadcast_sessions = 4
+# A peer gets this long to ask for an announced transaction; then it is sent
+# the transaction anyway.
+tor_broadcast_pull_timeout_ms = 10000
+
+# Web pages and extensions allowed to call the local RPC, by origin. Others get
+# HTTP 403, as do requests for a host name other than this computer's. Scripts
+# send no Origin and are not affected. The one below is MetaMask in Chrome and
+# Brave; Firefox gives every installation its own.
+rpc_allowed_origins = ["chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn"]
+
+chain = "sepolia"
+snap_enabled = true
+execution_rpc_enabled = true
+auto_complete_storage_slots = 2048
+auto_complete_after_misses = 4
+preload_contracts = []
+bootnodes = []
+discovery_list_url = "https://raw.githubusercontent.com/ethereum/discv4-dns-lists/master"
+rpc_listen_addr = "127.0.0.1:8000"
+p2p_listen_addr = "0.0.0.0:30303"
+discv4_listen_addr = "0.0.0.0:30304"
+max_peers_outbound = 15
+max_peers_inbound = 10
+debug_logging = false
+
+# Answers what verified local state and peers cannot (before the first sync,
+# older blocks, long log ranges). It sees those requests; replace it with your
+# own node, or set execution_rpc_enabled = false to never contact it.
+state_rpc_url = "https://ethereum-sepolia-rpc.publicnode.com"
+
+watched_addresses = []
+bal_head_buffer = 32
+flat_state_budget_bytes = 1073741824
+beacon_api_url = "https://lodestar-sepolia.chainsafe.io"
+miss_jitter_ms_range = [0, 0]
+proof_rpc_pool = ["https://rpc.sepolia.ethpandaops.io", "https://api.zan.top/eth-sepolia", "https://ethereum-sepolia-rpc.publicnode.com"]
+provisional_tip = true
+max_serving_lag_blocks = 2
+serving_lag_blocks = { reads = 2, nonce = 2, call = 2, estimate = 1 }
+catch_up_limit_blocks = 512
+audit_interval_secs = 300
+p2p_nat = "none"
+
+# Kept apart from standalone crawler runs in the same checkout.
+transaction_journal_path = ".state/iceberg-sepolia/transactions.sqlite3"
+bal_store_path = ".state/iceberg-sepolia/bal_state.sqlite3"
+layers_journal_path = ".state/iceberg-sepolia/layers.journal"
+known_peers_path = ".state/iceberg-sepolia/known_peers.json"
+good_peers_path = ".state/iceberg-sepolia/good_peers.json"
+beacon_checkpoint_path = ".state/iceberg-sepolia/beacon_checkpoint"

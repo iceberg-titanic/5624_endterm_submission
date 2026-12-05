@@ -1,0 +1,78 @@
+# Bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Build / packaging
+*.egg-info/
+build/
+dist/
+
+# Test & Hypothesis caches
+.pytest_cache/
+.hypothesis/
+
+# Ollama server logs
+**/ollama_*.log
+
+# Signer data & run records (local state / sensitive text)
+signer_data/
+runs/
+**/runs/*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environments
+/.env
+.venv/
+env/
+
+# Local / non-runtime folders (kept on disk, not in the repo)
+# the verified Tor Expert Bundle the app starts (packaging/tor/README.md)
+/tor/
+/pre/
+/attacks/
+/communication_docs/
+/notes/
+
+# Claude Code local state
+.claude/settings.local.json
+
+# Stale pre-restructure folders (superseded by src/); can shadow src/ imports
+/agent/
+/signer/
+/evals/
+/scripts/
+
+# Node (wallet/ has its own .gitignore too)
+node_modules/
+.env.history.local
+
+# Rust build output
+target/
+
+# Gmail OAuth credentials and tokens
+.tokens/
+.gmail_oauth_pending.json
+**/.gmail_oauth_pending.json
+credentials.json
+gmail_token.json
+
+#promptguard model
+/models/
+points.txt
+# Model checkpoints: never commit (hundreds of MB; GitHub rejects files over 100 MB)
+*.pt
+*.safetensors
+todo.txt
+*.zip
+*.rar
+
+bugs/
+keys/
+*.key
+

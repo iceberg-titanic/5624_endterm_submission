@@ -1,0 +1,171 @@
+'forge clean' running (wd: <repo>\contracts)
+'forge config --json' running
+'forge build --build-info --deny never' running (wd: <repo>\contracts)
+
+Detector: arbitrary-send-eth
+PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: value}() (src/PolicyWallet.sol#346)
+PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = recipient.call{value: denomination}() (src/PrivateVault.sol#124-125)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: incorrect-equality
+IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses a dangerous strict equality:
+	- uint64(block.timestamp / 86400) == mintDay (src/IcebergNFT.sol#76-78)
+PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses a dangerous strict equality:
+	- today == spendDay (src/PolicyWallet.sol#400-404)
+PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses a dangerous strict equality:
+	- today == t.day (src/PolicyWallet.sol#429)
+PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses a dangerous strict equality:
+	- today == vaultSpendDay (src/PolicyWallet.sol#611-612)
+PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses a dangerous strict equality:
+	- uint64(block.timestamp / 86400) == spendDay (src/PolicyWallet.sol#589)
+PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:
+	- paused || session.key == address(0) || block.timestamp >= session.expiry || t.perTx == 0 (src/PolicyWallet.sol#578-581)
+PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:
+	- uint64(block.timestamp / 86400) == t.day (src/PolicyWallet.sol#581)
+PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses a dangerous strict equality:
+	- uint64(block.timestamp / 86400) == vaultSpendDay (src/PolicyWallet.sol#626-628)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: uninitialized-local
+PolicyWallet.execute(address,uint256).viaSession (src/PolicyWallet.sol#364) is a local variable never initialized
+PolicyWallet.depositToVault(uint256,bytes).viaSession (src/PolicyWallet.sol#606) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: unused-return
+PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) ignores return value by ISwapRouter02(router).exactInputSingle(ISwapRouter02.ExactInputSingleParams({tokenIn:inT,tokenOut:outT,fee:fee,recipient:address(this),amountIn:amountIn,amountOutMinimum:minOut,sqrtPriceLimitX96:0})) (src/PolicyWallet.sol#475-481)
+PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) ignores return value by (None,None,None,None,None,hf) = IAavePool(pool).getUserAccountData(address(this)) (src/PolicyWallet.sol#547-548)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: missing-zero-check
+IcebergNFT.constructor(address,address,string,string,uint32).minter_ (src/IcebergNFT.sol#47-48) lacks a zero-check on :
+		- minter = minter_ (src/IcebergNFT.sol#50)
+IcebergNFT.setMinter(address).minter_ (src/IcebergNFT.sol#62) lacks a zero-check on :
+		- minter = minter_ (src/IcebergNFT.sol#63-64)
+IcebergNFT.safeTransferFrom(address,address,uint256,bytes).from (src/IcebergNFT.sol#164) lacks a zero-check on :
+		- (ok,ret) = to.call(abi.encodeWithSelector(0x150b7a02,msg.sender,from,tokenId,data)) (src/IcebergNFT.sol#168-170)
+PolicyWallet.setGuardian(address).g (src/PolicyWallet.sol#804) lacks a zero-check on :
+		- guardian = g (src/PolicyWallet.sol#807)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: calls-loop
+PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) has external calls inside a loop: (ok,ret) = address(this).delegatecall(calls[i]) (src/PolicyWallet.sol#941-944)
+PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)
+	Calls stack containing the loop:
+		PrivateVault.constructor(IHasher,IVerifier,uint256)
+PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)
+	Calls stack containing the loop:
+		PrivateVault.deposit(uint256,bytes)
+		PrivateVault._insert(uint256)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):
+	External calls:
+	- (ok,ret) = address(this).call(data) (src/PolicyWallet.sol#758)
+	Event emitted after the call(s):
+	- QueuedExecuted(id) (src/PolicyWallet.sol#760)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses timestamp for comparisons
+	Dangerous comparisons:
+	- uint64(block.timestamp / 86400) == mintDay (src/IcebergNFT.sol#76-78)
+IcebergNFT.mint(bytes) (src/IcebergNFT.sol#82-96) uses timestamp for comparisons
+	Dangerous comparisons:
+	- today != mintDay (src/IcebergNFT.sol#85-86)
+PolicyWallet._checkAndRecordSessionSpend(address,uint256) (src/PolicyWallet.sol#378-385) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= s.expiry (src/PolicyWallet.sol#381-384)
+PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses timestamp for comparisons
+	Dangerous comparisons:
+	- today == spendDay (src/PolicyWallet.sol#400-404)
+PolicyWallet._spender() (src/PolicyWallet.sol#414-422) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= session.expiry (src/PolicyWallet.sol#421)
+PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses timestamp for comparisons
+	Dangerous comparisons:
+	- today == t.day (src/PolicyWallet.sol#429)
+PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (src/PolicyWallet.sol#462)
+PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses timestamp for comparisons
+	Dangerous comparisons:
+	- paused || session.key == address(0) || block.timestamp >= session.expiry || t.perTx == 0 (src/PolicyWallet.sol#578-581)
+	- uint64(block.timestamp / 86400) == t.day (src/PolicyWallet.sol#581)
+	- spent >= t.daily (src/PolicyWallet.sol#582)
+PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses timestamp for comparisons
+	Dangerous comparisons:
+	- paused || s.key == address(0) || block.timestamp >= s.expiry (src/PolicyWallet.sol#587-589)
+	- uint64(block.timestamp / 86400) == spendDay (src/PolicyWallet.sol#589)
+PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= session.expiry (src/PolicyWallet.sol#609-610)
+	- today == vaultSpendDay (src/PolicyWallet.sol#611-612)
+PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses timestamp for comparisons
+	Dangerous comparisons:
+	- paused || privateVault == address(0) || session.key == address(0) || block.timestamp >= session.expiry (src/PolicyWallet.sol#624-626)
+	- uint64(block.timestamp / 86400) == vaultSpendDay (src/PolicyWallet.sol#626-628)
+PolicyWallet.createMandate(address,uint128,uint64,uint32,uint64) (src/PolicyWallet.sol#666-684) uses timestamp for comparisons
+	Dangerous comparisons:
+	- firstDue < block.timestamp + COOLING_OFF (src/PolicyWallet.sol#678)
+PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < m.nextDue (src/PolicyWallet.sol#694-695)
+	- m.paid >= m.total (src/PolicyWallet.sol#704)
+PolicyWallet.cancelMandate(uint256) (src/PolicyWallet.sol#711-723) uses timestamp for comparisons
+	Dangerous comparisons:
+	- id >= mandates.length (src/PolicyWallet.sol#716-717)
+PolicyWallet.mandateDue(uint256) (src/PolicyWallet.sol#727-733) uses timestamp for comparisons
+	Dangerous comparisons:
+	- paused || id >= mandates.length (src/PolicyWallet.sol#728-729)
+	- ! m.cancelled && m.paid < m.total && block.timestamp >= m.nextDue && isAllowedRecipient[m.to] && address(this).balance >= m.amount (src/PolicyWallet.sol#730-733)
+PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < q.eta (src/PolicyWallet.sol#756)
+PolicyWallet.cancelQueued(uint256) (src/PolicyWallet.sol#767-778) uses timestamp for comparisons
+	Dangerous comparisons:
+	- id >= queued.length (src/PolicyWallet.sol#768)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+IcebergNFT.tokenURI(uint256) (src/IcebergNFT.sol#111-120) uses assembly
+	- INLINE ASM (src/IcebergNFT.sol#119)
+IcebergNFT._write(bytes) (src/IcebergNFT.sol#179-182) uses assembly
+	- INLINE ASM (src/IcebergNFT.sol#181-182)
+PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses assembly
+	- INLINE ASM (src/PolicyWallet.sol#758-760)
+PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) uses assembly
+	- INLINE ASM (src/PolicyWallet.sol#945-946)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cyclomatic-complexity
+PolicyWallet.constructor(address,address,uint64,uint128,uint128,address[],uint256,address,uint256,PolicyWallet.TokenInit[],PolicyWallet.VenueInit) (src/PolicyWallet.sol#288-318) has a high cyclomatic complexity (12).
+PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) has a high cyclomatic complexity (14).
+PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) has a high cyclomatic complexity (15).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: low-level-calls
+Low level call in IcebergNFT.safeTransferFrom(address,address,uint256,bytes) (src/IcebergNFT.sol#161-172):
+	- (ok,ret) = to.call(abi.encodeWithSelector(0x150b7a02,msg.sender,from,tokenId,data)) (src/IcebergNFT.sol#168-170)
+Low level call in PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347):
+	- (ok,None) = to.call{value: value}() (src/PolicyWallet.sol#346)
+Low level call in PolicyWallet.execute(address,uint256) (src/PolicyWallet.sol#359-378):
+	- (ok,None) = to.call{value: value}() (src/PolicyWallet.sol#375-376)
+Low level call in PolicyWallet._tokenCall(address,bytes) (src/PolicyWallet.sol#553-559):
+	- (ok,ret) = token.call(data) (src/PolicyWallet.sol#556-557)
+Low level call in PolicyWallet._balanceOf(address) (src/PolicyWallet.sol#559-565):
+	- (ok,ret) = token.staticcall(abi.encodeCall(IERC20.balanceOf,(address(this)))) (src/PolicyWallet.sol#561-564)
+Low level call in PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709):
+	- (ok,None) = to.call{value: value}() (src/PolicyWallet.sol#707)
+Low level call in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):
+	- (ok,ret) = address(this).call(data) (src/PolicyWallet.sol#758)
+Low level call in PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946):
+	- (ok,ret) = address(this).delegatecall(calls[i]) (src/PolicyWallet.sol#941-944)
+Low level call in PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128):
+	- (ok,None) = recipient.call{value: denomination}() (src/PrivateVault.sol#124-125)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (84 contracts with 102 detectors), 55 result(s) found

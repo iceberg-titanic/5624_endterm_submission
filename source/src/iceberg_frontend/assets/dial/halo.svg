@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="754" height="754" viewBox="0 0 754 754" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="halo">
+<path id="Vector" d="M377 754C585.211 754 754 585.211 754 377C754 168.789 585.211 0 377 0C168.789 0 0 168.789 0 377C0 585.211 168.789 754 377 754Z" fill="url(#paint0_radial_0_234)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_234" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(377 346.84) scale(377)">
+<stop stop-color="#7CD3F7" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#7CD3F7" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

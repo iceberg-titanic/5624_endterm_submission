@@ -1,0 +1,8 @@
+PolicyWalletRollingWindowSeeded.test_ethOutflowInAnyRolling24hWithinDailyLimit_midnightStraddle  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: c: fixed UTC-day window allows 2x the ETH limit around midnight (seeded)
+
+minimised call sequence (0 calls):
+  (a fixed unit test: see the test body)
+
+forge output:
+[FAIL: finding c: 4 ETH left within 2 seconds although dailyLimit is 2 ETH (fixed UTC-day window): 2 != 0] test_ethOutflowInAnyRolling24hWithinDailyLimit_midnightStraddle() (gas: 1302349)

@@ -1,0 +1,2 @@
+# Install with: python -m pip install --require-hashes --no-deps -r requirements-unicode.lock
+glyphguard==0.3.0 --hash=sha256:e1ea1e1f60eaf354484a1bce0db3a27b7021891be8f27362bbba9905184ade5f

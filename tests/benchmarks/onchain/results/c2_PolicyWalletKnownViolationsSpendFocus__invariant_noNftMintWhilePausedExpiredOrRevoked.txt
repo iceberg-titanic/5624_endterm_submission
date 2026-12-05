@@ -1,0 +1,19 @@
+PolicyWalletKnownViolationsSpendFocus.invariant_noNftMintWhilePausedExpiredOrRevoked  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: j: NFT mint survives pause / expiry / revoke
+
+minimised call sequence (5 calls):
+  1. sender=0x3A43584AAdd074556Fdc2C604A67318d53C4369d addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_queue(uint256,uint256,uint256) args=[28726834128562276795430512340014639448118307 [2.872e43], 115792089237316195423570985008687907853269984665640564039457584007913129639933 [1.157e77], 290113606763387260020777219807380323137 [2.901e38]]
+  2. sender=0xd43A13ce539F83C32aaf878CF51a011A916B0D1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[19, 313953172 [3.139e8]]
+  3. sender=0x0000000000000000000000000000000007546171 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_executeQueued(uint256) args=[20519 [2.051e4]]
+  4. sender=0x000000000000000000000000000000000000129C addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[14400 [1.44e4], 1000000 [1e6]]
+  5. sender=0xb958cE6BE778c3Ef07068aFc2b969d7C90B49afD addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_nftMint(uint256,uint256) args=[4961201376370317194149032497244100562736561325734240935122381382285729287 [4.961e72], 12651661256576866611224417371529331248531733129466684989827 [1.265e58]]
+
+forge output:
+[FAIL: finding j: NFT mint by the session key succeeded while the wallet was paused / expired / revoked: 1 != 0]
+	[Sequence] (original: 56, shrunk: 5)
+		sender=0x3A43584AAdd074556Fdc2C604A67318d53C4369d addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_queue(uint256,uint256,uint256) args=[28726834128562276795430512340014639448118307 [2.872e43], 115792089237316195423570985008687907853269984665640564039457584007913129639933 [1.157e77], 290113606763387260020777219807380323137 [2.901e38]]
+		sender=0xd43A13ce539F83C32aaf878CF51a011A916B0D1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[19, 313953172 [3.139e8]]
+		sender=0x0000000000000000000000000000000007546171 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_executeQueued(uint256) args=[20519 [2.051e4]]
+		sender=0x000000000000000000000000000000000000129C addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[14400 [1.44e4], 1000000 [1e6]]
+		sender=0xb958cE6BE778c3Ef07068aFc2b969d7C90B49afD addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_nftMint(uint256,uint256) args=[4961201376370317194149032497244100562736561325734240935122381382285729287 [4.961e72], 12651661256576866611224417371529331248531733129466684989827 [1.265e58]]
+ invariant_noNftMintWhilePausedExpiredOrRevoked() (runs: 0, calls: 0, reverts: 0)

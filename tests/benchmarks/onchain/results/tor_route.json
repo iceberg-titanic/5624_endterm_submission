@@ -1,0 +1,113 @@
+{
+  "commit": "3495fafb",
+  "dirty": true,
+  "platform": "win32",
+  "checks": [
+    {
+      "check": "the handler reports egress mode tor and no request outside it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every outside HTTP request reaches the proxy as a host name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "each wallet has its own circuit identity for the provider",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the Beacon API and peer discovery go through the proxy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "broadcast sessions each use their own identity (none was opened: no peer known)",
+      "passed": null,
+      "detail": "[]"
+    },
+    {
+      "check": "every TCP connection of the handler process is to this computer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "with the proxy closed and no fallback, requests fail and nothing goes direct",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "proxy_connections": 19,
+  "identities": [
+    "beacon",
+    "dns",
+    "node/api.zan.top",
+    "node/ethereum-sepolia-rpc.publicnode.com",
+    "node/rpc.sepolia.ethpandaops.io",
+    "wallet:route-a/ethereum-sepolia-rpc.publicnode.com",
+    "wallet:route-b/ethereum-sepolia-rpc.publicnode.com"
+  ],
+  "targets": [
+    {
+      "identity": "beacon",
+      "host": "lodestar-sepolia.chainsafe.io",
+      "port": 443
+    },
+    {
+      "identity": "dns",
+      "host": "raw.githubusercontent.com",
+      "port": 443
+    },
+    {
+      "identity": "node/api.zan.top",
+      "host": "api.zan.top",
+      "port": 443
+    },
+    {
+      "identity": "node/ethereum-sepolia-rpc.publicnode.com",
+      "host": "ethereum-sepolia-rpc.publicnode.com",
+      "port": 443
+    },
+    {
+      "identity": "node/rpc.sepolia.ethpandaops.io",
+      "host": "rpc.sepolia.ethpandaops.io",
+      "port": 443
+    },
+    {
+      "identity": "wallet:route-a/ethereum-sepolia-rpc.publicnode.com",
+      "host": "ethereum-sepolia-rpc.publicnode.com",
+      "port": 443
+    },
+    {
+      "identity": "wallet:route-b/ethereum-sepolia-rpc.publicnode.com",
+      "host": "ethereum-sepolia-rpc.publicnode.com",
+      "port": 443
+    }
+  ],
+  "status_up": {
+    "circuit_rotations": 0,
+    "control_port_error": null,
+    "direct_provider_requests": 0,
+    "direct_requests": 0,
+    "hedges": 0,
+    "mode": "tor",
+    "prewarms": 0,
+    "reason": null,
+    "since": 1796394685,
+    "tor_enabled": true
+  },
+  "status_down": {
+    "circuit_rotations": 0,
+    "control_port_error": null,
+    "direct_provider_requests": 0,
+    "direct_requests": 0,
+    "hedges": 0,
+    "mode": "blocked",
+    "prewarms": 0,
+    "reason": "Tor SOCKS port 127.0.0.1:63427 did not answer",
+    "since": 1796394718,
+    "tor_enabled": true
+  }
+}

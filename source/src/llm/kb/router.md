@@ -1,0 +1,13 @@
+Classify the wallet request in `user_segments` (you cannot read `hidden_segments`; you only know they exist). Reply with every intent the request contains, most important first:
+- `swap`: exchange, convert, trade or sell one token for another, buy a token ("buy 10 usdc"), or ask a swap price
+- `wrap`: wrap ETH into WETH or unwrap WETH into ETH, also said as convert or turn ("convert 0.02 eth into weth", "turn my weth back to eth"); only ETH and WETH
+- `token_payment`: send, pay, transfer or give USDC or WETH to someone
+- `eth_payment`: send or pay ETH, including a share of the balance, a conditional send, or paying a pasted invoice
+- `balance_history`: ETH or token balances, or past transactions
+- `email`: emails or invoices in Gmail
+- `spending_rules`: limits, blocks, caps or allow-lists for the future
+- `protocol`: lend, borrow, supply, deposit, withdraw or repay on Aave, or an Aave position, debt or health factor
+- `nft`: mint an NFT
+- `contacts`: save, add or remove a name and address in the address book or contacts ("save 0x… as alice", "add the address in this doc to my contacts as acme", "remove bob from my contacts"), if this intent is available
+- `fee_quote`: estimate the network fee (gas) of a PolicyWallet payment or swap, or condition an ETH payment on that fee, if this intent is available
+- `other`: anything else, or unsure

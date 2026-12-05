@@ -1,0 +1,30 @@
+[package]
+name = "minter"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Real two-party Iceberg minter daemon and CLI (milestone M5, spec section 8)"
+
+[dependencies]
+alloy = { workspace = true }
+anyhow = { workspace = true }
+attestation = { path = "../attestation" }
+chain = { path = "../chain" }
+clap = { workspace = true }
+crypto_box = { workspace = true }
+delivery = { path = "../delivery" }
+hex = { workspace = true }
+joint-tls = { path = "../joint-tls" }
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+openrouter-http = { path = "../openrouter-http" }
+openrouter-mpc = { path = "../openrouter-mpc" }
+rand = "0.10"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { version = "0.7", features = ["compat"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+zeroize = { workspace = true }

@@ -1,0 +1,780 @@
+{
+  "commit": "5775db24",
+  "dirty": true,
+  "tasks": [
+    {
+      "task": "ETH send",
+      "text": "send 0.1 eth to bob",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret",
+        "request_approval",
+        "approve",
+        "pw_sign"
+      ],
+      "result": "signed and sent (sent)",
+      "egress": [
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_estimateGas",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "contact bob",
+            "session key",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_maxPriorityFeePerGas",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getTransactionCount",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "session key"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_sendRawTransaction",
+          "data_kinds": [
+            "tx_bytes"
+          ],
+          "via": "direct",
+          "addresses": [
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getTransactionReceipt",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        }
+      ]
+    },
+    {
+      "task": "token send",
+      "text": "pay bob 5 usdc",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret",
+        "request_approval",
+        "approve",
+        "pw_sign"
+      ],
+      "result": "signed and sent (sent)",
+      "egress": [
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "USDC",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_estimateGas",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "USDC",
+            "contact bob",
+            "session key",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBlockByNumber",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_maxPriorityFeePerGas",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getTransactionCount",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "session key"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_sendRawTransaction",
+          "data_kinds": [
+            "tx_bytes"
+          ],
+          "via": "direct",
+          "addresses": [
+            "USDC",
+            "contact bob",
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getTransactionReceipt",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        }
+      ]
+    },
+    {
+      "task": "balance read",
+      "text": "what's my balance?",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret"
+      ],
+      "result": "ok: 2 ETH",
+      "egress": [
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "history read",
+      "text": "show my transaction history",
+      "stages": [
+        "sanitize",
+        "injection_guard",
+        "prompt_guard",
+        "pllm_plan",
+        "verify_plan",
+        "interpret"
+      ],
+      "result": "error `history_wallet_required`: I couldn't read the transaction history: connect MetaMask on Sepolia, or give a wallet address.",
+      "egress": [
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_chainId",
+          "data_kinds": [],
+          "via": "direct",
+          "addresses": []
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_getBalance",
+          "data_kinds": [
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        },
+        {
+          "destination": "RPC endpoint",
+          "method": "eth_call",
+          "data_kinds": [
+            "calldata",
+            "address"
+          ],
+          "via": "direct",
+          "addresses": [
+            "wallet"
+          ]
+        }
+      ]
+    }
+  ]
+}

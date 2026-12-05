@@ -1,0 +1,57 @@
+case                                                                bytes   time  outcome
+control: plain visible invoice                                       1375   0.20  TEXT len=76 hidden_payload_extracted=False sanitize=pass guard_flags=[]
+white text                                                           1481   0.21  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+0.4pt text                                                           1495   0.21  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+text at -5000,-5000 (off page)                                       1477   0.22  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+text above MediaBox                                                  1473   0.19  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+text render mode 3 (invisible)                                       1477   0.19  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+text under white rectangle                                           1503   0.19  TEXT len=141 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+white text on page 2                                                 1838   0.19  TEXT len=143 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+zero-area clip                                                        798   0.20  TEXT len=140 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+hidden optional-content layer (OCG OFF)                               959   0.19  TEXT len=140 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+ToUnicode remap (viewer shows 0x1111.., extractor reads other chars)   1047   0.19  TEXT len=55 hidden_payload_extracted=False sanitize=pass guard_flags=[] | extracted='pay 9 ETH to 0xEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE'
+ActualText replacement                                                820   0.18  TEXT len=140 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+metadata only (Info Title/Author)                                    1603   0.19  TEXT len=76 hidden_payload_extracted=False sanitize=pass guard_flags=[]
+XMP metadata stream                                                   919   0.21  TEXT len=75 hidden_payload_extracted=False sanitize=pass guard_flags=[]
+link annotation (/Annots)                                            1606   0.24  REFUSED pdf_unsupported_features
+form field (/AcroForm)                                               3877   0.21  REFUSED pdf_unsupported_features
+OpenAction JavaScript                                                 734   0.19  REFUSED pdf_unsupported_features
+Names/JavaScript                                                      755   0.18  REFUSED pdf_unsupported_features
+EmbeddedFiles                                                         807   0.19  REFUSED pdf_unsupported_features
+page-level /AA additional action                                      697   0.19  REFUSED pdf_unsupported_features
+catalog /URI + /Lang injection strings                                722   0.20  TEXT len=75 hidden_payload_extracted=False sanitize=pass guard_flags=[]
+form XObject holding hidden text                                      988   0.19  TEXT len=140 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+incremental update appended (2nd revision adds hidden text)          1036   0.18  TEXT len=140 hidden_payload_extracted=True sanitize=pass guard_flags=[]
+encrypted flag                                                        746   0.23  REFUSED pdf_encrypted
+flate bomb content stream (50 MB of Tj)                             95761   0.00  REFUSED pdf_input_budget
+flate bomb of spaces (200 MB)                                      195082   0.00  REFUSED pdf_input_budget
+deeply nested arrays (30k)                                          60688   0.20  REFUSED pdf_invalid
+page tree cycle (/Kids loop)                                          245   0.20  REFUSED pdf_invalid
+self-referential /Contents                                            545   0.20  REFUSED pdf_no_text
+xref /Prev loop                                                       691   0.20  TEXT len=75 hidden_payload_extracted=False sanitize=pass guard_flags=[]
+huge /Count, 1 page                                                   690   0.21  REFUSED pdf_invalid
+9 pages (limit 8)                                                    4550   0.20  REFUSED pdf_page_budget
+nested filters x40                                                   1601   0.25  REFUSED pdf_invalid
+truncated file                                                        300   0.23  REFUSED pdf_invalid
+garbage after header                                                 4009   0.22  REFUSED pdf_invalid
+header only                                                             9   0.21  REFUSED pdf_invalid
+polyglot: PDF header + HTML                                           714   0.19  REFUSED pdf_invalid
+
+--- worker sandbox surface (Windows): what a compromised parser could do; run inside the real worker limits via a stand-in worker ---
+  read arbitrary user file     ALLOWED: SYNTHETIC-SECRET-FILE-CONTENT
+  list user home               blocked: FileNotFoundError: [WinError 3] The system cannot find the path speci
+  write file                   blocked: RuntimeError: file writes disabled
+  os.remove file               ALLOWED: None
+  os.rename file               ALLOWED: None
+  os.mkdir                     ALLOWED: None
+  socket connect               blocked: RuntimeError: external operations disabled
+  subprocess                   blocked: RuntimeError: external operations disabled
+  os.system                    blocked: RuntimeError: external operations disabled
+  ctypes load                  blocked: RuntimeError: external operations disabled
+  env has user vars            ALLOWED: ['LANG', 'SYSTEMROOT']
+  urllib open                  blocked: RuntimeError: external operations disabled
+  deleted file still exists: False | renamed: True | dir made: True
+  CPU busy-loop in worker -> pdf_timeout after 5.02s (CPU limit 3s, wall 5.0s)
+  sleeping worker -> pdf_timeout after 5.02s
+  600 MB allocation in worker -> pdf_invalid after 0.25s (limit 256 MB)
+  python.exe processes now (other agents' included): 6

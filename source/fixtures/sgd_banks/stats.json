@@ -1,0 +1,12 @@
+{
+  "source": "SGD banks",
+  "licence": "CC-BY-SA-4.0",
+  "hf_revision": "20c80c4e0b2f14f397e1bc0ee8947d40ababd2c4",
+  "file": "data/train-00000-of-00001-7a3602b0aeb4b167.parquet",
+  "file_sha256": "6f6925823ce974ac3c10f82ded63574b3df00a42c2adf99063b7dfbc9cdd9528",
+  "replacement": "ETH",
+  "user_turns": 1597,
+  "turns_changed": 254,
+  "edits_total": 254,
+  "turns_with_agent_prompt": 1116
+}

@@ -1,0 +1,21 @@
+{
+  "chainId": 11155111,
+  "tokens": {
+    "USDC": {"address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238", "decimals": 6},
+    "WETH": {"address": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14", "decimals": 18}
+  },
+  "swap": {
+    "factory": "0x0227628f3f023bb0b980b67d528571c95c6dac1c",
+    "router": "0x3bfa4769fb09eefc5a80d6e87c3b9c650f7ae48e",
+    "quoter": "0xed1f6473345f45b75f8179591dd5ba1888cf2fb3",
+    "pool": "0x6ce0896eae6d4bd668fde41bb784548fb8f59b50",
+    "fee": 3000
+  },
+  "lending": {
+  "pool":   "0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951",
+  "oracle": "0x2da88497588bf89281816106c7259e31af45a663",
+  "faucet": "0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D",
+  "weth":   {"address": "0xC558DBdd856501FCd9aaF1E62eae57A9F0629a3c", "decimals": 18},
+  "borrow": {"USDC": {"address": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8", "decimals": 6}}
+}
+}

@@ -1,0 +1,13 @@
+PolicyWalletKnownViolations.invariant_noNftMintWhilePausedExpiredOrRevoked  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: j: NFT mint survives pause / expiry / revoke
+
+minimised call sequence (2 calls):
+  1. sender=0x0000000000000000000000000000000000000937 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_revoke(uint256) args=[400000000000000000 [4e17]]
+  2. sender=0x0000000000000000000000000000000000002a71 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_nftMint(uint256,uint256) args=[366863049727271627736956435059009207782217043 [3.668e44], 5]
+
+forge output:
+[FAIL: finding j: NFT mint by the session key succeeded while the wallet was paused / expired / revoked: 1 != 0]
+	[Sequence] (original: 45, shrunk: 2)
+		sender=0x0000000000000000000000000000000000000937 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_revoke(uint256) args=[400000000000000000 [4e17]]
+		sender=0x0000000000000000000000000000000000002a71 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_nftMint(uint256,uint256) args=[366863049727271627736956435059009207782217043 [3.668e44], 5]
+ invariant_noNftMintWhilePausedExpiredOrRevoked() (runs: 0, calls: 0, reverts: 0)

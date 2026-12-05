@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="754" height="750.322" viewBox="0 0 754 750.322" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M754 0H0V377H754V0Z" fill="url(#paint0_linear_0_5)"/>
+<path id="Vector_2" d="M754 373.322H0V750.322H754V373.322Z" fill="url(#paint1_linear_0_5)"/>
+<path id="Vector_3" d="M230 377H543L600 478L552 588L432 644L303 614L217 515L197 432L230 377Z" fill="url(#paint2_linear_0_5)"/>
+<path id="Vector_4" d="M386 377H543L600 478L432 644L386 377Z" fill="black" fill-opacity="0.3"/>
+<path id="Vector_5" d="M276 377L351 204L410 276L436 377H276Z" fill="#F4FBFF"/>
+<path id="Vector_6" d="M351 204L410 276L436 377H373L351 204Z" fill="#BFE6F8"/>
+<path id="Vector_7" d="M276 377L351 204L324 377H276Z" fill="white"/>
+<path id="Vector_8" d="M405 377L460 263L522 377H405Z" fill="#7CC4E8"/>
+<path id="Vector_9" d="M460 263L522 377H478L460 263Z" fill="#1F78B8"/>
+<path id="Vector_10" d="M754 375.161H0V377.161H754V375.161Z" fill="#F4FBFF" fill-opacity="0.85"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_5" x1="0" y1="0" x2="0" y2="377" gradientUnits="userSpaceOnUse">
+<stop stop-color="#020409"/>
+<stop offset="1" stop-color="#0A1A2C"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="0" y1="373.322" x2="0" y2="750.322" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0C2D48"/>
+<stop offset="1" stop-color="#04101C"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_5" x1="197" y1="377" x2="197" y2="644" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3F8FC0" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#3F8FC0" stop-opacity="0.3"/>
+</linearGradient>
+</defs>
+</svg>

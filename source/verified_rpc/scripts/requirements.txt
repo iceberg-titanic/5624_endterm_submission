@@ -1,0 +1,5 @@
+eth-account>=0.13.5,<0.14
+python-dotenv>=1.0,<2
+textual>=6,<7
+pyperclip>=1.9,<2
+tomlkit>=0.13,<1

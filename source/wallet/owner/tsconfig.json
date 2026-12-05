@@ -1,0 +1,6 @@
+// TUNABLE PARAMETERS: none. Type-checks the owner page (npm run owner:check); the main build only checks src/.
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "resolveJsonModule": true },
+  "include": ["."]
+}

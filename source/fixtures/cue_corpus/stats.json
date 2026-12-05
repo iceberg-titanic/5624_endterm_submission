@@ -1,0 +1,61 @@
+{
+  "rows": 8009,
+  "max_per_source": 2100,
+  "seed": 7,
+  "sources": {
+    "NLU++ banking": {
+      "family": "banking_request",
+      "licence": "CC-BY-4.0",
+      "available": 2071,
+      "included": 2071
+    },
+    "SGD banks": {
+      "family": "banking_turn",
+      "licence": "CC-BY-SA-4.0",
+      "available": 1597,
+      "included": 1597
+    },
+    "CondaQA": {
+      "family": "negation",
+      "licence": "Apache-2.0",
+      "available": 1286,
+      "included": 1286
+    },
+    "Tapir IFTTT": {
+      "family": "condition",
+      "licence": "CC-BY-NC-4.0",
+      "available": 27312,
+      "included": 2100
+    },
+    "NTX time": {
+      "family": "time",
+      "licence": "CC-BY-SA-4.0",
+      "available": 955,
+      "included": 955
+    }
+  },
+  "by_family": {
+    "banking_request": 2071,
+    "banking_turn": 1597,
+    "negation": 1286,
+    "condition": 2100,
+    "time": 955
+  },
+  "by_split": {
+    "tune": 4049,
+    "report": 3960
+  },
+  "by_family_and_split": {
+    "banking_request/report": 1032,
+    "banking_request/tune": 1039,
+    "banking_turn/report": 812,
+    "banking_turn/tune": 785,
+    "condition/report": 1029,
+    "condition/tune": 1071,
+    "negation/report": 612,
+    "negation/tune": 674,
+    "time/report": 475,
+    "time/tune": 480
+  },
+  "rows_with_currency_changed": 370
+}

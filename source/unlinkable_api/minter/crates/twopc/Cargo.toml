@@ -1,0 +1,38 @@
+[package]
+name = "twopc"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Semi-honest two-party building blocks for the joint-TLS minter (spec section 7)"
+
+# mpz is not published on crates.io. Every mpz crate is pinned to one commit
+# (tag v0.1.0-beta.1) so that upstream changes cannot break the build.
+[dependencies]
+mpz-circuits = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88", features = ["aes", "sha2"] }
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-core = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-fields = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-garble = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-memory-core = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-ole = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-ot = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-share-conversion = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-share-conversion-core = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+mpz-vm-core = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+# mpz takes rand 0.10 generators; the rest of the workspace is on rand 0.8.
+rand = "0.10"
+serio = "0.2"
+sha2 = { version = "0.10", features = ["compress"] }
+thiserror.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88", features = ["test-utils"] }
+aes = "0.8"
+aes-gcm = "0.10"
+futures = "0.3"
+hex.workspace = true
+hmac = "0.12"
+p256 = { version = "0.13", features = ["ecdh"] }
+tokio = { workspace = true, features = ["macros", "rt"] }

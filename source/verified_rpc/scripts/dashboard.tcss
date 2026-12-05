@@ -1,0 +1,67 @@
+Screen { background: #0b111b; color: #cbd7e8; }
+#topbar { height: 3; background: #131f2e; padding: 0 1; border-bottom: solid #294055; }
+#brand { width: 1fr; height: 3; padding-top: 1; color: #70e7c4; text-style: bold; }
+#top-hint { width: 31; height: 3; padding-top: 1; color: #7f94ac; }
+#topbar Button { min-width: 10; height: 3; margin-left: 1; }
+#shell { height: 1fr; }
+#sidebar { width: 24; background: #101b29; padding: 1; border-right: solid #25364b; }
+#sidebar { overflow-y: auto; }
+.eyebrow { height: auto; color: #8197b1; text-style: bold; margin-bottom: 1; }
+.nav { width: 100%; height: 3; min-width: 0; border: none; background: transparent; color: #97acc4; text-align: left; padding-left: 1; }
+.nav:hover { background: #1a2b3d; color: #e5f3ff; }
+.nav.selected { background: #203a49; color: #83f4d2; border-left: thick #70e7c4; text-style: bold; }
+#key-help { margin-top: 2; color: #748ca7; height: auto; }
+#nav-note { dock: bottom; color: #4fbfa8; height: 5; border-top: solid #25364b; padding-top: 1; }
+#main { width: 1fr; padding: 1 2; }
+#workspace-title { height: 2; color: #edf4ff; text-style: bold; }
+#workspace-hint { height: 2; color: #829ab7; }
+#metrics { height: 5; margin-bottom: 1; }
+.metric { width: 1fr; height: 5; background: #132234; border: round #273d55; padding: 0 1; margin-right: 1; color: #91e6d5; }
+#connection-banner { height: auto; max-height: 3; background: #132c2c; color: #8bdfcb; padding: 0 1; margin-bottom: 1; }
+#workspaces { height: 1fr; }
+#workspaces > Vertical, #workspaces > VerticalScroll { height: 1fr; }
+DataTable { height: 1fr; min-height: 4; background: #0e1825; border: round #29415a; }
+DataTable > .datatable--header { background: #1a2c40; color: #a7bbd6; text-style: bold; }
+DataTable > .datatable--cursor { background: #234b59; color: #a3ffdf; text-style: bold; }
+DataTable > .datatable--odd-row { background: #111e2d; }
+DataTable > .datatable--even-row { background: #0e1825; }
+.actions { height: auto; min-height: 3; margin-bottom: 1; }
+.actions Button { margin-right: 1; min-width: 10; }
+Button { background: #1b2d43; color: #d1def0; border: tall #29425c; }
+Button.-primary { background: #24594f; color: #c6ffee; border: tall #337f6d; }
+Button.-success { background: #24594f; border: tall #337f6d; }
+Button.-error { background: #48293a; border: tall #704052; }
+Button:focus { text-style: bold; border: tall #7ddcc6; }
+Input, Select { background: #101f30; border: tall #2a4058; color: #d7e7fa; }
+Input:focus { border: tall #6ce7c3; }
+Label { color: #a3b8d1; height: auto; margin-bottom: 0; }
+.form-row { height: 6; }
+.field { width: 1fr; height: auto; margin-right: 1; }
+#compose { padding-right: 1; }
+#draft-data { height: 5; background: #101f30; border: round #2a4058; }
+#draft-preview { height: auto; min-height: 3; background: #182a39; color: #d8c48a; padding: 1; margin: 1 0; }
+.muted { color: #7c94af; height: auto; margin: 1 0; }
+#initial-nonce { width: 1fr; }
+#worker-status, #overview-worker { height: 2; color: #cfbcf6; }
+#history-page, #activity-filter { height: 2; color: #94abc6; }
+#event-search { width: 1fr; }
+#event-direction { width: 22; }
+#traffic-summary { height: 3; color: #91e6d5; }
+#rpc-connection { height: auto; padding: 1; background: #132234; color: #91e6d5; margin-bottom: 1; }
+#rpc-state { height: auto; color: #d8c48a; margin-bottom: 1; }
+#inspector { width: 39; background: #101b29; border-left: solid #25364b; padding: 1; }
+#detail-title { color: #e4f1ff; height: auto; text-style: bold; }
+#detail-json { height: 1fr; background: #0d1622; border: round #263b53; margin-bottom: 1; }
+#inspector Button { width: 100%; margin-bottom: 1; }
+.compact #inspector { display: none; }
+.compact #sidebar { width: 19; }
+.compact #key-help, .compact #nav-note { display: none; }
+.compact #top-hint { display: none; }
+.compact #main { padding: 1; }
+ModalScreen { background: #050b15b0; align: center middle; }
+.modal-box { width: 74; max-width: 96%; height: auto; max-height: 90%; border: round #5fd8b4; background: #152335; padding: 1 2; }
+.modal-title { color: #8df4d0; text-style: bold; height: 2; }
+.modal-message { height: auto; margin-bottom: 1; }
+.picker { height: 24; }
+#picker-options { height: 1fr; background: #101b29; margin-bottom: 1; }
+Footer { background: #172639; color: #8fa9c8; }

@@ -1,0 +1,16 @@
+[package]
+name = "dealer"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Offline dealer CLI: 2-of-3 pairwise XOR split and sealed delivery of OpenRouter management key (spec section 9)"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+crypto_box = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zeroize = { workspace = true }

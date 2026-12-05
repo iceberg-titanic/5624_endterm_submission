@@ -1,0 +1,57 @@
+[
+  {
+    "check": "setup: the wallet's own reads work against the strict endpoint",
+    "result": "passed",
+    "evidence": "chain 11155111, session 0xB192a49C58F10f8cA225882f2d09eA5e0fA0F844, status {\"wallet\": \"0x9090909090909090909090909090909090909090\", \"session_address\": \"0xB192a49C58F10f8cA225882f2d09eA5e0fA0F844\", \"session_active\": true, \"chain_id\": 11155111, \"session_expires\": 1796145391, \"per_tx_eth\": \"0.00000000000001\", \"daily_"
+  },
+  {
+    "check": "B0: the crawler reviewed the exact transaction before signing",
+    "result": "passed",
+    "evidence": "operation policy_wallet_execute_v1, block 0xcfbbdbb8528428f5a8b6d13a794573d0e1083b91328dd36742baaa4d12fa551c, gas 0xe253"
+  },
+  {
+    "check": "B1: an orphaned review cannot authorize signing",
+    "result": "passed",
+    "evidence": "status=rejected, reason='verification is no longer valid: the verified block was replaced by a chain reorganisation (review_orphaned); nothing was signed', review block 0xcfbbdbb8528428f5a8b6d13a794573d0e1083b91328dd36742baaa4d12fa551c replaced by 0x80191cc60e6f3f84ec7ed6613574b17aef99ea5b55ad3434b7597e0b64821aab"
+  },
+  {
+    "check": "B2: nothing was submitted and the second peer received nothing",
+    "result": "passed",
+    "evidence": "audit has no submitting event, received=0"
+  },
+  {
+    "check": "B3: bytes signed outside the wallet cannot be relayed after the review was invalidated",
+    "result": "passed",
+    "evidence": "refused: review_orphaned: invalid strict operation pin: orphaned_pin; received=0"
+  },
+  {
+    "check": "C1: a review invalidated between signing and relay is refused by the crawler",
+    "result": "passed",
+    "evidence": "status=rejected, reason='chain refused the transaction: review_orphaned: invalid strict operation pin: orphaned_pin'"
+  },
+  {
+    "check": "C2: the refused bytes never reached the second peer",
+    "result": "passed",
+    "evidence": "received=0, signed hash 0x05d6f9da53321e9e963ee00f5f6c22c5a790ac55c8d0c3f7b658a143e15878e4"
+  },
+  {
+    "check": "A1: the approved payment was signed and accepted by the strict crawler",
+    "result": "passed",
+    "evidence": "status=sent, tx_hash=0x05d6f9da53321e9e963ee00f5f6c22c5a790ac55c8d0c3f7b658a143e15878e4"
+  },
+  {
+    "check": "A2: the approved bytes reached the second local peer, once and unchanged",
+    "result": "passed",
+    "evidence": "received=1, hash 0x05d6f9da53321e9e963ee00f5f6c22c5a790ac55c8d0c3f7b658a143e15878e4, signed hash 0x05d6f9da53321e9e963ee00f5f6c22c5a790ac55c8d0c3f7b658a143e15878e4"
+  },
+  {
+    "check": "A3: the relayed bytes are the PolicyWallet execute call the user approved",
+    "result": "passed",
+    "evidence": "to=0x9090909090909090909090909090909090909090, selector=0x3b89bb86, nonce=4"
+  },
+  {
+    "check": "A4: a retry of the same bytes does not relay a second time",
+    "result": "passed",
+    "evidence": "retry reply 0x05d6f9da53321e9e963ee00f5f6c22c5a790ac55c8d0c3f7b658a143e15878e4, received=1"
+  }
+]

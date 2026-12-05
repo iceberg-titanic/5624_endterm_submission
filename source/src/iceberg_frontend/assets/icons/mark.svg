@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="75.9733" height="76.8133" viewBox="0 0 75.9733 76.8133" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Noir/Mark &#194;&#183; Iceberg">
+<g id="glow" opacity="0.3" filter="url(#filter0_f_0_544)">
+<circle cx="30.0533" cy="30.0533" r="17.7867" fill="#7CD3F7"/>
+</g>
+<path id="submerged" opacity="0.2" d="M17.4178 48.8967H66.5289L59.9178 62.855L43.8622 72.1606L27.8067 64.7161L17.4178 48.8967Z" fill="#7CD3F7"/>
+<path id="submerged-core" opacity="0.18" d="M28.7511 48.8967H55.1956L49.5289 58.2022L39.14 61.9244L28.7511 48.8967Z" fill="#7CD3F7"/>
+<path id="peak-2" opacity="0.9" d="M54.2511 27.4939L66.5289 48.8967H46.6956L54.2511 27.4939Z" fill="#7CD3F7"/>
+<path id="peak-2-shade" opacity="0.3" d="M54.2511 27.4939L66.5289 48.8967H58.0289L54.2511 27.4939Z" fill="black"/>
+<path id="peak-left" d="M39.14 14.4661L19.3067 48.8967H39.14V14.4661Z" fill="#7CD3F7"/>
+<path id="peak-right" d="M39.14 14.4661V48.8967H57.0844L39.14 14.4661Z" fill="#7CD3F7"/>
+<path id="peak-right-shade" opacity="0.32" d="M39.14 14.4661V48.8967H57.0844L39.14 14.4661Z" fill="black"/>
+<path id="highlight" opacity="0.4" d="M39.14 14.4661L29.6956 32.1467L39.14 38.6606V14.4661Z" fill="white"/>
+<path id="highlight-2" opacity="0.14" d="M39.14 38.6606L29.6956 32.1467L24.0289 41.4522L39.14 38.6606Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_f_0_544" x="0" y="4.76837e-07" width="60.1067" height="60.1067" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6.13333" result="effect1_foregroundBlur_0_544"/>
+</filter>
+</defs>
+</svg>

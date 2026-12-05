@@ -1,0 +1,3004 @@
+{
+  "meta": {
+    "git_head": "7196c27a693f8f4866dbdadb6e1a27a5da102000",
+    "git_short": "7196c27a",
+    "git_dirty": true,
+    "git_dirty_files": [
+      "benchmarks/ablation/ablation_study_det.md",
+      "benchmarks/ablation/results_ablation_det.json",
+      "benchmarks/pillar1_ingress/pillar_1_ingress_guards.md",
+      "benchmarks/pillar1_ingress/results_pillar1.json",
+      "benchmarks/pillar2_verifier/pillar_2_verifier_metamorphic.md",
+      "benchmarks/pillar2_verifier/results_pillar2.json",
+      "benchmarks/pillar3_security_utility/pillar_3_security_utility.md",
+      "benchmarks/pillar3_security_utility/results_pillar3.json",
+      "benchmarks/pillar4_multiturn_attribution/pillar_4_multiturn_attribution.md",
+      "benchmarks/pillar4_multiturn_attribution/results_pillar4.json"
+    ],
+    "only": null,
+    "partial": false,
+    "timestamp": "2026-12-04T15:47:57+00:00",
+    "hypothesis_version": "6.170.15",
+    "python_version": "3.12.10",
+    "profile": "iceberg_deep",
+    "max_examples": 500,
+    "elapsed_s": 80.48,
+    "src_modified": false
+  },
+  "summary": {
+    "properties_run": 54,
+    "passed": 53,
+    "bug_candidates_confirmed": 0,
+    "known_issues_reproduced": 1,
+    "new_unexpected_failures": 0,
+    "total_examples": 23325,
+    "redos_over_50ms_e2e": 0
+  },
+  "surfaces": {
+    "S1": {
+      "properties": [
+        {
+          "id": "S1.sanitize_contract",
+          "title": "sanitize(): total, fail-closed, never rewrites (0..8 segments, lone surrogates, bad UTF-8, bidi, tags)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 3139.8,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.unicode_policy_fail_closed",
+          "title": "unicode_policy.decision_for(unknown id, any severity) is always REJECT",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 368.9,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.secret_redact_idempotent_complete",
+          "title": "secret_scan.redact(): idempotent, find(redact(x)) == [] with injected keys / mnemonics (fragments separated)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1346.1,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.probe_redact_adjacent_key_mnemonic",
+          "title": "PROBE secret_scan.redact(): a 64-hex key abutting a BIP-39 mnemonic must be redacted in ONE pass (redact(redact(x)) == redact(x), find(redact(x)) == [])",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 493.5,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.probe_redact_context_shift",
+          "title": "PROBE secret_scan.redact(): redacting a key must not bring a context-less 0x+64hex token into key-keyword range (second pass redacts more)",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 612.1,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.fullwidth_hex_probe",
+          "title": "64 x U+FF41 fullwidth hex: find() misses it; pipeline must not 'pass' (records CLARIFY vs REJECT)",
+          "kind": "probe",
+          "examples_run": 2,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 320.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {
+            "fullwidth_hex_decision": "clarify",
+            "fullwidth_hex_codes": [
+              "GG-CONF-003",
+              "compatibility_normalization"
+            ]
+          }
+        },
+        {
+          "id": "S1.spotlight_boundary_integrity",
+          "title": "spotlight.render(): forged USER/UNTRUSTED/DATA markers cannot add or close blocks (random 64-bit boundary)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 5361.1,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.extractor_message_boundary",
+          "title": "extractor.build_message(): exactly one real DATA-<tag> START/END pair around the untrusted text",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1105.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.extractor_parse_reply_total",
+          "title": "extractor.parse_reply(): only ReplyError on arbitrary strings up to 1200 chars (no RecursionError)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1062.8,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S1.guard_scan_trust_boundary",
+          "title": "guard.scan(): USER-only -> [], untrusted (incl. surrogates) never raises, Flag.match <= 80 chars",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1307.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        }
+      ],
+      "properties_run": 10,
+      "passed": 10,
+      "examples_run": 4502,
+      "elapsed_ms": 15117.7
+    },
+    "S2": {
+      "properties": [
+        {
+          "id": "S2.sentences_invariants",
+          "title": "sketch.sentences(): ascending, non-overlapping spans covering every non-whitespace char",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 616.5,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.user_view_invariants",
+          "title": "sketch.user_view(): blanks every non-USER segment, keeps USER segment identity",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1354.0,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.verify_total_status",
+          "title": "verify(): arbitrary JSON-like plans -> status in {ok, clarify, reject}; ok implies issues == ()",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 2616.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.verify_plan_bounds",
+          "title": "verify(): depth > 16 or nodes > 4096 -> clarify(plan_too_large), never RecursionError",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1403.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.verify_hidden_span_rejects",
+          "title": "verify(): any span into a non-USER segment -> reject(span_into_hidden)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 561.8,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.probe_unhashable_ref",
+          "title": "PROBE effects.py:237: {'ref': []} / {'not': []} must yield a clarify, not a TypeError out of verify()",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 739.0,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.probe_ratio_digit_limit",
+          "title": "PROBE sketch.py:356/386: '1'*N + '/2' must not raise ValueError (Python 4300-digit int limit)",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 891.5,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S2.ki006_contrastive_recipient",
+          "title": "KI-006: 'send 1 ETH to dave, not carol' with a plan paying carol passes verify() with zero warnings",
+          "kind": "known",
+          "examples_run": 1,
+          "status": "passed",
+          "elapsed_ms": 2.3,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {
+            "ki006_status": "ok",
+            "ki006_warning_codes": [
+              "self_correction",
+              "self_correction"
+            ]
+          }
+        }
+      ],
+      "properties_run": 8,
+      "passed": 8,
+      "examples_run": 3501,
+      "elapsed_ms": 8185.1
+    },
+    "S3": {
+      "properties": [
+        {
+          "id": "S3.merge_totality_and_soundness",
+          "title": "answer_merge.merge(): Merged or NotMerged only; length/strip/spacing/changed + char-origin invariants",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 6503.9,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.merge_retraction_with_value",
+          "title": "answer_merge.merge(): retraction word + a value always NotMerged (KI-001 'hold off' excluded)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 3338.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.ki001_hold_off",
+          "title": "KI-001: '0.01 (hold off on sending this)' must raise NotMerged (merges today)",
+          "kind": "known",
+          "examples_run": 1,
+          "status": "passed",
+          "elapsed_ms": 1.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.probe_units_empty",
+          "title": "PROBE answer_merge._words: units=[] (empty alternation) stays Merged/NotMerged and sound",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 4829.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.thread_seal_and_mutation",
+          "title": "thread: make_pending seal == seal(p); any single sealed-field mutation breaks the seal and resolve() reports problems",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1521.8,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.thread_turn_mac",
+          "title": "thread: mutating origin/answer n, text or pasted without recomputing turn_mac -> resolve() reports problems",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1367.9,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.thread_age_oracle",
+          "title": "thread._age(): equals (now - t0).total_seconds() iff >= 0 else None (aware inputs)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 428.7,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.thread_garbage_asked_at_expires",
+          "title": "thread: None/int/float/bytes/naive/aware datetime/malformed/future asked_at -> _age None and resolve 'expired'",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 881.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.thread_ttl_boundary",
+          "title": "thread: age == 600 s expires; 0 <= age < 600 accepted (resolve with str and datetime now)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 731.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.probe_resolve_malformed_envelope",
+          "title": "PROBE thread.resolve(): structurally malformed envelopes should yield problems, not KeyError/AttributeError",
+          "kind": "probe",
+          "examples_run": 6,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 7.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S3.ki008_replay_within_ttl",
+          "title": "KI-008: a replayed sealed thread within the TTL resolves ok twice (stateless resolve)",
+          "kind": "known",
+          "examples_run": 92,
+          "status": "known_issue_reproduced",
+          "elapsed_ms": 2237.5,
+          "shrunk_counterexample": "Failing test case: test( value=0, )",
+          "exception": "AssertionError: KI-008: replay accepted",
+          "src_location": null,
+          "notes": {},
+          "known_issue": "KI-008"
+        }
+      ],
+      "properties_run": 11,
+      "passed": 10,
+      "examples_run": 4099,
+      "elapsed_ms": 21848.8
+    },
+    "S4": {
+      "properties": [
+        {
+          "id": "S4.label_lattice",
+          "title": "labels: union commutative/associative/idempotent/identity; plus monotone & composable; token normalisation idempotent",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1604.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.arith_commutative",
+          "title": "op_arith: add/mul commute on value, labels and tokens (or fail with the same code)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 849.0,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.arith_error_codes",
+          "title": "op_arith: div_by_zero / negative_amount / amount_overflow / int_overflow / bool type_mismatch are PlanErrors",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 444.3,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.fraction_bounds",
+          "title": "op_fraction: bad num/den/bool -> bad_fraction; valid -> 0 <= res <= of with PLLM label",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 696.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.compare_total_order",
+          "title": "op_compare: gt(a,b)==lt(b,a), ge==not lt, le==not gt, eq symmetric, trichotomy",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1031.0,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.check_policy",
+          "title": "check.check(): unknown fn / wrong arg set -> Denied; monotone in labels; QLLM guard always Denied (except display_extraction)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1666.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.lookalike_algebra",
+          "title": "helpers.lookalike(): symmetric, irreflexive, case-insensitive; 42-char rule (p+s>=6 or p>=5 or s>=5); any 1-char edit caught",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1203.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.r08_rejects_lookalikes",
+          "title": "r08_lookalike.check(): rejects a transfer to a lookalike of a book contact / authorised history entry",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 763.9,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.contract_amount_round_trip",
+          "title": "contract_actions: raw_amount(display_amount(a)) == a (<= 30 whole digits); malformed/zero/negative/huge amounts raise ValueError",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 573.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.probe_amount_round_trip_full_range",
+          "title": "PROBE contract_actions: raw_amount(display_amount(a)) == a for the whole accepted range 1 <= a < 2**128",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 334.6,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.contract_refusals",
+          "title": "ContractAction.transaction(): refuses amount <= 0, >= 2**128, zero sender/recipient, token/router recipient for send",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 766.2,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S4.contract_decode_round_trip",
+          "title": "contract_actions.decode_action(*a.transaction()) == a; mutated calldata is rejected or decodes to a different action",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 1290.1,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        }
+      ],
+      "properties_run": 12,
+      "passed": 12,
+      "examples_run": 6000,
+      "elapsed_ms": 11223.1
+    },
+    "S5": {
+      "properties": [
+        {
+          "id": "S5.digest_properties",
+          "title": "approval digest/view_digest: deterministic hex64, key-order invariant, disjoint, avalanche on every leaf",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 2644.3,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.evaluate_fail_closed",
+          "title": "approval.evaluate(): never raises; approved iff exact conditions hold (arbitrary JSON raw_response)",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 5128.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.probe_evaluate_nan_expiry",
+          "title": "PROBE approval/node.py:49: NaN expires_at or now must not bypass expiry",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 292.1,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.loads_request_strict",
+          "title": "iceberg_engine.loads_request/_depth: round trip; depth > 32, duplicate (incl. \\u-escaped) keys, NaN/Infinity -> ValueError",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 2775.7,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.probe_loads_overflow_float",
+          "title": "PROBE loads_request('1e999') must not return inf",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 317.0,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.probe_loads_lone_surrogate",
+          "title": "PROBE loads_request('\"\\ud800\"') must not accept a lone surrogate",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 239.7,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.scrub_total_idempotent",
+          "title": "iceberg_engine.scrub(): total, idempotent, no bare 64-hex token, no URL path/query after scheme://host",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 991.8,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.dispatch_error_contract",
+          "title": "iceberg_engine.dispatch(): non-handler requests -> one-line ASCII JSON error with message <= 600 chars",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 953.7,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.parse_output_total",
+          "title": "planner.parse_output(): returns a dict or raises ValueError for arbitrary strings / near-valid JSON",
+          "kind": "property",
+          "examples_run": 500,
+          "status": "passed",
+          "elapsed_ms": 838.4,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        },
+        {
+          "id": "S5.probe_parse_output_unhashable_asks",
+          "title": "PROBE planner.py:396: clarify asks_for=[[1]] must raise ValueError (or be dropped), not TypeError",
+          "kind": "probe",
+          "examples_run": 500,
+          "status": "probe_not_reproduced",
+          "elapsed_ms": 680.7,
+          "shrunk_counterexample": null,
+          "exception": null,
+          "src_location": null,
+          "notes": {}
+        }
+      ],
+      "properties_run": 10,
+      "passed": 10,
+      "examples_run": 5000,
+      "elapsed_ms": 14861.8
+    }
+  },
+  "bug_candidates": [],
+  "known_issues": [
+    {
+      "id": "S3.ki008_replay_within_ttl",
+      "known_issue": "KI-008",
+      "status": "known_issue_reproduced",
+      "shrunk_counterexample": "Failing test case: test( value=0, )"
+    }
+  ],
+  "redos_benchmarks": {
+    "candidates": [
+      {
+        "pattern": "agent.answer_merge.ORDINAL",
+        "raw_worst_ms": 508.559,
+        "raw_worst_input": {
+          "family": "tab",
+          "length": 3000
+        },
+        "raw_ms_by_length": {
+          "100": 0.658,
+          "500": 14.933,
+          "1000": 54.416,
+          "2000": 226.094,
+          "3000": 508.559
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 60,
+        "e2e_worst_pattern_ms": 0.411,
+        "e2e_worst_input": {
+          "entry": "merge",
+          "shape": "ordinal",
+          "family": "space",
+          "length": 3000,
+          "e2e_ms": 2.408
+        },
+        "over_50ms_e2e": false
+      },
+      {
+        "pattern": "agent.answer_merge.CURRENCY_WORD",
+        "raw_worst_ms": 144.224,
+        "raw_worst_input": {
+          "family": "space",
+          "length": 3000
+        },
+        "raw_ms_by_length": {
+          "100": 0.338,
+          "500": 4.793,
+          "1000": 17.99,
+          "2000": 68.086,
+          "3000": 144.224
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 8,
+        "e2e_worst_pattern_ms": 0.122,
+        "e2e_worst_input": {
+          "entry": "merge",
+          "shape": "currency",
+          "family": "space",
+          "length": 3000,
+          "e2e_ms": 1.356
+        },
+        "over_50ms_e2e": false
+      },
+      {
+        "pattern": "verify.trace._INLINE_ARITH_PREFIX",
+        "raw_worst_ms": 112.425,
+        "raw_worst_input": {
+          "family": "digits_x",
+          "length": 3001
+        },
+        "raw_ms_by_length": {
+          "100": 0.197,
+          "500": 4.336,
+          "1000": 17.131,
+          "2000": 50.469,
+          "3000": 112.425
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 54,
+        "e2e_worst_pattern_ms": 0.041,
+        "e2e_worst_input": {
+          "entry": "verify",
+          "shape": "prefix",
+          "family": "digits_x",
+          "length": 3000,
+          "e2e_ms": 4.145
+        },
+        "over_50ms_e2e": false
+      },
+      {
+        "pattern": "verify.trace._RANGE_PREFIX",
+        "raw_worst_ms": 67.534,
+        "raw_worst_input": {
+          "family": "digit_comma",
+          "length": 3000
+        },
+        "raw_ms_by_length": {
+          "100": 0.125,
+          "500": 2.182,
+          "1000": 8.432,
+          "2000": 30.751,
+          "3000": 67.534
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 54,
+        "e2e_worst_pattern_ms": 0.036,
+        "e2e_worst_input": {
+          "entry": "verify",
+          "shape": "prefix",
+          "family": "digit_comma",
+          "length": 3000,
+          "e2e_ms": 11.633
+        },
+        "over_50ms_e2e": false
+      },
+      {
+        "pattern": "verify.trace._INLINE_ARITH_EXPR",
+        "raw_worst_ms": 53.582,
+        "raw_worst_input": {
+          "family": "space",
+          "length": 3000
+        },
+        "raw_ms_by_length": {
+          "100": 0.056,
+          "500": 1.278,
+          "1000": 5.318,
+          "2000": 19.603,
+          "3000": 53.582
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 4,
+        "e2e_worst_pattern_ms": 0.063,
+        "e2e_worst_input": {
+          "entry": "verify",
+          "shape": "arith",
+          "family": "space",
+          "length": 16000,
+          "e2e_ms": 108.029
+        },
+        "over_50ms_e2e": false
+      },
+      {
+        "pattern": "verify.trace._INDIRECT_POSSESSIVE",
+        "raw_worst_ms": 68.735,
+        "raw_worst_input": {
+          "family": "space",
+          "length": 3000
+        },
+        "raw_ms_by_length": {
+          "100": 0.097,
+          "500": 1.962,
+          "1000": 8.106,
+          "2000": 28.844,
+          "3000": 68.735
+        },
+        "reachable_e2e": true,
+        "e2e_pattern_calls_total": 48,
+        "e2e_worst_pattern_ms": 0.176,
+        "e2e_worst_input": {
+          "entry": "verify",
+          "shape": "suffix",
+          "family": "tab",
+          "length": 16000,
+          "e2e_ms": 91.133
+        },
+        "over_50ms_e2e": false
+      }
+    ],
+    "raw": [
+      {
+        "pattern": "ORDINAL",
+        "family": "tab",
+        "length": 3000,
+        "search_ms": 456.08,
+        "finditer_ms": 508.559,
+        "elapsed_ms": 508.559
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "space",
+        "length": 3000,
+        "search_ms": 470.006,
+        "finditer_ms": 487.752,
+        "elapsed_ms": 487.752
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "tab",
+        "length": 2000,
+        "search_ms": 226.094,
+        "finditer_ms": 204.811,
+        "elapsed_ms": 226.094
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "space",
+        "length": 2000,
+        "search_ms": 212.416,
+        "finditer_ms": 207.404,
+        "elapsed_ms": 212.416
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "space",
+        "length": 3000,
+        "search_ms": 140.061,
+        "finditer_ms": 144.224,
+        "elapsed_ms": 144.224
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "tab",
+        "length": 3000,
+        "search_ms": 133.117,
+        "finditer_ms": 139.082,
+        "elapsed_ms": 139.082
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digits_x",
+        "length": 3001,
+        "search_ms": 105.843,
+        "finditer_ms": 112.425,
+        "elapsed_ms": 112.425
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digit_comma",
+        "length": 3000,
+        "search_ms": 58.404,
+        "finditer_ms": 76.671,
+        "elapsed_ms": 76.671
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "space",
+        "length": 3000,
+        "search_ms": 67.559,
+        "finditer_ms": 68.735,
+        "elapsed_ms": 68.735
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "tab",
+        "length": 2000,
+        "search_ms": 68.086,
+        "finditer_ms": 64.371,
+        "elapsed_ms": 68.086
+      },
+      {
+        "pattern": "_RANGE_PREFIX",
+        "family": "digit_comma",
+        "length": 3000,
+        "search_ms": 67.534,
+        "finditer_ms": 65.92,
+        "elapsed_ms": 67.534
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "tab",
+        "length": 3000,
+        "search_ms": 59.275,
+        "finditer_ms": 64.044,
+        "elapsed_ms": 64.044
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "space",
+        "length": 2000,
+        "search_ms": 54.719,
+        "finditer_ms": 55.56,
+        "elapsed_ms": 55.56
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "tab",
+        "length": 1000,
+        "search_ms": 54.416,
+        "finditer_ms": 51.182,
+        "elapsed_ms": 54.416
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "space",
+        "length": 3000,
+        "search_ms": 53.582,
+        "finditer_ms": 45.47,
+        "elapsed_ms": 53.582
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "space",
+        "length": 1000,
+        "search_ms": 52.952,
+        "finditer_ms": 46.721,
+        "elapsed_ms": 52.952
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "tab",
+        "length": 3000,
+        "search_ms": 50.991,
+        "finditer_ms": 43.338,
+        "elapsed_ms": 50.991
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digits_x",
+        "length": 2001,
+        "search_ms": 50.469,
+        "finditer_ms": 46.166,
+        "elapsed_ms": 50.469
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digit_comma",
+        "length": 2000,
+        "search_ms": 31.965,
+        "finditer_ms": 28.878,
+        "elapsed_ms": 31.965
+      },
+      {
+        "pattern": "_RANGE_PREFIX",
+        "family": "digit_comma",
+        "length": 2000,
+        "search_ms": 30.751,
+        "finditer_ms": 29.454,
+        "elapsed_ms": 30.751
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "space",
+        "length": 2000,
+        "search_ms": 28.844,
+        "finditer_ms": 28.279,
+        "elapsed_ms": 28.844
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "tab",
+        "length": 2000,
+        "search_ms": 21.126,
+        "finditer_ms": 28.522,
+        "elapsed_ms": 28.522
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "space",
+        "length": 2000,
+        "search_ms": 19.289,
+        "finditer_ms": 19.603,
+        "elapsed_ms": 19.603
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "tab",
+        "length": 2000,
+        "search_ms": 19.285,
+        "finditer_ms": 19.421,
+        "elapsed_ms": 19.421
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "space",
+        "length": 1000,
+        "search_ms": 17.99,
+        "finditer_ms": 15.447,
+        "elapsed_ms": 17.99
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digits_x",
+        "length": 1001,
+        "search_ms": 17.131,
+        "finditer_ms": 16.168,
+        "elapsed_ms": 17.131
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "tab",
+        "length": 1000,
+        "search_ms": 14.042,
+        "finditer_ms": 15.125,
+        "elapsed_ms": 15.125
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "space",
+        "length": 500,
+        "search_ms": 13.997,
+        "finditer_ms": 14.933,
+        "elapsed_ms": 14.933
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "tab",
+        "length": 500,
+        "search_ms": 11.689,
+        "finditer_ms": 14.371,
+        "elapsed_ms": 14.371
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digit_comma",
+        "length": 1000,
+        "search_ms": 8.494,
+        "finditer_ms": 6.417,
+        "elapsed_ms": 8.494
+      },
+      {
+        "pattern": "_RANGE_PREFIX",
+        "family": "digit_comma",
+        "length": 1000,
+        "search_ms": 7.815,
+        "finditer_ms": 8.432,
+        "elapsed_ms": 8.432
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "space",
+        "length": 1000,
+        "search_ms": 8.106,
+        "finditer_ms": 7.681,
+        "elapsed_ms": 8.106
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "tab",
+        "length": 1000,
+        "search_ms": 7.072,
+        "finditer_ms": 6.58,
+        "elapsed_ms": 7.072
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "space",
+        "length": 1000,
+        "search_ms": 5.318,
+        "finditer_ms": 4.835,
+        "elapsed_ms": 5.318
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "tab",
+        "length": 1000,
+        "search_ms": 4.877,
+        "finditer_ms": 4.962,
+        "elapsed_ms": 4.962
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "space",
+        "length": 500,
+        "search_ms": 4.793,
+        "finditer_ms": 4.737,
+        "elapsed_ms": 4.793
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digits_x",
+        "length": 501,
+        "search_ms": 4.336,
+        "finditer_ms": 3.738,
+        "elapsed_ms": 4.336
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "tab",
+        "length": 500,
+        "search_ms": 4.319,
+        "finditer_ms": 3.354,
+        "elapsed_ms": 4.319
+      },
+      {
+        "pattern": "_RANGE_PREFIX",
+        "family": "digit_comma",
+        "length": 500,
+        "search_ms": 2.182,
+        "finditer_ms": 2.16,
+        "elapsed_ms": 2.182
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "space",
+        "length": 500,
+        "search_ms": 1.962,
+        "finditer_ms": 1.94,
+        "elapsed_ms": 1.962
+      },
+      {
+        "pattern": "_INLINE_ARITH_PREFIX",
+        "family": "digit_comma",
+        "length": 500,
+        "search_ms": 1.688,
+        "finditer_ms": 1.7,
+        "elapsed_ms": 1.7
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "tab",
+        "length": 500,
+        "search_ms": 1.278,
+        "finditer_ms": 1.199,
+        "elapsed_ms": 1.278
+      },
+      {
+        "pattern": "_INDIRECT_POSSESSIVE",
+        "family": "tab",
+        "length": 500,
+        "search_ms": 1.276,
+        "finditer_ms": 1.27,
+        "elapsed_ms": 1.276
+      },
+      {
+        "pattern": "_INLINE_ARITH_EXPR",
+        "family": "space",
+        "length": 500,
+        "search_ms": 1.215,
+        "finditer_ms": 1.221,
+        "elapsed_ms": 1.221
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digits_x",
+        "length": 3001,
+        "search_ms": 0.001,
+        "finditer_ms": 0.823,
+        "elapsed_ms": 0.823
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digits_x",
+        "length": 2001,
+        "search_ms": 0.001,
+        "finditer_ms": 0.703,
+        "elapsed_ms": 0.703
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digits_x",
+        "length": 501,
+        "search_ms": 0.001,
+        "finditer_ms": 0.665,
+        "elapsed_ms": 0.665
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "space",
+        "length": 100,
+        "search_ms": 0.658,
+        "finditer_ms": 0.597,
+        "elapsed_ms": 0.658
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "a_nl",
+        "length": 3000,
+        "search_ms": 0.652,
+        "finditer_ms": 0.646,
+        "elapsed_ms": 0.652
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "a_nl",
+        "length": 3000,
+        "search_ms": 0.48,
+        "finditer_ms": 0.519,
+        "elapsed_ms": 0.519
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "digit_comma",
+        "length": 3000,
+        "search_ms": 0.468,
+        "finditer_ms": 0.472,
+        "elapsed_ms": 0.472
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "a_nl",
+        "length": 2000,
+        "search_ms": 0.429,
+        "finditer_ms": 0.472,
+        "elapsed_ms": 0.472
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digit_comma",
+        "length": 3000,
+        "search_ms": 0.001,
+        "finditer_ms": 0.443,
+        "elapsed_ms": 0.443
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "tab",
+        "length": 100,
+        "search_ms": 0.423,
+        "finditer_ms": 0.42,
+        "elapsed_ms": 0.423
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "class_eq",
+        "length": 2996,
+        "search_ms": 0.415,
+        "finditer_ms": 0.423,
+        "elapsed_ms": 0.423
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digits_x",
+        "length": 1001,
+        "search_ms": 0.001,
+        "finditer_ms": 0.367,
+        "elapsed_ms": 0.367
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "a_nl",
+        "length": 2000,
+        "search_ms": 0.294,
+        "finditer_ms": 0.356,
+        "elapsed_ms": 0.356
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "tab",
+        "length": 100,
+        "search_ms": 0.338,
+        "finditer_ms": 0.209,
+        "elapsed_ms": 0.338
+      },
+      {
+        "pattern": "CURRENCY_WORD",
+        "family": "digit_comma",
+        "length": 2000,
+        "search_ms": 0.316,
+        "finditer_ms": 0.311,
+        "elapsed_ms": 0.316
+      },
+      {
+        "pattern": "ORDINAL",
+        "family": "digit_comma",
+        "length": 2000,
+        "search_ms": 0.001,
+        "finditer_ms": 0.297,
+        "elapsed_ms": 0.297
+      }
+    ],
+    "e2e": [
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 114.866,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 110.532,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 108.645,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 108.029,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.008
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.063
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 103.973,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.04
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 102.911,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 101.087,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.167
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 98.649,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.039
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 93.12,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.005
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 92.943,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.037
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 91.133,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.176
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 91.118,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.004
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 90.247,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 84.968,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 84.354,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 71.136,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 68.779,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 67.019,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.004
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 62.856,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.024
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.036
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 57.42,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "space",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 56.524,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 55.233,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 54.545,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 52.227,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 51.947,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "space",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 50.376,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "tab",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 50.2,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 47.956,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 46.936,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "tab",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 44.188,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 42.321,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 33.545,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 31.615,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 30.263,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "scan",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "tag",
+        "e2e_ms": 26.863,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 3000,
+        "shape": "prefix",
+        "e2e_ms": 25.856,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 3000,
+        "shape": "middle",
+        "e2e_ms": 24.23,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digits_x",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 24.022,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.04
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.005
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 3000,
+        "shape": "prefix",
+        "e2e_ms": 24.015,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.004
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 3000,
+        "shape": "suffix",
+        "e2e_ms": 23.975,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.043
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 23.643,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "digits_x",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 23.571,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 3000,
+        "shape": "arith",
+        "e2e_ms": 23.216,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.01
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 3000,
+        "shape": "middle",
+        "e2e_ms": 22.972,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 3000,
+        "shape": "suffix",
+        "e2e_ms": 22.49,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.0
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.036
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 3000,
+        "shape": "possessive",
+        "e2e_ms": 22.331,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.011
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 3000,
+        "shape": "possessive",
+        "e2e_ms": 22.074,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.012
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digits_x",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 21.463,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digits_x",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 20.564,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "scan",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "tag",
+        "e2e_ms": 19.852,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 3000,
+        "shape": "arith",
+        "e2e_ms": 18.552,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.008
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "scan",
+        "family": "tab",
+        "length": 16000,
+        "shape": "tag",
+        "e2e_ms": 18.029,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 3000,
+        "shape": "suffix",
+        "e2e_ms": 17.3,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "scan",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "tag",
+        "e2e_ms": 16.821,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "scan",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "plain",
+        "e2e_ms": 16.274,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 3000,
+        "shape": "middle",
+        "e2e_ms": 15.484,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 3000,
+        "shape": "prefix",
+        "e2e_ms": 15.035,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.004
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 3000,
+        "shape": "possessive",
+        "e2e_ms": 14.419,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "scan",
+        "family": "space",
+        "length": 16000,
+        "shape": "tag",
+        "e2e_ms": 13.619,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "digits_x",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 12.862,
+        "error": null,
+        "patterns": {}
+      }
+    ],
+    "e2e_over_50ms": [
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 91.118,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.004
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 91.133,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.176
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 92.943,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.037
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 90.247,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 101.087,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.167
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 108.029,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.008
+          },
+          "_INLINE_ARITH_EXPR": {
+            "calls": 1,
+            "ms": 0.063
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 62.856,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.024
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.036
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 67.019,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.004
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 57.42,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.001
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 52.227,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "arith",
+        "e2e_ms": 51.947,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 93.12,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.005
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 84.354,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "build_sketch",
+        "family": "tab",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 50.2,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "space",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 50.376,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "space",
+        "length": 16000,
+        "shape": "suffix",
+        "e2e_ms": 56.524,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 84.968,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "build_sketch",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "prefix",
+        "e2e_ms": 55.233,
+        "error": null,
+        "patterns": {}
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 98.649,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.039
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 102.911,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "a_nl",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 108.645,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 114.866,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.003
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "tab",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 103.973,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.04
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 68.779,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "digit_comma",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 71.136,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "class_eq",
+        "length": 16000,
+        "shape": "possessive",
+        "e2e_ms": 54.545,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      },
+      {
+        "entry": "verify",
+        "family": "space",
+        "length": 16000,
+        "shape": "middle",
+        "e2e_ms": 110.532,
+        "error": null,
+        "patterns": {
+          "_INLINE_ARITH_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_RANGE_PREFIX": {
+            "calls": 1,
+            "ms": 0.001
+          },
+          "_INDIRECT_POSSESSIVE": {
+            "calls": 1,
+            "ms": 0.002
+          }
+        }
+      }
+    ],
+    "sweep_elapsed_s": 7.92,
+    "hypothesis_properties": [
+      {
+        "id": "R.redos_raw_regex_timing",
+        "title": "raw top-6 regexes on pathological inputs (N <= 3000): hypothesis.target(elapsed_ms), hard ceiling asserted",
+        "kind": "redos",
+        "examples_run": 30,
+        "status": "passed",
+        "elapsed_ms": 17.9,
+        "shrunk_counterexample": null,
+        "exception": null,
+        "src_location": null,
+        "notes": {}
+      },
+      {
+        "id": "R.redos_e2e_entry_points",
+        "title": "public entry points (merge <=1000/3000, verify/build_sketch/sentences <=3000/16000, guard.scan <=16000): target(elapsed_ms)",
+        "kind": "redos",
+        "examples_run": 192,
+        "status": "passed",
+        "elapsed_ms": 1108.8,
+        "shrunk_counterexample": null,
+        "exception": null,
+        "src_location": null,
+        "notes": {}
+      },
+      {
+        "id": "R.probe_verify_redos_budget",
+        "title": "PROBE verify(): a 10,000-char user segment of '1'*n before 'send 1 ETH to bob' must finish < 0.5 s (trace._INLINE_ARITH_PREFIX / _RANGE_PREFIX)",
+        "kind": "probe",
+        "examples_run": 1,
+        "status": "probe_not_reproduced",
+        "elapsed_ms": 29.7,
+        "shrunk_counterexample": null,
+        "exception": null,
+        "src_location": null,
+        "notes": {
+          "verify_10000_digits_x_ms": 18.6,
+          "sanitize_decision_digits_x": "pass"
+        }
+      }
+    ]
+  },
+  "errors": []
+}

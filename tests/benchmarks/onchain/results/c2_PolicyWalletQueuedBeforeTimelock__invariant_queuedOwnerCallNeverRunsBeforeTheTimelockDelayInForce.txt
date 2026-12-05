@@ -1,0 +1,11 @@
+PolicyWalletQueuedBeforeTimelock.invariant_queuedOwnerCallNeverRunsBeforeTheTimelockDelayInForce  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: g: a call queued while delay == 0 runs without the delay now in force
+
+minimised call sequence (1 calls):
+  1. sender=0xBe298fF12272B06C3ae94CC119357568Fc5E2ce2 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_executeQueued(uint256) args=[432000 [4.32e5]]
+
+forge output:
+[FAIL: finding g: a call queued while delay == 0 ran without waiting the delay now in force: 1 != 0]
+	[Sequence] (original: 13, shrunk: 1)
+		sender=0xBe298fF12272B06C3ae94CC119357568Fc5E2ce2 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_executeQueued(uint256) args=[432000 [4.32e5]]
+ invariant_queuedOwnerCallNeverRunsBeforeTheTimelockDelayInForce() (runs: 1, calls: 120, reverts: 0)

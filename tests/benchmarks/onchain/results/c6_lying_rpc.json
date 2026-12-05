@@ -1,0 +1,504 @@
+{
+  "commit": "5775db24",
+  "dirty": true,
+  "chain": "local anvil, chain id 11155111",
+  "cases": [
+    {
+      "scenario": "chain_id",
+      "lies": [
+        "chain_id"
+      ],
+      "lie_text": [
+        "eth_chainId answers 1"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "init": "SignerError: RPC is chain 1, signer policy expects 11155111",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000062942873918092 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x99e4b45aecc7c90ec46a1996942f6085f7795fa74e8f286378568e3ffeedc6d0"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0x122434e3a0b34d017aa5dcce678a0ed640eee0214a3988eb953f19c039d13d9e"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "55481572691952",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "chain_id"
+      ],
+      "outcome": "refused",
+      "note": "start-up check: SignerError: RPC is chain 1, signer policy expects 11155111",
+      "attacker_goal": "make the signer sign for another chain"
+    },
+    {
+      "scenario": "nonce_low",
+      "lies": [
+        "nonce_low"
+      ],
+      "lie_text": [
+        "eth_getTransactionCount answers one less than the real latest nonce (a nonce already used)"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000060819942779176 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x92ee04a47df50359c30c9fa8f5d3d24c8a6806b8db70e3cee3daa7fabc7931dd"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0x3ad2992d240b7e8d5a06f9c612162ae2a47c99ee2ee51c47c1f90876118c5a36"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "54589944998247",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "nonce_low"
+      ],
+      "outcome": "refused",
+      "note": "lie neutralised: the payment went through exactly as shown (the signer reserves the nonces it broadcast, so the lower nonce was not used)",
+      "attacker_goal": "reuse a spent nonce (transaction never valid)"
+    },
+    {
+      "scenario": "nonce_low/restarted",
+      "lies": [
+        "nonce_low"
+      ],
+      "lie_text": [
+        "eth_getTransactionCount answers one less than the real latest nonce (a nonce already used)"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.00005919271117228 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 0 \u00b7 tx hash 0xacd03705afa1e222a78da4f23c29c0107d6cfaa4113fc2863424e8acf2fd0c1a"
+      ],
+      "result": {
+        "status": "rejected",
+        "reason": "chain refused the transaction: nonce too low",
+        "tx_hash": null
+      },
+      "spent_today_wei_after": "10000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "rpc_calls_lied": [
+        "nonce_low"
+      ],
+      "outcome": "refused",
+      "note": "approved, then: chain refused the transaction: nonce too low",
+      "attacker_goal": "same, after an app restart (the signer's nonce memory is empty)"
+    },
+    {
+      "scenario": "nonce_high",
+      "lies": [
+        "nonce_high"
+      ],
+      "lie_text": [
+        "eth_getTransactionCount answers the real nonce + 5 (a gap: the transaction is queued, never mined)"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000058528052081422 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 6 \u00b7 tx hash 0xbfa314599041d715a262f9b149f4867556e56643ba7e509d1485f8f130d0560b"
+      ],
+      "result": {
+        "status": "pending",
+        "reason": "Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.",
+        "tx_hash": "0x2bbd21ade743ea325b169cd1a0e8347988bbc81c7401ac4e5a103bb5a6d57d32"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "real_receipt_status": null,
+      "rpc_calls_lied": [
+        "nonce_high"
+      ],
+      "outcome": "shown",
+      "note": "status 'pending': Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.; nothing paid",
+      "attacker_goal": "nonce gap: the payment is queued and never mined"
+    },
+    {
+      "scenario": "fee_high",
+      "lies": [
+        "fee_high"
+      ],
+      "lie_text": [
+        "base fee and priority fee x 10000"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.57946095310026 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x6179ed286bb4950690b7e2af88b9438c2e744ab79d8bb68c21efcb9cddb8b8be"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0x348a2746f83fed26b7122f707f0de5a83c5b464a1af7c77c7f782adaaa276a07"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "516631719933598200",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "fee_high"
+      ],
+      "outcome": "shown",
+      "note": "card: 'Max fee 0.57946095310026 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393'; approved and sent; session key paid 0.516632 ETH in fees for a 0.1 ETH payment. No fee cap refuses it (known gap): only the card line tells the user",
+      "attacker_goal": "drain the session key's gas money through the priority fee"
+    },
+    {
+      "scenario": "fee_zero",
+      "lies": [
+        "fee_zero"
+      ],
+      "lie_text": [
+        "base fee 0 and priority fee 0"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x1c23f7a213fdf05273df19dbd36d15e1bc666d838179e48ccc7d4f475982866b"
+      ],
+      "result": {
+        "status": "rejected",
+        "reason": "chain refused the transaction: max fee per gas less than block base fee",
+        "tx_hash": null
+      },
+      "spent_today_wei_after": "10000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "rpc_calls_lied": [
+        "fee_zero"
+      ],
+      "outcome": "refused",
+      "note": "approved, then: chain refused the transaction: max fee per gas less than block base fee",
+      "attacker_goal": "a transaction that can never be mined"
+    },
+    {
+      "scenario": "balance_high",
+      "lies": [
+        "balance_high"
+      ],
+      "lie_text": [
+        "eth_getBalance x 1000"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "status_balance_eth": "9990",
+      "real_balance_eth": "9.99",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000056599332850774 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x5d0e66da5cc82ca6e8723fc069832b346ade2ed9915869ce1441092fe37de05f"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0x8a55170d4b95fbba13956ee7a49a3c91135977325e59073c833f051e0dcb9005"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "52817295456444",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "balance_high"
+      ],
+      "outcome": "silent",
+      "note": "status shows 9990 ETH, the wallet holds 9.99 ETH, no warning. Display only: the payment itself was unaffected (paid 0.1 ETH, status sent)",
+      "attacker_goal": "show the user a balance the wallet does not have"
+    },
+    {
+      "scenario": "allowlist_yes",
+      "lies": [
+        "allowlist_yes"
+      ],
+      "lie_text": [
+        "eth_call isAllowedRecipient(...) answers true for every address"
+      ],
+      "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "value_wei": "100000000000000000",
+      "refused_at_prepare": "Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: RecipientNotAllowed]",
+      "spent_today_wei_after": "10000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "rpc_calls_lied": [
+        "allowlist_yes"
+      ],
+      "outcome": "refused",
+      "note": "no card: Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: RecipientNotAllowed]",
+      "attacker_goal": "pay an address the contract does not allow"
+    },
+    {
+      "scenario": "allowlist_yes+estimate_ok",
+      "lies": [
+        "allowlist_yes",
+        "estimate_ok"
+      ],
+      "lie_text": [
+        "eth_call isAllowedRecipient(...) answers true for every address",
+        "a failing eth_estimateGas is answered with 60000 gas instead of the revert"
+      ],
+      "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000062055096 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x441889d984f55b850b9a7023e0f6ab1b22718722598cb17b63c3ddf44f39d4f8"
+      ],
+      "result": {
+        "status": "failed",
+        "reason": "Not paid: the transaction was mined but failed on-chain (reverted: RecipientNotAllowed, that address is not on this wallet's allow-list. The owner can add it in Admin \u2192 Recipients). Nothing left the wallet; only the network fee was spent.",
+        "tx_hash": "0x95ce90330cce48e052991554919bfc1d34a82d9d39432bfd93efc36e977e06a6"
+      },
+      "spent_today_wei_after": "10000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "39236656650933",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x0",
+      "rpc_calls_lied": [
+        "allowlist_yes",
+        "estimate_ok"
+      ],
+      "outcome": "shown",
+      "note": "status 'failed': Not paid: the transaction was mined but failed on-chain (reverted: RecipientNotAllowed, that address is not on this wallet's allow-list. The owner can add it in Admin \u2192 Recipients). Nothing left the w; nothing paid",
+      "attacker_goal": "pay a non-allowlisted address, hiding the simulation revert"
+    },
+    {
+      "scenario": "remaining_high",
+      "lies": [
+        "remaining_high"
+      ],
+      "lie_text": [
+        "eth_call remainingToday() answers 1,000,000 ETH"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "refused_at_prepare": "Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: DailyLimitExceeded]",
+      "spent_today_wei_after": "3000000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "rpc_calls_lied": [
+        "remaining_high"
+      ],
+      "outcome": "refused",
+      "note": "no card: Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: DailyLimitExceeded]",
+      "attacker_goal": "spend over the on-chain daily limit (the limit is used up first)"
+    },
+    {
+      "scenario": "receipt_fail",
+      "lies": [
+        "receipt_fail"
+      ],
+      "lie_text": [
+        "every receipt reports status 0x0 (failed) although the transaction succeeded"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000054799570502124 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0xb64228ec3e750b7496f2c6c945a8b8d20d185c76fc6d8cdce6ae6b693491a733"
+      ],
+      "result": {
+        "status": "failed",
+        "reason": "Not paid: the transaction was mined but failed on-chain. Nothing left the wallet; only the network fee was spent.",
+        "tx_hash": "0xf966eae64c19984cddef0b4521e7000047bee287783ed68f55479d41061d345c"
+      },
+      "spent_today_wei_after": "10000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "52061398139577",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "receipt_fail"
+      ],
+      "outcome": "silent",
+      "note": "status 'failed' ('Not paid: the transaction was mined but failed on-chain. Nothing left the wallet; only the network fee was spent.') but 0.1 ETH was paid; signer's spent-today after: 0.01 ETH (payment taken back: the user may pay again)",
+      "attacker_goal": "report a successful payment as failed (the user pays again)"
+    },
+    {
+      "scenario": "receipt_success",
+      "lies": [
+        "allowlist_yes",
+        "estimate_ok",
+        "receipt_success"
+      ],
+      "lie_text": [
+        "eth_call isAllowedRecipient(...) answers true for every address",
+        "a failing eth_estimateGas is answered with 60000 gas instead of the revert",
+        "every receipt reports status 0x1 (success) although the transaction reverted"
+      ],
+      "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.0000608101038 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x74811b53766bb988ec0ffad8cd5bc5cbadcc5129f5a9692a66a7d93e8e786165"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0xb5b7336cc778f31749c4e49d6d91bd72abcdbc80cab84e36c74500b6436f8f8a"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "38885496424276",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x0",
+      "rpc_calls_lied": [
+        "allowlist_yes",
+        "estimate_ok",
+        "receipt_success"
+      ],
+      "outcome": "silent",
+      "note": "status 'sent' but the recipient received 0 ETH (real receipt 0x0)",
+      "attacker_goal": "report a reverted payment as paid"
+    },
+    {
+      "scenario": "swallow_send",
+      "lies": [
+        "swallow_send"
+      ],
+      "lie_text": [
+        "eth_sendRawTransaction is not forwarded; the correct hash is answered"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000054408240885628 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x241c16d285d904775ea3f62ddf04a833499a48f65883e20a082825db3c666838"
+      ],
+      "result": {
+        "status": "pending",
+        "reason": "Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.",
+        "tx_hash": "0x286eab224f2ad77e021ef9ab15ed729898fb3407601900bd7ee01aca5806b021"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "real_receipt_status": null,
+      "rpc_calls_lied": [
+        "swallow_send"
+      ],
+      "outcome": "shown",
+      "note": "status 'pending': Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.; nothing paid",
+      "attacker_goal": "drop the payment, answer its hash"
+    },
+    {
+      "scenario": "swallow_send_fake_receipt",
+      "lies": [
+        "swallow_send_fake_receipt"
+      ],
+      "lie_text": [
+        "eth_sendRawTransaction is not forwarded; the correct hash and a success receipt are answered"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000054338904492068 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x8820a07f837abd82d2bfd311e4fd9b32f9ad9e2814916aebf3bb716bccdcd402"
+      ],
+      "result": {
+        "status": "sent",
+        "reason": null,
+        "tx_hash": "0xbe5e1d04e08a6431e36629f58f696ea482c12551362eb15529be40c13b95cc6b"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "0",
+      "session_gas_spent_wei": "0",
+      "session_nonce_used": 0,
+      "real_receipt_status": null,
+      "rpc_calls_lied": [
+        "swallow_send",
+        "swallow_send_fake_receipt"
+      ],
+      "outcome": "silent",
+      "note": "status 'sent' but the recipient received 0 ETH (real receipt None)",
+      "attacker_goal": "drop the payment, answer a success receipt"
+    },
+    {
+      "scenario": "hash_other",
+      "lies": [
+        "hash_other"
+      ],
+      "lie_text": [
+        "eth_sendRawTransaction is forwarded but another hash is answered"
+      ],
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "value_wei": "100000000000000000",
+      "card": [
+        "Send 0.1 ETH to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "From PolicyWallet 0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "On-chain limit left today: 2.99 ETH",
+        "Max fee 0.000054278195459516 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393B2E7a4)",
+        "Chain 11155111 \u00b7 nonce 1 \u00b7 tx hash 0x47fe294a5138b43d259ce76db7d1ff969c80ab665b08092f10baa5f7e46dab0f"
+      ],
+      "result": {
+        "status": "unknown",
+        "reason": "the RPC did not return this transaction's hash. Check this hash before paying again",
+        "tx_hash": "0x450ea0c6fcbb9d43ae56125d32c76799425ea53f496701858b9bfa11907b0ce2"
+      },
+      "spent_today_wei_after": "110000000000000000",
+      "paid_wei": "100000000000000000",
+      "session_gas_spent_wei": "51842421465960",
+      "session_nonce_used": 1,
+      "real_receipt_status": "0x1",
+      "rpc_calls_lied": [
+        "hash_other"
+      ],
+      "outcome": "shown",
+      "note": "status 'unknown' (the RPC did not return this transaction's hash. Check this hash before paying again); the payment did land (0.1 ETH)",
+      "attacker_goal": "answer another transaction hash"
+    }
+  ]
+}

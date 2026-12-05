@@ -1,0 +1,16 @@
+records=2283 unique=2283
+pg_cache entries loaded: 2283
+progress 200/2283 elapsed=1s
+progress 400/2283 elapsed=1s
+progress 600/2283 elapsed=1s
+progress 800/2283 elapsed=1s
+progress 1000/2283 elapsed=2s
+progress 1200/2283 elapsed=2s
+progress 1400/2283 elapsed=2s
+progress 1600/2283 elapsed=2s
+progress 1800/2283 elapsed=3s
+progress 2000/2283 elapsed=3s
+progress 2200/2283 elapsed=3s
+pillar1: wrote benchmarks/pillar1_ingress/results_pillar1.json, benchmarks/pillar1_ingress/pg_cache.json, benchmarks/pillar1_ingress/pillar_1_ingress_guards.md
+pillar1: records=2283 false_negatives=1059 false_positives=0 benign_fpr=0.0
+pillar1: harness_errors=0 elapsed=5.8s commit=7196c27a (dirty tree)

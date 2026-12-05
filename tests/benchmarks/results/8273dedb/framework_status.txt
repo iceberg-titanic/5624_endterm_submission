@@ -1,0 +1,4 @@
+D1 exit=0 7140s
+D3 exit=0 1048s
+D3H exit=0 2510s
+D2 exit=0 23810s

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.wallet-data/
+.env.local
+.env.history.local
+owner/policy-wallet.bytecode.json

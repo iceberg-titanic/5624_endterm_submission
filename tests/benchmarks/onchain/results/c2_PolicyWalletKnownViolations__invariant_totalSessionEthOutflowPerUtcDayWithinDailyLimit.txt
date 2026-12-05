@@ -1,0 +1,17 @@
+PolicyWalletKnownViolations.invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: d: vault deposits stack on the ETH daily limit
+
+minimised call sequence (4 calls):
+  1. sender=0x75aC5c90Cb476129Ab0E96BE35CaC6005259482c addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_lowerLimit(uint256,uint256) args=[32110912240513870684172377950 [3.211e28], 16]
+  2. sender=0x00000000000000000000000000000000000044E8 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=guardian_lowerLimit(uint256,uint256) args=[29471505227099786108203317025638538526609177977154339500249366062 [2.947e64], 61113677253534548885086418147521009641612093776067410703531655 [6.111e61]]
+  3. sender=0x00000000000000000000000000000000000000a6 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_lowerLimit(uint256,uint256) args=[7776000 [7.776e6], 250000000000000000000 [2.5e20]]
+  4. sender=0x0000000000000000000000000000000000000cf7 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[10800 [1.08e4], 4364]
+
+forge output:
+[FAIL: finding d: ETH out by session key in one UTC day (vault deposits included) exceeded dailyLimit: 1 != 0]
+	[Sequence] (original: 89, shrunk: 4)
+		sender=0x75aC5c90Cb476129Ab0E96BE35CaC6005259482c addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_lowerLimit(uint256,uint256) args=[32110912240513870684172377950 [3.211e28], 16]
+		sender=0x00000000000000000000000000000000000044E8 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=guardian_lowerLimit(uint256,uint256) args=[29471505227099786108203317025638538526609177977154339500249366062 [2.947e64], 61113677253534548885086418147521009641612093776067410703531655 [6.111e61]]
+		sender=0x00000000000000000000000000000000000000a6 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=owner_lowerLimit(uint256,uint256) args=[7776000 [7.776e6], 250000000000000000000 [2.5e20]]
+		sender=0x0000000000000000000000000000000000000cf7 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[10800 [1.08e4], 4364]
+ invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit() (runs: 2, calls: 240, reverts: 0)

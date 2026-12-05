@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="754" height="754" viewBox="0 0 754 754" fill="none">
+<defs><clipPath id="port"><circle cx="377" cy="377" r="231.55"/></clipPath></defs>
+<g clip-path="url(#port)">
+<g id="pa_Group">
+<path id="pa_Vector" d="M754 0H0V377H754V0Z" fill="url(#pa_paint0_linear_0_5)"/>
+<path id="pa_Vector_2" d="M754 373.322H0V750.322H754V373.322Z" fill="url(#pa_paint1_linear_0_5)"/>
+<path id="pa_Vector_3" d="M230 377H543L600 478L552 588L432 644L303 614L217 515L197 432L230 377Z" fill="url(#pa_paint2_linear_0_5)"/>
+<path id="pa_Vector_4" d="M386 377H543L600 478L432 644L386 377Z" fill="black" fill-opacity="0.3"/>
+<path id="pa_Vector_5" d="M276 377L351 204L410 276L436 377H276Z" fill="#F4FBFF"/>
+<path id="pa_Vector_6" d="M351 204L410 276L436 377H373L351 204Z" fill="#BFE6F8"/>
+<path id="pa_Vector_7" d="M276 377L351 204L324 377H276Z" fill="white"/>
+<path id="pa_Vector_8" d="M405 377L460 263L522 377H405Z" fill="#7CC4E8"/>
+<path id="pa_Vector_9" d="M460 263L522 377H478L460 263Z" fill="#1F78B8"/>
+<path id="pa_Vector_10" d="M754 375.161H0V377.161H754V375.161Z" fill="#F4FBFF" fill-opacity="0.85"/>
+</g>
+<defs>
+<linearGradient id="pa_paint0_linear_0_5" x1="0" y1="0" x2="0" y2="377" gradientUnits="userSpaceOnUse">
+<stop stop-color="#020409"/>
+<stop offset="1" stop-color="#0A1A2C"/>
+</linearGradient>
+<linearGradient id="pa_paint1_linear_0_5" x1="0" y1="373.322" x2="0" y2="750.322" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0C2D48"/>
+<stop offset="1" stop-color="#04101C"/>
+</linearGradient>
+<linearGradient id="pa_paint2_linear_0_5" x1="197" y1="377" x2="197" y2="644" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3F8FC0" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#3F8FC0" stop-opacity="0.3"/>
+</linearGradient>
+</defs>
+</g>
+<g transform="translate(144.7 144.7)">
+<path id="pr_Vector" d="M463.857 232.303C463.857 360.187 360.187 463.857 232.303 463.857C104.42 463.857 0.75 360.187 0.75 232.303C0.75 104.42 104.42 0.75 232.303 0.75C360.187 0.75 463.857 104.42 463.857 232.303Z" stroke-width="1.5" stroke="#A9E2F8" stroke-opacity="0.55"/>
+</g>
+</svg>

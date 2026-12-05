@@ -1,0 +1,16 @@
+Baseline: v1 lists (commit 9a53f11), before any change from the hand-written rows. k/n per split.
+group            tune       report
+cmd_send        11/15        4/9
+condition        6/9         6/9
+div              3/5         5/7
+fraction         8/8         6/6
+mul              4/5         3/5
+neg_send        10/11        8/9
+otherwise        2/5         1/5
+question         7/7        11/11
+quiet            2/2        10/10
+reported         4/8         4/10
+timing           5/10        4/14
+unless           5/6         0/2
+whole            6/8         4/6
+ALL             73/99       66/103

@@ -1,0 +1,16 @@
+split: tune
+BETTER:
+  M2 per mention type: datetimeV2.date: 12.3% (15/122) -> 35.2% (43/122)
+  M2 per mention type: datetimeV2.daterange: 11.3% (23/203) -> 21.7% (44/203)
+  M2 per mention type: datetimeV2.datetime: 30.0% (9/30) -> 63.3% (19/30)
+  M2 per mention type: datetimeV2.datetimerange: 18.6% (11/59) -> 62.7% (37/59)
+  M2 per mention type: datetimeV2.set: 46.2% (12/26) -> 57.7% (15/26)
+  M2 per mention type: datetimeV2.time: 0.0% (0/19) -> 57.9% (11/19)
+  M2 per mention type: datetimeV2.timerange: 12.9% (4/31) -> 48.4% (15/31)
+  M2a sentences with a date or time slot: advisory fires, NLU++: 13.5% (35/260) -> 39.6% (103/260)
+  M2a sentences with a time mention: advisory fires, NTX: 17.9% (81/452) -> 38.5% (174/452)
+  M2b advisory word lies inside a labelled mention, NTX: 15.7% (71/452) -> 37.6% (170/452)
+  M2d strict command-like rows with a date or time slot: advisory fires, NLU++: 41.7% (5/12) -> 100.0% (12/12)
+WORSE:
+  G1 no date or time slot: timing advisory stays quiet, NLU++: 99.1% (772/779) -> 99.0% (771/779)
+VERDICT: REJECT

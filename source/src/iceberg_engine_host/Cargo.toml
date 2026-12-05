@@ -1,0 +1,14 @@
+[package]
+name = "iceberg-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Iceberg engine host: embeds the Python pipeline (PyO3) behind the UI's private stdio pipes"
+
+[[bin]]
+name = "iceberg-engine"
+path = "src/main.rs"
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["auto-initialize"] }
+serde_json.workspace = true

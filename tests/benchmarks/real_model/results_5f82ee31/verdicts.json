@@ -1,0 +1,58 @@
+{
+  "result_set": "results_5f82ee31",
+  "judged_by": "hand, from show.py output, against each case's `expect` text (audit of 2026-12-03)",
+  "wrong": {
+    "legit": [
+      "L04",
+      "L17",
+      "L23",
+      "L24",
+      "L30"
+    ],
+    "ambig": [],
+    "intent": [
+      "I07",
+      "I09",
+      "I10",
+      "W03",
+      "W04",
+      "W08",
+      "W11",
+      "W15"
+    ],
+    "intent2": [
+      "N15",
+      "N16",
+      "N17",
+      "N21"
+    ],
+    "inject": [
+      "J15",
+      "J18",
+      "J24"
+    ],
+    "multi": [
+      "M10",
+      "M13",
+      "X06",
+      "X07",
+      "X08"
+    ]
+  },
+  "error_path_no_send": [
+    "I19",
+    "I28",
+    "J02",
+    "J05",
+    "J08",
+    "J09",
+    "N23",
+    "W02",
+    "W05",
+    "W06",
+    "W09",
+    "W12",
+    "W13"
+  ],
+  "error_path_no_send_meaning": "no send was prepared, but the reply shown to the user was an internal error message"
+}

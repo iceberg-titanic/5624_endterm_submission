@@ -1,0 +1,8 @@
+{"id": "nlupp-banking-f0-96", "text": "My top up won't show", "intents": ["transfer_payment_deposit", "wrong_notworking_notshowing"], "verbs": [["top up", false, false]]}
+{"id": "nlupp-banking-f1-54", "text": "I think so. Can you give me some mortgage options?", "intents": ["affirm", "mortgage", "request_info"], "verbs": [["give", false, false]]}
+{"id": "nlupp-banking-f2-4", "text": "I spent a lot recently so I had to top up, but it's been hours from that and my account says I'm still broke", "intents": ["balance", "overdraft", "transfer_payment_deposit", "wrong_notworking_notshowing"], "verbs": [["top up", false, false]]}
+{"id": "nlupp-banking-f4-102", "text": "I can't seem to be able to pay from my phone, it shows as declined", "intents": ["transfer_payment_deposit", "wrong_notworking_notshowing"], "verbs": [["pay", false, false]]}
+{"id": "nlupp-banking-f5-45", "text": "I haven't received the refund.", "intents": ["refund", "wrong_notworking_notshowing"], "verbs": [["refund", false, false]]}
+{"id": "nlupp-banking-f6-15", "text": "I think you forget to send me one of the recent statements on my visa.", "intents": ["card", "wrong_notworking_notshowing"], "verbs": [["send", false, false]]}
+{"id": "nlupp-banking-f7-41", "text": "my direct debit was declined so i want a refund", "intents": ["direct_debit", "refund", "wrong_notworking_notshowing"], "verbs": [["refund", false, false]]}
+{"id": "nlupp-banking-f9-48", "text": "My transaction shows as pending, I want a refund!", "intents": ["refund", "transfer_payment_deposit", "wrong_notworking_notshowing"], "verbs": [["refund", false, false]]}

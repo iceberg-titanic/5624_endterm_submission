@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Aave wallet review</title>
+<style>
+:root{color-scheme:light;--ink:#152c27;--muted:#52685f;--line:#cfdbd3;--bg:#f5f7f3;--green:#135642;--white:#fff;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif} header{background:#163c31;color:white;padding:26px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap} h1{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.12;margin:0;letter-spacing:-.04em;font-weight:600} header span{color:#c0dace} main{width:min(1100px,94%);margin:26px auto 60px} section{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px;min-width:0} h2{font-size:1.25rem;margin:0 0 14px;letter-spacing:-.025em} h3{font-size:1rem;margin:16px 0 6px} p{margin:6px 0 12px} .row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.col{flex:1;min-width:180px} label{display:block;font-weight:600;font-size:.94rem;margin-bottom:4px} input,textarea,select,button{font:inherit} input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:9px 11px;border:1px solid #adbbb2;border-radius:7px;color:var(--ink);background:white} textarea{resize:vertical;min-height:80px} #plan,pre,.mono{font-family:var(--mono);font-size:.88rem} pre{padding:12px;background:#f3f5f2;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto} button{cursor:pointer;border:1px solid var(--green);border-radius:7px;padding:9px 15px;background:var(--green);color:white;font-weight:600} button.secondary{color:var(--green);background:white} button:disabled{cursor:default;opacity:.42} button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc7f30;outline-offset:2px} .muted,small{color:var(--muted)} .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px} .grid>section{margin:0} @media(max-width:760px){.grid{grid-template-columns:1fr} section{padding:16px}} summary{cursor:pointer;font-weight:600;color:var(--green);padding:5px 0} details{margin:8px 0} #status{padding:12px 16px;background:#e5eee7;border-left:4px solid var(--green);border-radius:3px;overflow-wrap:anywhere;margin:14px 0} .error{background:#fff0e8!important;border-color:#a54a20!important} .check{display:flex;gap:8px;align-items:start;margin:7px 0} .check input{margin-top:5px} table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem;margin:10px 0} td,th{padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} th{color:var(--muted)} .long{overflow-wrap:anywhere} .stack>*+*{margin-top:10px} [hidden]{display:none!important} .bottom{margin-top:16px}.detail-note{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>Aave wallet review</h1><span>Ethereum Core · V3</span></header>
+<main>
+<section aria-labelledby="replay-title"><h2 id="replay-title">Replay the validation cases</h2>
+<p>Run seven recorded scenarios with synthetic wallet state. Inspect the permission, position change and verdict for each.</p>
+<button id="replay" class="secondary">Run offline examples</button><div id="replayRows" aria-live="polite"></div></section>
+<section aria-labelledby="connection-title"><h2 id="connection-title">Connect your wallet</h2>
+<div class="row"><div class="col"><label for="token">UI access token</label><input id="token" type="password" value="ui-dev-token" autocomplete="off" spellcheck="false"></div><button id="connect">Connect wallet</button></div>
+<p id="account" class="muted long">Select an Ethereum chain ID 1 wallet using the same network or fork as this server.</p></section>
+<div id="status" role="status" aria-live="polite">Connect to create an authenticated request.</div>
+<div class="grid"><section aria-labelledby="request-title"><h2 id="request-title">Your request</h2>
+<label for="example">Example</label><select id="example"><option>Supply 100 USDC on Aave.</option><option>Borrow 100 USDC on Aave.</option><option>Withdraw 0.02 WETH from Aave.</option><option>Repay 50 USDC of my Aave debt.</option><option>How much USDC can I borrow on Aave?</option></select>
+<label class="bottom" for="prompt">Instruction</label><textarea id="prompt" rows="3" maxlength="4000">Supply 100 USDC on Aave.</textarea>
+<p class="detail-note">The example planner runs locally on the server. Edit its proposal or paste your planner’s JSON for this turn.</p>
+<button id="prepare">Prepare turn</button>
+<details id="planPanel"><summary>Planner JSON</summary><label for="plan">Raw proposal for the authenticated turn</label><textarea id="plan" rows="12" spellcheck="false"></textarea></details>
+<button id="evaluate" class="secondary">Validate proposal</button>
+</section>
+<section aria-labelledby="review-title"><h2 id="review-title">Wallet review</h2>
+<p id="reviewIntro" class="muted">A verified proposal shows the owner, position changes, permissions and unsigned calls here.</p>
+<div id="reviewBody"></div><div id="flags"></div><div class="row"><button id="sign" hidden>Review in wallet</button><button id="stop" class="secondary" hidden>Stop after completed step</button></div>
+</section></div>
+<section class="bottom" aria-labelledby="receipt-title"><h2 id="receipt-title">Transaction receipt</h2>
+<p id="outcome" role="status" aria-live="polite" class="muted">Each wallet transaction has its own receipt. Keep the request ID to check an interrupted submission.</p>
+<details id="recover"><summary>Reconcile a wallet submission</summary>
+<div class="stack"><div><label for="rid">Request ID</label><input id="rid" autocomplete="off" spellcheck="false"></div><div><label for="txhash">Wallet transaction hash</label><input id="txhash" autocomplete="off" spellcheck="false"></div>
+<div class="row"><button id="reconcile" class="secondary">Check receipt</button><button id="signedData" class="secondary">Inspect submitted transaction</button></div></div>
+<pre id="submitted" hidden></pre></details></section></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const state={account:null,sid:null,lm:null,turn:null,rid:null,review:null,busy:false,epoch:0,progress:null,signable:false,next:false};
+const runtimeFlags={VARIABLE_DEBT:"I understand this creates variable-rate debt.",TOKEN_APPROVAL:"I acknowledge the token allowance for the Aave Pool.",COLLATERAL_STATUS_CHANGE:"I acknowledge the change in collateral status."};
+function status(message,error=false){el("status").textContent=message;el("status").classList.toggle("error",error);}
+function node(tag,text,cls){const e=document.createElement(tag);e.textContent=String(text);if(cls)e.className=cls;return e;}
+function pretty(obj){return JSON.stringify(obj,null,2);}
+function pre(obj){return node("pre",typeof obj==="string"?obj:pretty(obj));}
+function section(parent,label,child){const d=document.createElement("details");d.append(node("summary",label),child);parent.append(d);}
+function equalAddress(a,b){return typeof a==="string"&&typeof b==="string"&&a.toLowerCase()===b.toLowerCase();}
+function renderControls(){
+ const b=state.busy,p=!!state.progress,accepted=[...el("flags").querySelectorAll("input")].every(c=>c.checked);
+ for(const id of ["prepare","example","prompt"]) el(id).disabled=b||p||(!state.sid&&id==="prepare");
+ el("connect").disabled=b;el("token").disabled=b;
+ el("plan").disabled=b||p||!state.turn;
+ el("evaluate").disabled=b||p||!state.turn||!el("plan").value.trim();
+ el("sign").hidden=!state.signable;el("sign").disabled=b||!accepted||!state.account||!state.signable;
+ el("stop").hidden=!state.next;el("stop").disabled=b;
+ el("reconcile").disabled=b;el("signedData").disabled=b;
+}
+function clearReview(){state.rid=null;state.review=null;state.signable=false;state.next=false;el("flags").replaceChildren();el("reviewBody").replaceChildren();el("reviewIntro").textContent="Validate a proposal to see its wallet review.";}
+function clearTurn(){state.turn=null;el("plan").value="";clearReview();renderControls();}
+async function request(path,token,body,raw=false){
+ if(!token)throw Error("Enter the UI access token.");
+ const opts={method:body===undefined?"GET":"POST",credentials:"omit",cache:"no-store",redirect:"error",headers:{Authorization:"Bearer "+token}};
+ if(body!==undefined){opts.headers["Content-Type"]="application/json";opts.body=raw?body:JSON.stringify(body);}
+ const res=await fetch(path,opts);
+ let data;try{data=await res.json();}catch{throw Error("The server did not return JSON (HTTP "+res.status+").");}
+ if(!res.ok){const d=data.detail;throw Error(typeof d==="string"?d:(d?.detail||d?.code||"Request failed: HTTP "+res.status));}return data;
+}
+function ui(path,body){return request(path,el("token").value.trim(),body);}
+function wallet(){if(!window.ethereum?.request)throw Error("A browser wallet with an EIP-1193 provider is required.");return window.ethereum;}
+async function network(account){
+ const provider=wallet();const [chain,accounts]=await Promise.all([provider.request({method:"eth_chainId"}),provider.request({method:"eth_accounts"})]);
+ if(BigInt(chain)!==1n||!equalAddress(accounts[0],account))throw Error("The selected wallet or network no longer matches this review. Reconnect before continuing.");
+}
+function assertEpoch(epoch){if(epoch!==state.epoch)throw Error("The wallet or form changed. Prepare a fresh review.");}
+async function reviewedNetwork(r){
+ const p=wallet();await network(r.account);
+ if(r.network.kind==="offline")throw Error("An offline example cannot be signed.");
+ if(r.network.kind==="anvil"){
+   const m=await p.request({method:"anvil_metadata",params:[]});
+   if(String(m?.instanceId).toLowerCase()!==r.network.instance)throw Error("Connect the wallet to the same Anvil instance as the validator.");
+ }
+ const block=await p.request({method:"eth_getBlockByNumber",params:["0x"+BigInt(r.block).toString(16),false]});
+ if(!block||block.hash.toLowerCase()!==r.block_hash.toLowerCase())throw Error("The wallet's block differs from the reviewed chain.");
+}
+async function task(fn){
+ if(state.busy)return;state.busy=true;renderControls();
+ try{await fn();}catch(e){status(e.message||"The request could not be completed.",true);}
+ finally{state.busy=false;renderControls();}
+}
+function invalidateWallet(){
+ state.epoch++;state.account=null;state.lm=null;state.sid=null;clearTurn();
+ el("account").textContent="Wallet selection changed. Reconnect.";
+ status(state.progress?"Wallet changed. The previous request ID and receipt remain available below.":"Wallet changed. Reconnect before preparing another review.",true);
+}
+el("connect").onclick=()=>task(async()=>{
+ const p=wallet();const accounts=await p.request({method:"eth_requestAccounts"});const selected=accounts[0];
+ if(!/^0x[0-9a-f]{40}$/i.test(selected||""))throw Error("The wallet did not provide a valid account.");
+ const stamp=state.epoch;await network(selected);
+ const s=await ui("/v1/sessions",{aave_account:selected,aave_chain_id:1});assertEpoch(stamp);
+ state.account=selected;state.sid=s.session_id;state.lm=s.llm_token;clearTurn();
+ el("account").textContent="Connected on chain 1 · "+selected;
+ status("Wallet connected. Prepare a turn, then validate the planner’s proposal.");
+});
+el("token").onchange=invalidateWallet;
+el("example").onchange=()=>{el("prompt").value=el("example").value;clearTurn();};
+el("prompt").oninput=clearTurn;
+el("plan").oninput=()=>{clearReview();renderControls();};
+el("prepare").onclick=()=>task(async()=>{
+ const stamp=state.epoch;await network(state.account);clearTurn();
+ const sid=encodeURIComponent(state.sid),prompt=el("prompt").value;
+ const turn=await ui("/v1/sessions/"+sid+"/turns",{text:prompt,answers:false});assertEpoch(stamp);
+ state.turn=turn.turn;
+ const sample=await ui("/v1/sessions/"+sid+"/aave/example",{});assertEpoch(stamp);
+ const plan=sample.plan??sample;el("plan").value=typeof plan==="string"?plan:pretty(plan);
+ el("planPanel").open=true;status("Turn "+turn.turn+" is ready. Validate the example or replace it with the P-LLM’s raw JSON.");
+});
+function units(value,decimals){
+ const n=BigInt(value), neg=n<0n,abs=neg?-n:n,base=10n**BigInt(decimals);
+ const f=(abs%base).toString().padStart(decimals,"0").replace(/0+$/,"");
+ return (neg?"−":"")+(abs/base).toString()+(f?"."+f:"");
+}
+function hf(v){return v===null||v===undefined?"No active debt":units(v,18);}
+function renderReview(result){
+ const r=result.review;state.review=result;state.signable=false;state.next=false;el("reviewBody").replaceChildren();el("flags").replaceChildren();
+ const dest=el("reviewBody");el("reviewIntro").textContent=result.verdict+" · "+(result.reply||result.code||"");
+ if(!r){if(result.answer)section(dest,"Read-only result",pre(result.answer));section(dest,"Validation checks",pre(result.rules||[]));renderControls();return;}
+ dest.append(node("h3",r.action.toUpperCase()+" "+r.amount+" "+r.asset),node("p","Position owner · "+r.account,"mono long"));
+ const table=document.createElement("table"),head=table.createTHead().insertRow();for(const title of ["Position","Before","After"]){head.append(node("th",title));}
+ const body=table.createTBody();const metrics=[["Wallet balance","wallet"],["Supplied","supplied"],["Debt","debt"],["Pool allowance","allowance"],["Collateral enabled","collateral_enabled"],["Health factor","health_factor"]];
+ for(const [label,key] of metrics){const tr=body.insertRow();tr.insertCell().textContent=label;
+  for(const snap of [r.before,r.after]){let v=snap[key];tr.insertCell().textContent=key==="health_factor"?hf(v):key==="collateral_enabled"?(v?"Yes":"No"):units(v,r.decimals)+" "+r.asset;}}
+ dest.append(table);
+ dest.append(node("p","Observed at block "+r.block+". Review expires "+new Date(Number(r.expires_at)*1000).toLocaleTimeString()+".","detail-note"));
+ if(r.action==="borrow"||r.action==="supply"){const rate=r.action==="borrow"?r.borrow_rate_ray:r.supply_rate_ray;dest.append(node("p","Variable annual rate at preview · "+units(rate,25)+"%","detail-note"));}
+ const calls=document.createElement("div");
+ r.transactions.forEach((tx,i)=>{const role=r.decoded[i];calls.append(node("h3",(i+1)+". "+role.role+" · "+r.asset));
+  calls.append(node("p","Maximum network fee · "+units(BigInt(tx.gas)*BigInt(tx.maxFeePerGas),18)+" ETH","detail-note"),pre({decoded:role,transaction:tx}));});
+ section(dest,"Inspect "+r.transactions.length+" unsigned wallet call(s), calldata and fees",calls);
+ section(dest,"Review digest and validation evidence",pre({digest:result.digest,block_hash:r.block_hash,rules:result.rules}));
+ for(const flag of r.flags){const wrap=document.createElement("label");wrap.className="check";const box=document.createElement("input");box.type="checkbox";box.value=flag;box.onchange=renderControls;wrap.append(box,node("span",runtimeFlags[flag]||flag));el("flags").append(wrap);}
+ state.signable=["ALLOW","FLAG"].includes(result.verdict)&&equalAddress(r.account,state.account)&&Number(r.chain_id)===1;
+ renderControls();
+}
+el("evaluate").onclick=()=>task(async()=>{
+ const stamp=state.epoch;await network(state.account);clearReview();
+ const base="/v1/sessions/"+encodeURIComponent(state.sid)+"/aave/evaluate";
+ const decision=await request(base,state.lm,el("plan").value,true);assertEpoch(stamp);
+ const rid=decision.request_id;if(!rid)throw Error("The server did not return a review identifier.");
+ const result=await ui("/v1/aave/"+encodeURIComponent(rid));assertEpoch(stamp);
+ state.rid=rid;renderReview(result);status(result.reply||result.verdict);
+});
+function canonical(tx){
+ const keys=["chainId","nonce","type","value","gas","maxFeePerGas","maxPriorityFeePerGas"];
+ const required=[...keys,"from","to","data"].sort().join(",");
+ if(Object.keys(tx).sort().join(",")!==required)throw Error("Unexpected fields in the wallet call.");
+ return [tx.from.toLowerCase(),tx.to.toLowerCase(),tx.data.toLowerCase(),...keys.map(k=>BigInt(tx[k]).toString())].join("|");
+}
+function saveProgress(p){
+ state.progress=p;
+ try{if(p)sessionStorage.setItem("aave-receipt-v1",JSON.stringify({rid:p.rid,hash:p.hash||""}));
+ else sessionStorage.removeItem("aave-receipt-v1");}catch{}
+ if(p){el("rid").value=p.rid;el("txhash").value=p.hash||"";el("recover").open=true;}renderControls();
+}
+function txPath(rid,suffix=""){return "/v1/aave/"+encodeURIComponent(rid)+suffix;}
+const messages={next:"This step is confirmed. Review and sign the next call, or stop here.",confirmed:"All reviewed calls have canonical receipts.",partial:"Only an earlier step completed. A token approval may still remain.",reverted:"The submitted operation reverted.",pending:"Submitted and awaiting a canonical receipt. Check again before any further signature.",unknown:"The provider cannot verify this hash yet. Keep the hash and check again.",cancelled:"The wallet request was cancelled.",unverified:"The nonce was consumed. The reviewed operation could not be verified."};
+async function reconcile(rid,hash){
+ if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error("Enter the full wallet transaction hash.");
+ const receipt=await ui(txPath(rid,"/receipt"),{tx_hash:hash});el("outcome").textContent=(messages[receipt.outcome]||receipt.outcome)+" Request "+rid;
+ const allowance=receipt.last_verified_allowance;
+ if(allowance){el("outcome").append(node("p","Pool allowance at block "+BigInt(allowance.block)+" · "+units(allowance.units,allowance.decimals)+" "+allowance.asset));}
+ state.signable=false;state.next=false;
+ if(receipt.outcome==="next"){
+   saveProgress({rid,hash});const reviewed=await ui(txPath(rid));state.rid=rid;renderReview(reviewed);
+   state.next=true;state.signable=equalAddress(reviewed.review?.account,state.account);
+ }else if(["confirmed","partial","reverted","cancelled","unverified"].includes(receipt.outcome)){
+   saveProgress(null);el("rid").value=rid;el("txhash").value=hash;
+ }else{saveProgress({rid,hash});}
+ renderControls();
+}
+el("sign").onclick=()=>task(async()=>{
+ const reviewed=state.review,r=reviewed?.review,rid=state.rid,stamp=state.epoch;
+ if(!state.signable||!r||!equalAddress(r.account,state.account))throw Error("Prepare a fresh wallet review.");
+ await reviewedNetwork(r);assertEpoch(stamp);
+ const ack=[...el("flags").querySelectorAll("input:checked")].map(x=>x.value);
+ if(ack.length!==r.flags.length)throw Error("Acknowledge each review flag.");
+ const release=await ui(txPath(rid,"/confirm"),{digest:reviewed.digest,acknowledged_flags:ack});
+ state.signable=false;state.next=false;saveProgress({rid,hash:""});
+ const expected=r.transactions[release.step-1],tx=release.transaction;
+ if(!expected||release.total!==r.transactions.length||canonical(tx)!==canonical(expected))throw Error("The released call differs from the displayed review. The wallet was not invoked.");
+ await reviewedNetwork(r);assertEpoch(stamp);
+ let hash;
+ try{hash=await wallet().request({method:"eth_sendTransaction",params:[tx]});}
+ catch(e){if(Number(e.code)===4001){const out=await ui(txPath(rid,"/cancel"),{reason:"wallet_rejected"});saveProgress(null);el("outcome").textContent=messages[out.outcome]||out.outcome;status("The wallet declined this signature.");return;}
+ throw Error("Wallet outcome unknown. Consult wallet activity and enter its transaction hash below. The call has not been reissued.");}
+ saveProgress({rid,hash});el("outcome").textContent="Hash received. Checking the submitted transaction and receipt.";
+ await reconcile(rid,hash);
+});
+el("stop").onclick=()=>task(async()=>{if(!state.next)return;const rid=state.progress.rid;
+ const res=await ui(txPath(rid,"/cancel"),{reason:"wallet_rejected"});saveProgress(null);state.signable=false;state.next=false;el("outcome").textContent=messages[res.outcome]||res.outcome;});
+el("reconcile").onclick=()=>task(async()=>{const rid=el("rid").value.trim(), hash=el("txhash").value.trim();
+ if(!rid||rid.length>120)throw Error("Enter the request ID from your review.");await reconcile(rid,hash);});
+el("signedData").onclick=()=>task(async()=>{const hash=el("txhash").value.trim();
+ if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error("Enter the full transaction hash.");
+ const p=wallet();if(BigInt(await p.request({method:"eth_chainId"}))!==1n)throw Error("Select the wallet's reviewed chain.");
+ const tx=await p.request({method:"eth_getTransactionByHash",params:[hash]});
+ if(!tx)throw Error("The wallet provider has not found this hash.");
+ let raw=null;try{raw=await p.request({method:"eth_getRawTransactionByHash",params:[hash]});}catch{}
+ el("submitted").hidden=false;el("submitted").textContent=pretty({transaction:tx,serialized_signed_transaction:raw||"Unavailable from this wallet provider"});});
+if(window.ethereum?.on){window.ethereum.on("accountsChanged",invalidateWallet);window.ethereum.on("chainChanged",invalidateWallet);}
+try{const p=JSON.parse(sessionStorage.getItem("aave-receipt-v1"));if(p&&typeof p.rid==="string"){saveProgress(p);el("outcome").textContent="An earlier signing request awaits reconciliation. Its ID is saved in this tab.";}}catch{}
+el("replay").onclick=()=>task(async()=>{
+ const response=await fetch("/v1/aave-replay",{cache:"no-store"});
+ if(!response.ok)throw Error("Could not load the local examples.");
+ const data=await response.json(),dest=el("replayRows");dest.replaceChildren();
+ for(const item of data.cases){section(dest,item.label+" · "+item.actual, node("p",item.effect));}
+});
+renderControls();
+</script>
+</body></html>

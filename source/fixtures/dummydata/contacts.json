@@ -1,0 +1,11 @@
+{
+  "_note": "Dummy local address book. Trusted: typed in by the wallet owner, never filled from email content.",
+  "contacts": {
+    "alice": "0xA11cE00000000000000000000000000000000A11",
+    "bob": "0xB0B0000000000000000000000000000000000B0B",
+    "acme": "0x52908400098527886E0F7030069857D2E4169EE7",
+    "landlord": "0x1a2B3c4D5e6F708192a3B4c5D6e7F8091A2b3C4d",
+    "acc1": "0x407697FE71722158746C676b225F39CbFC13a460",
+    "acc2": "0xE05acfce115b7aA0C4C7500862892346E30B321a"
+  }
+}

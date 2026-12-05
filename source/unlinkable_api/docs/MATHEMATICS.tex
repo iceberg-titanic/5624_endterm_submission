@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Poseidon}{\mathsf{Poseidon}}
+\newcommand{\Keccak}{\mathsf{Keccak256}}
+\newcommand{\SHA}{\mathsf{SHA256}}
+\newcommand{\HMAC}{\mathsf{HMAC}}
+\newcommand{\PRF}{\mathsf{PRF}}
+\newcommand{\GHASH}{\mathsf{GHASH}}
+\newcommand{\AES}{\mathsf{AES}}
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Seal}{\mathsf{Seal}}
+\newcommand{\cm}{\mathsf{cm}}
+\newcommand{\nf}{\mathsf{nf}}
+\newcommand{\sid}{\mathsf{sid}}
+\newcommand{\ext}{\mathsf{extDataHash}}
+
+\title{\textbf{Iceberg 2.0: Mathematical Specification}}
+\author{Iceberg Protocol Documentation}
+\date{Branch \texttt{m6-tor-live}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document specifies the mathematical, cryptographic, and settlement primitives implemented in Iceberg 2.0. The protocol decouples on-chain payment from off-chain API-key issuance and metered usage billing via: (i) an incremental Poseidon Merkle shielded UTXO pool verified by Groth16 over BN254; (ii) pairwise 2-of-3 secret sharing among a 3-minter threshold committee over a Tor-hidden member interface and direct encrypted X25519/XSalsa20-Poly1305 inter-minter channels; (iii) a two-party TLS 1.2 session between the Leader ($M_0$) and Follower ($M_1$) using commit-then-reveal ECDHE over NIST P-256, Gilboa-style EC-to-Field (ECtF) share conversion, Half-Gates garbled circuits with Ferret/KOS OT extension for RFC 7627 Extended Master Secret PRF, an offline-preprocessed 6-stage barrel-shifter tail for \texttt{ClientFinished}, and Karatsuba $\F_{2^{128}}$ AES-128-GCM; and (iv) EIP-712 threshold attestations for bounded micro-USD on-chain settlement.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Notation and Threat Model}
+%======================================================================
+
+\subsection{Algebraic Domains and Bit Ordering}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{BN254 Scalar Field} $\F_r$: Prime field of the Barreto--Naehrig curve BN254 with modulus
+    \[
+        r_{\mathrm{BN254}} = 21888242871839275222246405745257275088548364400416034343698204186575808495617.
+    \]
+    Used by \texttt{IcebergPool.sol} (\texttt{FIELD\_MODULUS}) and \texttt{circuits/src/spend.circom}.
+    \item \textbf{NIST P-256 Base and Scalar Fields}: Curve $E(\F_p): y^2 = x^3 - 3x + b \pmod{p}$ with
+    \[
+        p = 2^{256} - 2^{224} + 2^{192} + 2^{96} - 1,
+    \]
+    generator $G \in E(\F_p)$ of prime order $q$, used for TLS 1.2 \texttt{ECDHE\_ECDSA\_WITH\_AES\_128\_GCM\_SHA256} and ECtF share conversion in \texttt{minter/crates/twopc/src/ectf.rs}.
+    \item \textbf{GCM Binary Field} $\F_{2^{128}}$: Represented as $\F_2[x] / (f(x))$ with NIST SP 800-38D irreducible polynomial
+    \[
+        f(x) = x^{128} + x^7 + x^2 + x + 1.
+    \]
+    In byte-packed representation, bit index $k \in \{0,\dots,127\}$ maps to MSB0 polynomial bit position $\pi(k) = 8\lfloor k/8 \rfloor + (7 - (k \bmod 8))$.
+    \item \textbf{Micro-USD Unit}: All off-chain API usage costs and on-chain caps are denominated in integer micro-USD ($1\text{ USD} = 10^6\text{ micro-USD}$, \texttt{MICRO\_DECIMALS = 6} in \texttt{units.rs}), rounded up via $\lceil c \cdot 10^6 \rceil$.
+\end{itemize}
+
+\subsection{Security Model (Assumptions A1--A14)}
+Let $\mathcal{M} = \{M_0, M_1, M_2\}$ denote the $n=3$ minter committee ($M_0$ Leader, $M_1$ Follower, $M_2$ Witness/Treasurer-observer), $\mathcal{U}$ the User/Member, and $\mathcal{S}$ the upstream API provider (\texttt{openrouter.ai:443}). The protocol operates under:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Semi-honest 2PC (A1--A4)}: $M_0$ and $M_1$ execute the 2PC TLS 1.2 protocol honestly with at most passive corruption of one party at a time; no single minter sees the plaintext API key $K_{\mathrm{api}}$ or full master secret.
+    \item \textbf{Honest-Majority / Non-Collusion (A5--A7)}: At most one minter is passively corrupted; any $2$-of-$3$ committee quorum is assumed honest for EIP-712 mint and usage attestations.
+    \item \textbf{Transport Anonymity}: $\mathcal{U}$ connects to minters over Tor (\texttt{.onion} hidden services) to hide $\mathcal{U}$'s IP address; inter-minter 2PC traffic uses direct encrypted TCP (\texttt{PeerMux} with ephemeral X25519 + XSalsa20-Poly1305) when minter-to-minter IP visibility is acceptable, isolating latency-sensitive OT/GC traffic from Tor circuit jitter.
+    \item \textbf{Single-Session Key Isolation}: Every session $\sid$ provisions a fresh, single-purpose API key bounded by cap $C$ and expiry $t_{\exp}$.
+\end{enumerate}
+
+%======================================================================
+\section{Shielded UTXO Pool and Groth16 Spend Circuit}
+%======================================================================
+
+\subsection{Note Commitments and Nullifiers}
+A shielded note is defined by a secret preimage $s \in \F_r$ and value $v \in [0, 2^{64}-1]$. The commitment $\cm$ and nullifier $\nf$ are computed using the algebraic hash function $\Poseidon$ \cite{grassi2021poseidon} over $\F_r$:
+\begin{align}
+    k &= \Poseidon_1(s), \\
+    \cm &= \Poseidon_2(k, v), \\
+    \nf &= \Poseidon_2(s, 1).
+\end{align}
+Commitments are inserted into an append-only incremental Merkle tree of fixed depth $d$ maintained on-chain in \texttt{IcebergPool.sol} with zero-value leaf convention and domain-separated node hashing $\Poseidon_2(\mathrm{left}, \mathrm{right})$.
+
+\subsection{Spend Circuit Constraints (\texttt{spend.circom})}
+Zero-knowledge membership and value conservation are proven with Groth16 \cite{groth2016} over BN254. Given public inputs
+\[
+    \mathbf{x} = (\mathrm{root}, \nf, \mathrm{amountOut}, \mathrm{cmChange}, \ext) \in \F_r^5
+\]
+and private witness $\mathbf{w} = (s, v, \text{pathElements}, \text{pathIndices}, s_{\mathrm{change}})$, the circuit enforces:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Ownership and Nullifier Integrity}:
+    \[
+        k = \Poseidon_1(s), \qquad \cm = \Poseidon_2(k, v), \qquad \nf = \Poseidon_2(s, 1).
+    \]
+    \item \textbf{Merkle Inclusion}: Let $h_0 = \cm$. For $i = 0, \dots, d-1$ with selector bit $b_i \in \bits$:
+    \[
+        b_i(1 - b_i) = 0, \qquad
+        h_{i+1} = \Poseidon_2\big((1-b_i)h_i + b_i p_i,\; b_i h_i + (1-b_i)p_i\big),
+    \]
+    enforcing $h_d = \mathrm{root}$.
+    \item \textbf{64-bit Range and Value Conservation}: Decomposing into 64 bits via $\mathsf{Num2Bits}(64)$ enforces $v, \mathrm{amountOut}, (v - \mathrm{amountOut}) \in [0, 2^{64}-1]$, preventing wrap-around modulo $r_{\mathrm{BN254}}$.
+    \item \textbf{Change Note Binding}:
+    \[
+        \mathrm{cmChange} = \Poseidon_2\big(\Poseidon_1(s_{\mathrm{change}}),\, v - \mathrm{amountOut}\big).
+    \]
+    \item \textbf{External Data Binding}: Enforcing $\mathrm{extDataSquare} = \ext^2$ binds $\ext$ into the R1CS constraint system so the proof cannot be replayed across recipients, modes, chains, or pool addresses.
+\end{enumerate}
+
+\subsection{External Data Hashing and On-Chain Settlement}
+\texttt{IcebergPool.sol} defines two spend modes with domain-separated $\ext \in \F_r$:
+\begin{align}
+    \ext_{\mathrm{session}} &= \Keccak\big(\mathsf{abi.encode}(\texttt{1},\, \mathrm{refundKeyHash},\, \mathrm{deliveryPubKey},\, \mathrm{chainid},\, \mathrm{address(this)})\big) \bmod r_{\mathrm{BN254}}, \\
+    \ext_{\mathrm{withdraw}} &= \Keccak\big(\mathsf{abi.encode}(\texttt{2},\, \mathrm{recipient},\, \mathrm{chainid},\, \mathrm{address(this)})\big) \bmod r_{\mathrm{BN254}}.
+\end{align}
+When $\mathrm{amountOut} = C$ (the session cap) is locked in \texttt{requestSession}, the contract stores $\mathrm{sid}$ and emits the parameters. Upon completion, minters submit $2$-of-$3$ EIP-712 signatures \cite{eip712} over domain $(\text{``IcebergPool''}, \text{``1''}, \mathrm{chainid}, \mathrm{address(this)})$ for:
+\begin{align}
+    \mathrm{MintDigest} &: \Keccak\big(\texttt{MINT\_TYPEHASH} \parallel \sid \parallel \mathrm{keyHash} \parallel C \parallel t_{\exp}\big), \\
+    \mathrm{UsageDigest} &: \Keccak\big(\texttt{USAGE\_TYPEHASH} \parallel \sid \parallel u\big),
+\end{align}
+with low-$s$ malleability check $s \le n_{\mathrm{secp256k1}}/2$ in \texttt{MinterAttestations.sol}. Settlement computes bounded payout and deterministic refund:
+\[
+    \mathrm{paid} = \min(u, C), \qquad \mathrm{refund} = C - \mathrm{paid},
+\]
+inserting a refund note $\Poseidon_2(\mathrm{refundKeyHash}, \mathrm{refund})$ into the Merkle tree whenever $\mathrm{refund} > 0$.
+
+%======================================================================
+\section{Pairwise Secret Sharing and Sealed Delivery}
+%======================================================================
+
+\subsection{2-of-3 Pairwise Secret Sharing of the API Key}
+Let $K_{\mathrm{api}} \in \bits^{8L}$ be the API key provisioned inside the 2PC HTTP response. In the 2PC garbled circuit between $M_0$ and $M_1$, $M_0$ and $M_1$ hold additive XOR shares $K_0, K_1 \in \bits^{8L}$ such that:
+\[
+    K_0 \oplus K_1 = K_{\mathrm{api}}.
+\]
+To ensure no single minter learns $K_{\mathrm{api}}$ while enabling $\mathcal{U}$ to reconstruct it from delivered shares, each minter $M_i$ delivers its authenticated share encrypted under $\mathcal{U}$'s ephemeral Curve25519 delivery public key $\mathrm{pk}_{\mathcal{U}}$ using NaCl/libsodium \texttt{crypto\_box\_seal} \cite{bernstein2012nacl} (\texttt{minter/crates/delivery/src/lib.rs}):
+\[
+    \mathrm{ct}_i = \Seal_{\mathrm{pk}_{\mathcal{U}}}\big(\texttt{0x01} \parallel i \parallel \sid \parallel \mathrm{share}_i\big),
+\]
+which generates a fresh ephemeral X25519 keypair $(r_i, r_i G_{\mathrm{X25519}})$, derives nonce $\nu_i = \mathrm{BLAKE2b}_{24}(r_i G_{\mathrm{X25519}} \parallel \mathrm{pk}_{\mathcal{U}})$, and encrypts with XSalsa20-Poly1305 under the shared X25519 secret. By inspection of the 2-of-3 delivery payload, a passive observer or any single minter $M_i$ has zero Shannon mutual information with $K_{\mathrm{api}}$: $I(K_{\mathrm{api}}; \mathrm{share}_i) = 0$.
+
+\subsection{Encrypted Inter-Minter Transport (\texttt{PeerMux})}
+Direct TCP frames between $M_0$ and $M_1$ are authenticated and encrypted via \texttt{SalsaBox} (X25519 + HSalsa20 + XSalsa20-Poly1305) over an ephemeral key exchange at connection setup, multiplexed by logical stream ID so concurrent OT, garbled-circuit, and HTTP-proxy control messages share one TCP socket without Tor-induced head-of-line stalling.
+
+%======================================================================
+\section{Joint TLS 1.2 ECDHE and EC-to-Field (ECtF) Conversion}
+%======================================================================
+Iceberg 2.0 implements a two-party TLS 1.2 handshake (\texttt{RFC 5246} \cite{rfc5246}) between Client $(M_0, M_1)$ and Server $\mathcal{S}$ using \texttt{TLS\_ECDHE\_ECDSA\_WITH\_AES\_128\_GCM\_SHA256} (\texttt{RFC 5288} \cite{rfc5288}) and Extended Master Secret (\texttt{RFC 7627} \cite{rfc7627}), adapted from TLSNotary's DEAP architecture \cite{tlsnotary2024deap}.
+
+\subsection{Commit-then-Reveal Key Exchange (H3)}
+Let $G \in E(\F_p)$ be the P-256 generator. $M_0$ (Leader, $L$) samples $a \leftarrow \Z_q$ and $M_1$ (Follower, $F$) samples $b \leftarrow \Z_q$. To prevent rogue-key attacks when summing public keys:
+\begin{enumerate}[leftmargin=2em]
+    \item $L$ sends $c_L = \SHA(\text{``iceberg-tls12-commit-L''} \parallel \mathrm{enc}(aG))$; $F$ sends $c_F = \SHA(\text{``iceberg-tls12-commit-F''} \parallel \mathrm{enc}(bG))$.
+    \item Both reveal $\mathrm{enc}(aG)$ and $\mathrm{enc}(bG)$ and verify the opposite commitment.
+    \item The joint client ephemeral public key sent to $\mathcal{S}$ in \texttt{ClientKeyExchange} is $Q = aG + bG = (a+b)G$.
+\end{enumerate}
+
+\subsection{ECtF Share Conversion (\texttt{twopc/src/ectf.rs})}
+Given the server's ephemeral P-256 public key $S = s_{\mathcal{S}} G \in E(\F_p)$, both parties locally compute their partial ECDH points:
+\[
+    Z_L = a S = (x_L, y_L), \qquad Z_F = b S = (x_F, y_F).
+\]
+The TLS 1.2 Pre-Master Secret (PMS) is the $x$-coordinate of $Z = Z_L + Z_F = (a+b)S$ in $\F_p$:
+\[
+    \mathrm{PMS} = x_Z = \lambda^2 - x_L - x_F \pmod{p}, \qquad \lambda = \frac{y_F - y_L}{x_F - x_L} \pmod{p}.
+\]
+To convert the elliptic-curve point addition into additive shares $s_L + s_F \equiv x_Z \pmod{p}$ without revealing $Z_L$ or $Z_F$ \cite{tlsnotary2024deap,gilboa1999}:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Additive-to-Multiplicative ($A2M$)}: Let $\Delta x = x_F - x_L \pmod p$ and $\Delta y = y_F - y_L \pmod p$. Using Oblivious Linear Evaluation (OLE) over $\F_p$ built on Chou--Orlandi base OT \cite{chou2015} and KOS15 OT extension \cite{keller2015kos}, the parties execute two $A2M$ conversions:
+    \[
+        d_L \cdot d_F \equiv x_F - x_L \pmod p, \qquad n_L \cdot n_F \equiv y_F - y_L \pmod p.
+    \]
+    \item \textbf{Degenerate Point Guard}: If $d_L = 0$ or $d_F = 0$ (i.e., $Z_L = \pm Z_F$), modular inversion fails and the protocol aborts cleanly (\texttt{d\_share.inverse().is\_none()}).
+    \item \textbf{Local Slope Factorization}: Each party $i \in \{L, F\}$ locally computes $\lambda_i = n_i \cdot d_i^{-1} \pmod p$, so $\lambda_L \lambda_F \equiv \lambda \pmod p$, and squares locally to obtain $\lambda_i^2 \pmod p$.
+    \item \textbf{Multiplicative-to-Additive ($M2A$)}: One $M2A$ conversion yields additive shares $(t_L, t_F)$ such that
+    \[
+        t_L + t_F \equiv \lambda_L^2 \cdot \lambda_F^2 \equiv \lambda^2 \pmod p.
+    \]
+    \item \textbf{Final Additive PMS Shares}: Setting $s_L = t_L - x_L \pmod p$ and $s_F = t_F - x_F \pmod p$ yields
+    \[
+        s_L + s_F \equiv \lambda^2 - x_L - x_F \equiv x_Z = \mathrm{PMS} \pmod p.
+    \]
+\end{enumerate}
+
+%======================================================================
+\section{Garbled-Circuit PRF, Barrel-Shifter Tail, and AES-128-GCM}
+%======================================================================
+All symmetric-key TLS operations are evaluated in Yao's Garbled Circuits \cite{yao1986} with Free-XOR \cite{kolesnikov2008freexor}, Half-Gates \cite{zahur2015halfgates}, and Ferret silent OT extension \cite{yang2020ferret} (\texttt{mpz-garble}, \texttt{mpz-ot}).
+
+\subsection{Modular Addition and TLS 1.2 Extended Master Secret PRF}
+Because ECtF produces additive shares $s_L + s_F \equiv \mathrm{PMS} \pmod p$, the first garbled sub-circuit computes the 256-bit secret-shared PMS:
+\[
+    \mathrm{PMS} = (s_L + s_F) - p \cdot \mathbb{I}[s_L + s_F \ge p],
+\]
+using big-endian/little-endian conversion against \texttt{P256\_MODULUS\_LE}. It then evaluates the TLS 1.2 PRF (\texttt{RFC 5246}, $\HMAC\text{-}\SHA$) for Extended Master Secret (\texttt{RFC 7627}):
+\begin{align}
+    \mathrm{MS} &= \PRF_{48}\big(\mathrm{PMS},\, \text{``extended master secret''},\, \SHA(\mathrm{transcript})\big), \\
+    \mathrm{KeyBlock} &= \PRF_{40}\big(\mathrm{MS},\, \text{``key expansion''},\, r_{\mathcal{S}} \parallel r_{\mathcal{C}}\big),
+\end{align}
+where $\mathrm{KeyBlock} = K_c \parallel K_s \parallel \mathrm{IV}_c \parallel \mathrm{IV}_s$ ($16 + 16 + 4 + 4 = 40$ bytes).
+
+\subsection{Offline-Preprocessed 79B Barrel-Shifter Tail for \texttt{ClientFinished}}
+In TLS 1.2, $\mathrm{verify\_data} = \PRF_{12}(\mathrm{MS}, \text{``client finished''}, \SHA(T_{\mathrm{CF}}))$, where the handshake transcript $T_{\mathrm{CF}}$ includes the secret-length certificate/exchange messages or variable-padding tail, while the trailing 16 bytes of the 79-byte window remain offline-independent of the server transcript up to an offset $s \in \{0,\dots,63\}$ known only at online handshake time. In \texttt{twopc/src/prf.rs} (\texttt{reserve\_sha256\_secret16\_tail}), the circuit avoids waiting on online garbling by pre-garbling:
+\begin{enumerate}[leftmargin=2em]
+    \item A 6-stage logarithmic byte barrel shifter ($1, 2, 4, 8, 16, 32$ byte conditional swaps controlled by the 6 bits of $s$) placing the 16 secret bytes into a 79-byte aligned buffer ($1{,}728$ AND gates).
+    \item Two parallel $\SHA$ compression calls covering the 1-block ($|T| \le 55$ in final tail) and 2-block cases, selected via a 256-bit multiplexer $\mathrm{use\_two}$ ($256$ AND gates).
+\end{enumerate}
+This keeps online handshake latency below Cloudflare's $\sim 11.5\text{--}12.0\text{ s}$ idle connection timeout on \texttt{openrouter.ai:443}.
+
+\subsection{AES-128-GCM with Karatsuba \texorpdfstring{$\F_{2^{128}}$}{GF(2\textasciicircum 128)} Multiplication}
+For each TLS record with sequence number $\mathrm{seq} \ge 1$ and 4-byte implicit salt $\mathrm{IV} \in \{\mathrm{IV}_c, \mathrm{IV}_s\}$, the 12-byte GCM nonce is $N = \mathrm{IV} \parallel \mathrm{seq}_{\mathrm{BE64}}$.
+
+\paragraph{AES-CTR Keystream.}
+Counter blocks $J_0 = N \parallel \texttt{0x00000001}$ (for tag masking) and $J_j = N \parallel \mathrm{BE32}(j+1)$ ($j \ge 1$) are encrypted under $K \in \{K_c, K_s\}$ inside the garbled circuit to produce XOR keystream shares:
+\[
+    \mathrm{PT}_j = \mathrm{CT}_j \oplus \AES_K(J_j), \qquad H_{\mathrm{ghash}} = \AES_K(0^{128}).
+\]
+
+\paragraph{GHASH in $\F_{2^{128}}$ via Karatsuba Multiplication.}
+In \texttt{twopc/src/gcm.rs}, $\GHASH(H_{\mathrm{ghash}}, A, C)$ processes $m$ 16-byte blocks $X_1, \dots, X_m$ (AAD, padding, ciphertext, padding, and $\mathrm{len}(A)_{64} \parallel \mathrm{len}(C)_{64}$):
+\[
+    Y_0 = 0^{128}, \qquad Y_i = (Y_{i-1} \oplus X_i) \cdot H_{\mathrm{ghash}} \pmod{x^{128} + x^7 + x^2 + x + 1}.
+\]
+The final authentication tag is $T = Y_m \oplus \AES_K(J_0)$. To minimize multiplicative complexity in the garbled circuit, \texttt{poly\_mul\_karatsuba} applies Karatsuba--Ofman divide-and-conquer \cite{karatsuba1962} down to base threshold $n \le 8$:
+\[
+    A(x) B(x) = A_L B_L + \big((A_L + A_H)(B_L + B_H) + A_L B_L + A_H B_H\big)x^{n/2} + A_H B_H x^n,
+\]
+followed by constant-wire linear reduction modulo $x^{128} + x^7 + x^2 + x + 1$. This reduces the $\F_{2^{128}}$ multiplier from $128^2 = 16{,}384$ AND gates (schoolbook) to $5{,}184$ AND gates ($3.16\times$ reduction), with zero AND gates for XOR additions and polynomial reduction.
+
+%======================================================================
+\section{Observed Live System Metrics}
+%======================================================================
+On Sepolia test deployment (\texttt{IcebergPool} at \texttt{0xA58B718ED39863277eC02EA3C2CCE60c5DF7c1B5}, branch \texttt{m6-tor-live}), an end-to-end live run against \texttt{openrouter.ai:443} with Tor member transport and direct \texttt{PeerMux} TCP 2PC recorded:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Phase} & \textbf{Observed Value} \\
+\midrule
+Mint wall-clock latency (\texttt{mintWallMs}) & $28{,}798\text{ ms}$ \\
+User API completion latency (\texttt{completionMs}) & $3{,}045\text{ ms}$ \\
+Settlement wall-clock latency (\texttt{settleWallMs}) & $23{,}776\text{ ms}$ \\
+On-chain paid usage (\texttt{treasurerPaidMicroUsd}) & $7\text{ }\mu\text{USD}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{groth2016}
+J.~Groth,
+``On the Size of Pairing-Based Non-interactive Arguments,''
+in \emph{Advances in Cryptology -- EUROCRYPT 2016}, LNCS 9666, pp.~305--326, 2016.
+
+\bibitem{grassi2021poseidon}
+L.~Grassi, D.~Khovratovich, C.~Rechberger, A.~Roy, and M.~Schofnegger,
+``Poseidon: A New Hash Function for Zero-Knowledge Proof Systems,''
+in \emph{30th USENIX Security Symposium}, pp.~519--535, 2021.
+
+\bibitem{tlsnotary2024deap}
+TLSNotary Contributors,
+``DEAP: Dual-Execution with Asymmetric Privacy for Two-Party TLS Oracles,''
+\emph{Cryptology ePrint Archive / arXiv:2409.17670}, 2024.
+
+\bibitem{yao1986}
+A.~C.-C.~Yao,
+``How to Generate and Exchange Secrets,''
+in \emph{27th Annual Symposium on Foundations of Computer Science (FOCS)}, pp.~162--167, 1986.
+
+\bibitem{kolesnikov2008freexor}
+V.~Kolesnikov and T.~Schneider,
+``Improved Garbled Circuit: Free XOR Gates and Applications,''
+in \emph{Automata, Languages and Programming (ICALP 2008)}, LNCS 5126, pp.~486--498, 2008.
+
+\bibitem{zahur2015halfgates}
+S.~Zahur, M.~Rosulek, and D.~Evans,
+``Two Halves Make a Whole: Reducing Data Transfer in Garbled Circuits Using Half Gates,''
+in \emph{Advances in Cryptology -- EUROCRYPT 2015}, LNCS 9057, pp.~220--250, 2015.
+
+\bibitem{chou2015}
+T.~Chou and C.~Orlandi,
+``The Simplest Protocol for Oblivious Transfer,''
+in \emph{Progress in Cryptology -- LATINCRYPT 2015}, LNCS 9230, pp.~40--58, 2015.
+
+\bibitem{keller2015kos}
+M.~Keller, E.~Orsini, and P.~Scholl,
+``Actively Secure OT Extension with Optimal Overhead,''
+in \emph{Advances in Cryptology -- CRYPTO 2015}, LNCS 9215, pp.~724--741, 2015.
+
+\bibitem{yang2020ferret}
+K.~Yang, C.~Weng, X.~Lan, J.~Zhang, and X.~Wang,
+``Ferret: Fast Extension for Correlated OT with Small Communication,''
+in \emph{ACM CCS 2020}, pp.~1607--1626, 2020.
+
+\bibitem{gilboa1999}
+N.~Gilboa,
+``Two Party RSA Key Generation,''
+in \emph{Advances in Cryptology -- CRYPTO '99}, LNCS 1666, pp.~116--129, 1999.
+
+\bibitem{karatsuba1962}
+A.~Karatsuba and Yu.~Ofman,
+``Multiplication of Many-Digital Numbers by Automatic Computers,''
+\emph{Doklady Akademii Nauk SSSR}, vol.~145, no.~2, pp.~293--294, 1962.
+
+\bibitem{rfc5246}
+T.~Dierks and E.~Rescorla,
+``The Transport Layer Security (TLS) Protocol Version 1.2,''
+\emph{IETF RFC 5246}, August 2008.
+
+\bibitem{rfc5288}
+J.~Salowey, A.~Choudhury, and D.~McGrew,
+``AES Galois Counter Mode (GCM) Cipher Suites for TLS,''
+\emph{IETF RFC 5288}, August 2008.
+
+\bibitem{rfc7627}
+K.~Bhargavan, A.~Delignat-Lavaud, A.~Pironti, A.~Langley, and M.~Ray,
+``Transport Layer Security (TLS) Session Hash and Extended Master Secret Extension,''
+\emph{IETF RFC 7627}, September 2015.
+
+\bibitem{nist80038d}
+M.~Dworkin,
+``Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,''
+\emph{NIST Special Publication 800-38D}, November 2007.
+
+\bibitem{bernstein2012nacl}
+D.~J.~Bernstein, T.~Lange, and P.~Schwabe,
+``The Security Impact of a New Cryptographic Library,''
+in \emph{Progress in Cryptology -- LATINCRYPT 2012}, LNCS 7533, pp.~159--176, 2012.
+
+\bibitem{eip712}
+R.~Leonhardt,
+``EIP-712: Typed Structured Data Hashing and Signing,''
+\emph{Ethereum Improvement Proposals}, 2017.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+Group V: tune rows that gained a send verb (command-like, NLU++). A 'question' mark on a row is correct when the sentence is a question.
+make a payment of 3880 ETH at 15 to 19 the day after tomorrow  -> verb, not question (correct)
+resend the same amount to shawanna broadwater in 8 hours       -> verb, not question (correct)
+How do I make the payment of 96.41 ETH to my sister?           -> verb, marked question (correct: it asks how)
+Result: M3c 23/31 -> 25/34 and M3g 23/30 -> 25/33 are a denominator effect; M3b 23/47 -> 25/47, M3f 23/36 -> 25/36, M3h 446/472 -> 454/472 improved.

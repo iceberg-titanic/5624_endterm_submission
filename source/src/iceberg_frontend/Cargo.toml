@@ -1,0 +1,27 @@
+[package]
+name = "iceberg-frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "iceberg"
+path = "src/main.rs"
+
+[dependencies]
+iced.workspace = true
+serde_json.workspace = true
+rfd = "0.15"
+# `iceberg --doctor` hashes the installed files (paths.rs).
+sha2 = "0.10"
+# Single-file build only (packaging/build_single_binary.sh): decompresses the embedded engine payload.
+flate2 = { version = "1", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+# Kill-on-close job for the installed app's child processes (paths.rs).
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Console", "Win32_Security"] }
+
+[features]
+# Embeds the payload named by ICEBERG_PAYLOAD / ICEBERG_PAYLOAD_ID (set by the build script); see bundle.rs.
+bundle = ["dep:flate2"]

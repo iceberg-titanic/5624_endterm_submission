@@ -1,0 +1,157 @@
+{"id": "nlupp-banking-f0-2", "text": "Yes, from 25 past 23 on", "slots": {"time_from": "25 past 23"}}
+{"id": "nlupp-banking-f0-4", "text": "block my card cause I can't find it for last 3 hours", "slots": {"time_period": "last 3 hours"}}
+{"id": "nlupp-banking-f0-9", "text": "Ok 20 to 2 will do", "slots": {"time": "20 to 2"}}
+{"id": "nlupp-banking-f0-14", "text": "Can you block my contactless card? My wallet with it inside got stolen last night.", "slots": {"date": "last night"}}
+{"id": "nlupp-banking-f0-19", "text": "exactly, up to July the 20th 1992, thanks", "slots": {"date_to": "July the 20th 1992"}}
+{"id": "nlupp-banking-f0-20", "text": "how much more have I spent on take out since last week?", "slots": {"date_from": "last week"}}
+{"id": "nlupp-banking-f0-21", "text": "how much did I spend on pharmacy 8 weeks ago", "slots": {"date": "8 weeks ago"}}
+{"id": "nlupp-banking-f0-22", "text": "I think i visited LA VN like 5 times lately, did I spend more than 400 in groceries", "slots": {"date_period": "lately"}}
+{"id": "nlupp-banking-f0-25", "text": "Hello, I'm just quickly calling to let you know that what we discussed 15 minutes ago is correct.", "slots": {"time": "15 minutes ago"}}
+{"id": "nlupp-banking-f0-54", "text": "What is my biggest expenditure this week", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f0-55", "text": "what happened with my interest rates in this quarter?", "slots": {"date_period": "this quarter"}}
+{"id": "nlupp-banking-f0-89", "text": "today", "slots": {"date": "today"}}
+{"id": "nlupp-banking-f0-90", "text": "the Jan the 19th please", "slots": {"date": "Jan the 19th"}}
+{"id": "nlupp-banking-f1-3", "text": "during the next 8 minutes", "slots": {"time_period": "next 8 minutes"}}
+{"id": "nlupp-banking-f1-13", "text": "looks like hasn't arrived yet, im waiting for last 96 days on that!", "slots": {"date_period": "last 96 days"}}
+{"id": "nlupp-banking-f1-14", "text": "i lost my card last Thursday", "slots": {"date": "last Thursday"}}
+{"id": "nlupp-banking-f1-16", "text": "can i get a credit card from the 15th", "slots": {"date_from": "15th"}}
+{"id": "nlupp-banking-f1-18", "text": "How much did I spend in total until January on Hyatt Gift?", "slots": {"date_to": "January"}}
+{"id": "nlupp-banking-f1-19", "text": "How much did I spend in total until May on amazon prime? Is it more than 8882 ETH?", "slots": {"date_to": "May"}}
+{"id": "nlupp-banking-f1-21", "text": "How much higher was my total on petrol this month?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f1-22", "text": "How much higher was my total  petrol this month?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f1-23", "text": "How much less did I spend on holiday on the current year?", "slots": {"date_period": "current year"}}
+{"id": "nlupp-banking-f1-32", "text": "yesterday at 5 past 7 I had my debit card rejected in Snappy Snaps", "slots": {"time": "5 past 7", "date": "yesterday"}}
+{"id": "nlupp-banking-f1-37", "text": "How can I find out the list of people who paid money to my account previous month?", "slots": {"date_period": "previous month"}}
+{"id": "nlupp-banking-f1-38", "text": "how much did i spend on telegraph subscription the week of the 1st", "slots": {"date_period": "the week of the 1st"}}
+{"id": "nlupp-banking-f1-39", "text": "how much did i pay for telegraph subscription the week of the 1st", "slots": {"date_period": "the week of the 1st"}}
+{"id": "nlupp-banking-f1-50", "text": "I transferred some money to partner overseas last month, but this is still pending. whats going on?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f1-55", "text": "What was my total income this month", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f1-56", "text": "can I extend my loan for a year", "slots": {"date_period": "a year"}}
+{"id": "nlupp-banking-f1-71", "text": "i made a 9700 ETH transfer 7 days ago and it is still pending", "slots": {"date": "7 days ago"}}
+{"id": "nlupp-banking-f1-77", "text": "no problem taking the slot at 1", "slots": {"time": "1"}}
+{"id": "nlupp-banking-f1-88", "text": "my card is broken since yesterday, i cant make payments", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f1-91", "text": "hmm, that doesn't work for me, how about November the 12th?", "slots": {"date": "November the 12th"}}
+{"id": "nlupp-banking-f2-4", "text": "I spent a lot recently so I had to top up, but it's been hours from that and my account says I'm still broke", "slots": {"time_period": "hours"}}
+{"id": "nlupp-banking-f2-8", "text": "25 to 11 morning then, bye", "slots": {"time": "25 to 11 morning"}}
+{"id": "nlupp-banking-f2-10", "text": "Ok at 4", "slots": {"time": "4"}}
+{"id": "nlupp-banking-f2-14", "text": "Nothing arrived yesterday.", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f2-15", "text": "Huh, i lost my card 8 days ago.", "slots": {"date": "8 days ago"}}
+{"id": "nlupp-banking-f2-20", "text": "my interest rates are smaller now than 6 months ago, what's going on?", "slots": {"date_to": "6 months ago"}}
+{"id": "nlupp-banking-f2-23", "text": "How much more did I spend on bar this month?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f2-38", "text": "did I spend more than 990 ETH in santore restaurant during the last week", "slots": {"date_period": "last week"}}
+{"id": "nlupp-banking-f2-54", "text": "could i get a loan for 11 years?", "slots": {"date_period": "11 years"}}
+{"id": "nlupp-banking-f2-87", "text": "It was declined yesterday", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f3-2", "text": "No, I cannot do anything before 15 past 9 night.", "slots": {"time_to": "15 past 9 night"}}
+{"id": "nlupp-banking-f3-4", "text": "I spent 60.02 ETH from my current account this morning. What's my current balance?", "slots": {"time_period": "morning"}}
+{"id": "nlupp-banking-f3-5", "text": "I spent 67.27 ETH from my current account this morning. What's my current balance?", "slots": {"date": "this morning"}}
+{"id": "nlupp-banking-f3-8", "text": "The standing order for Deliveroo must be changed to the 25th", "slots": {"date_to": "25th"}}
+{"id": "nlupp-banking-f3-12", "text": "My cheque hasn't arrived yet and it has been more than two weeks", "slots": {"date_period": "two weeks"}}
+{"id": "nlupp-banking-f3-16", "text": "i lost my credit card in spain last week.", "slots": {"date": "last week"}}
+{"id": "nlupp-banking-f3-20", "text": "Can you just list all the transactions from  Monday to Sunday?", "slots": {"date_from": "Monday", "date_to": "Sunday"}}
+{"id": "nlupp-banking-f3-21", "text": "How much have I paid Shoe Business since April", "slots": {"date_from": "April"}}
+{"id": "nlupp-banking-f3-22", "text": "in what did I spend most last month?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f3-25", "text": "good morning, i need to cancel a direct debit that I set up with prufrock last Monday", "slots": {"date": "last Monday"}}
+{"id": "nlupp-banking-f3-40", "text": "I really don't remember if I bought anything at hyatt gift last month", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f3-45", "text": "could you cancel my current account before summer?", "slots": {"date_period": "summer"}}
+{"id": "nlupp-banking-f3-54", "text": "I couldn't make any payments for the last 3 days, they were all declined", "slots": {"date_period": "last 3 days"}}
+{"id": "nlupp-banking-f3-55", "text": "on August", "slots": {"date_period": "August"}}
+{"id": "nlupp-banking-f3-56", "text": "Can I get a higher loan after 3 years?", "slots": {"date_period": "3 years"}}
+{"id": "nlupp-banking-f3-61", "text": "anytime after 10", "slots": {"time": "10"}}
+{"id": "nlupp-banking-f3-67", "text": "Check my balance last Thursday", "slots": {"date": "last Thursday"}}
+{"id": "nlupp-banking-f3-70", "text": "to hogan on the 5th", "slots": {"date": "5th"}}
+{"id": "nlupp-banking-f3-75", "text": "at 3 night", "slots": {"time": "3 night"}}
+{"id": "nlupp-banking-f3-89", "text": "It was refused yesterday.", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f3-90", "text": "i issued a transfer yesterday and it still doesn't show up on my transaction list?", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f4-3", "text": "I havent checked it for the last 12 hours", "slots": {"time_period": "last 12 hours"}}
+{"id": "nlupp-banking-f4-4", "text": "I want to make a complaint about one transaction executed earlier today.", "slots": {"date": "today"}}
+{"id": "nlupp-banking-f4-6", "text": "for the standing order with Sztur Elektron, i need to change it from the 7th to the 14th", "slots": {"date_from": "7th", "date_to": "14th"}}
+{"id": "nlupp-banking-f4-7", "text": "Standing orders I set yesterday.", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f4-14", "text": "I expect the refund from Waitrose to arrive in the next few days.", "slots": {"date_period": "next few days"}}
+{"id": "nlupp-banking-f4-26", "text": "how much did I spend on hair yesterday?", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f4-41", "text": "Did I shop at Godaddy this month", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f4-42", "text": "Did I buy anything at Godaddy this month", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f4-52", "text": "why are the interests higher than last month", "slots": {"date": "last month"}}
+{"id": "nlupp-banking-f4-58", "text": "can I extend my loan for a year", "slots": {"date_period": "a year"}}
+{"id": "nlupp-banking-f4-60", "text": "Can you tell me what my overdraft limit is? I may need to use more money than usually this month", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f4-70", "text": "How much did I have on that savings account 6 months ago?", "slots": {"date": "6 months ago"}}
+{"id": "nlupp-banking-f4-75", "text": "ah, yesterday I forgot to make a transfer to shinika olmeda", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f4-79", "text": "Yes, 20 past 7, can you book it?", "slots": {"time": "20 past 7"}}
+{"id": "nlupp-banking-f4-80", "text": "I'm having issues with transferring my funds back to current account, I did monetize my funds already 1 days ago", "slots": {"date": "1 days ago"}}
+{"id": "nlupp-banking-f4-81", "text": "I'm having issues with moving my funds back to current account, I did monetize my funds already 1 days ago", "slots": {"date": "1 days ago"}}
+{"id": "nlupp-banking-f4-83", "text": "Just freeze it today please!", "slots": {"date": "today"}}
+{"id": "nlupp-banking-f4-96", "text": "What happened with my payment from yesterday?", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f5-3", "text": "i can't make it on the next 7 hours", "slots": {"time_period": "next 7 hours"}}
+{"id": "nlupp-banking-f5-6", "text": "i checked my standings orders for last 4 days and there are some missing payments?", "slots": {"date_period": "last 4 days"}}
+{"id": "nlupp-banking-f5-21", "text": "Since last Sunday I have trouble withdrawing money on ATMs abroad", "slots": {"date_from": "last Sunday"}}
+{"id": "nlupp-banking-f5-22", "text": "Has the price of subscription gone up this week", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f5-23", "text": "Is it true I spent so much more this month on delivery?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f5-38", "text": "I paid contactless at Waitrose but this payment got reverted yesterday.", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f5-39", "text": "Something is terribly wrong with my direct debits, since yesterday or so...", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f5-42", "text": "Is that less than last month?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f5-48", "text": "Can you tell why you increased your interest rates this month?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f5-53", "text": "did I receive any money from ramero vankirk lately?", "slots": {"date_period": "lately"}}
+{"id": "nlupp-banking-f5-54", "text": "did I receive any money from severo in last 4 months", "slots": {"date_period": "last 4 months"}}
+{"id": "nlupp-banking-f5-74", "text": "How about last Saturday at 10 05 night?", "slots": {"time": "10 05 night", "date": "last Saturday"}}
+{"id": "nlupp-banking-f5-75", "text": "What about last Saturday at 10 05 night?", "slots": {"time": "10 05 night", "date": "last Saturday"}}
+{"id": "nlupp-banking-f5-87", "text": "The date I want is 9/3/2019", "slots": {"date": "9/3/2019"}}
+{"id": "nlupp-banking-f5-88", "text": "It happened 13 days ago.", "slots": {"date": "13 days ago"}}
+{"id": "nlupp-banking-f6-3", "text": "for 11 hours", "slots": {"time_period": "11 hours"}}
+{"id": "nlupp-banking-f6-12", "text": "this was supposed to arrive 4 weeks ago", "slots": {"date": "4 weeks ago"}}
+{"id": "nlupp-banking-f6-14", "text": "let me think, i lost it the night of the 18th", "slots": {"date": "18th"}}
+{"id": "nlupp-banking-f6-19", "text": "no, I meant show me all the transactions from Sunday to Monday please?", "slots": {"date_from": "Sunday", "date_to": "Monday"}}
+{"id": "nlupp-banking-f6-20", "text": "What are my additional expenses on tax since November", "slots": {"date_from": "November"}}
+{"id": "nlupp-banking-f6-21", "text": "How much less did I spend on drinking on the current year?", "slots": {"date_period": "current year"}}
+{"id": "nlupp-banking-f6-22", "text": "Is my newspaper spend less than usual in last 23 days?", "slots": {"date_period": "last 23 days"}}
+{"id": "nlupp-banking-f6-25", "text": "hi there, what i want is setting up a direct debit with Cash back for the next 2 months", "slots": {"date_period": "next 2 months"}}
+{"id": "nlupp-banking-f6-33", "text": "That transaction is still pending although I withdrew the money almost 3 months ago.", "slots": {"date": "3 months ago"}}
+{"id": "nlupp-banking-f6-40", "text": "how much did my wife spend in Godaddy's webshop last week Monday", "slots": {"date": "last week Monday"}}
+{"id": "nlupp-banking-f6-46", "text": "I was told that i will get a 80.24 ETH refund 3 days ago but it is not showing", "slots": {"date": "3 days ago"}}
+{"id": "nlupp-banking-f6-55", "text": "which are my highest payments last month?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f6-61", "text": "What was my largest expense 4 months ago?", "slots": {"date": "4 months ago"}}
+{"id": "nlupp-banking-f6-70", "text": "I sent 554.2 ETH to kayshia maharaj via SWIFT 9 days ago, but it's not there yet.", "slots": {"date": "9 days ago"}}
+{"id": "nlupp-banking-f6-90", "text": "Yes, I paid it yesterday", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f7-4", "text": "My payment shows as pending and hasn't changed in the last hour", "slots": {"time_period": "last hour"}}
+{"id": "nlupp-banking-f7-11", "text": "yep, I did make that payment via cheque 6 days ago", "slots": {"date": "6 days ago"}}
+{"id": "nlupp-banking-f7-15", "text": "I lost it some days ago", "slots": {"date": "some days ago"}}
+{"id": "nlupp-banking-f7-18", "text": "from the 19th to the 22nd how much was streaming", "slots": {"date_from": "19th", "date_to": "22nd"}}
+{"id": "nlupp-banking-f7-19", "text": "from the 2nd to the 10th how much I sent to mekia s. burgess", "slots": {"date_from": "2nd", "date_to": "10th"}}
+{"id": "nlupp-banking-f7-20", "text": "show me the payments to underground from September on", "slots": {"date_from": "September"}}
+{"id": "nlupp-banking-f7-21", "text": "Did I spend less than usual amount this week for donate?", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f7-22", "text": "which month during last year did I spend more on electricity", "slots": {"date_period": "last year"}}
+{"id": "nlupp-banking-f7-23", "text": "when will my international card payment arrive, i waited 76 days already", "slots": {"date_period": "76 days"}}
+{"id": "nlupp-banking-f7-44", "text": "anytime before 4", "slots": {"time": "4"}}
+{"id": "nlupp-banking-f7-49", "text": "why did you increase your interest rates this month? Don't you get a lot from me already?", "slots": {"date_period": "this month"}}
+{"id": "nlupp-banking-f7-51", "text": "it's page guynn speaking, I just want to let you know that I won't be able to make it to today's meeting.", "slots": {"date": "today"}}
+{"id": "nlupp-banking-f7-52", "text": "can you tell me the exact mortgage rate since you increased it in November this year?", "slots": {"date_period": "November this year"}}
+{"id": "nlupp-banking-f7-54", "text": "Can you just list all the transactions from last month?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f7-55", "text": "you promised that functionality last year, but it's still not there.", "slots": {"date_period": "last year"}}
+{"id": "nlupp-banking-f7-71", "text": "at 2 00 afternoon to jalynn", "slots": {"time": "2 00 afternoon"}}
+{"id": "nlupp-banking-f7-72", "text": "could i open a savings account today?", "slots": {"date": "today"}}
+{"id": "nlupp-banking-f7-87", "text": "my card is broken since yesterday and I'm blocked with payments!", "slots": {"date": "yesterday"}}
+{"id": "nlupp-banking-f8-4", "text": "Can you tell me the exact time of my latest transaction to daryl bingham, from this evening?", "slots": {"time_period": "evening"}}
+{"id": "nlupp-banking-f8-5", "text": "Can you tell me the exact time of my latest transaction to kyonna lafollette, from this evening?", "slots": {"date": "this evening"}}
+{"id": "nlupp-banking-f8-10", "text": "oh really? Has the price of bars and restaurants gone up this week?", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f8-26", "text": "Was my dentist lower this week?", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f8-27", "text": "Was  dentist lower this week?", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f8-28", "text": "What additional medicine expenses have I incurred after 20 past 4 afternoon yesterday?", "slots": {"time": "20 past 4 afternoon", "date": "yesterday"}}
+{"id": "nlupp-banking-f8-42", "text": "How can I check my balance from October last year?", "slots": {"date_period": "October last year"}}
+{"id": "nlupp-banking-f8-49", "text": "can you tell me the exact mortgage rate since you lowered it in October this year?", "slots": {"date_period": "October this year"}}
+{"id": "nlupp-banking-f8-60", "text": "No last month", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f8-61", "text": "I just cannot send any money abroad, and it's been going on for days!", "slots": {"date_period": "for days"}}
+{"id": "nlupp-banking-f8-74", "text": "What was the exact amount I paid to nyla reason some months ago?", "slots": {"date": "some months ago"}}
+{"id": "nlupp-banking-f8-79", "text": "Yes, my savings account will mature on 2016", "slots": {"date": "2016"}}
+{"id": "nlupp-banking-f8-95", "text": "That transaction is still pending although I made a payment almost 38 days ago.", "slots": {"date": "38 days ago"}}
+{"id": "nlupp-banking-f9-3", "text": "I submitted my request on Nov the 16th on the savings account for a larger overdraft and it's still pending ? I tried like 4 times logging in and out but no updates.", "slots": {"date": "Nov the 16th"}}
+{"id": "nlupp-banking-f9-11", "text": "ok, 15 35 afternoon then", "slots": {"time": "15 35 afternoon"}}
+{"id": "nlupp-banking-f9-20", "text": "up to October the 3rd 2004, thanks", "slots": {"date_to": "October the 3rd 2004"}}
+{"id": "nlupp-banking-f9-21", "text": "Can you give me the list of transactions on my current account from this Thursday until this Sunday?", "slots": {"date_from": "this Thursday", "date_to": "this Sunday"}}
+{"id": "nlupp-banking-f9-22", "text": "can you tell me How much have I paid hyatt regency since February", "slots": {"date_from": "February"}}
+{"id": "nlupp-banking-f9-23", "text": "Show my take out spend on September 2023", "slots": {"date_period": "September 2023"}}
+{"id": "nlupp-banking-f9-24", "text": "Have I really spent most on pubs last month?", "slots": {"date_period": "last month"}}
+{"id": "nlupp-banking-f9-39", "text": "how much did I spend at uber in last 10 months", "slots": {"date_period": "last 10 months"}}
+{"id": "nlupp-banking-f9-40", "text": "Did I spend less than usual amount this week in hyatt gift?", "slots": {"date_period": "this week"}}
+{"id": "nlupp-banking-f9-49", "text": "can you explain me why is there a 52.36 ETH transaction today at 15 35 afternoon", "slots": {"time": "15 35 afternoon", "date": "today"}}
+{"id": "nlupp-banking-f9-55", "text": "can I extend my loan for a year", "slots": {"date_period": "a year"}}
+{"id": "nlupp-banking-f9-77", "text": "Can I have the time at 2 15 in the afternoon?", "slots": {"time": "2 15 in the afternoon"}}
+{"id": "nlupp-banking-f9-86", "text": "Book me for the 25th this month.", "slots": {"date": "25th this month"}}
+{"id": "nlupp-banking-f9-91", "text": "I can't see my transfer that i made 5 weeks ago! Can you tell me if it made through?", "slots": {"date": "5 weeks ago"}}

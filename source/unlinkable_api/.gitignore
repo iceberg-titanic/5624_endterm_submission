@@ -1,0 +1,41 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets: never commit keys or local config
+.env
+.env.*
+*.key
+keystore/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+#PS
+Ethereum_Foundation.pdf
+# Pipeline run records (contain prompt text)
+runs/
+*.txt
+# Rust build output and generated test material
+target/
+*.pem
+node_modules/
+# Local wallet, minter state and deployment records
+member-wallet.json*
+plain-minter-state.json
+contracts/deployments/

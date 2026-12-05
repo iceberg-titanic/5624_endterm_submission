@@ -1,0 +1,623 @@
+{
+  "commit": "3495fafb",
+  "dirty": true,
+  "at": "2026-12-04T14:30:14Z",
+  "url": "http://127.0.0.1:8000/rpc",
+  "before": {
+    "egress": {
+      "circuit_rotations": 40,
+      "control_port_error": null,
+      "direct_provider_requests": 0,
+      "direct_requests": 0,
+      "hedges": 15,
+      "mode": "tor",
+      "prewarms": 0,
+      "reason": null,
+      "since": 1796391830,
+      "tor_enabled": true
+    },
+    "serving_local": false,
+    "peers": 3,
+    "lag_blocks": 8,
+    "fallback_provider": "ethereum-sepolia-rpc.publicnode.com",
+    "served_head_verified": null,
+    "peer_data": {
+      "answered": 1,
+      "last_unanswered": null,
+      "receipt_lookups_withheld": 0,
+      "sent_to_provider": 0
+    },
+    "provider_free": {
+      "answered_locally": 1,
+      "execution_reasons": {},
+      "rate": 1.0,
+      "read_reasons": {},
+      "would_need_provider": 0
+    },
+    "local_reads": 1,
+    "fallback_reads": 0,
+    "local_execution": {
+      "access_lists": 0,
+      "budget_ms": 12000,
+      "calls": 0,
+      "cold_ms_avg": null,
+      "cold_requests": 0,
+      "dependency_waves": {
+        "max": null,
+        "per_cold_request": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "samples": 0
+        }
+      },
+      "estimate_gas_buffer_bps": 0,
+      "estimates": 0,
+      "expired_snapshots": 0,
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "forward_over_budget": true,
+      "late_misses": 0,
+      "latency_ms": {},
+      "local_state_hits": 0,
+      "over_budget": 0,
+      "proof_misses": 0,
+      "reverts": 0,
+      "speculative_keys": 0,
+      "speculative_passes": 0,
+      "timing_ms": {
+        "by_method": {
+          "eth_call": 0,
+          "eth_createAccessList": 0,
+          "eth_estimateGas": 0
+        },
+        "evm": 0,
+        "local_state": 0,
+        "waiting_on_proofs": 0,
+        "wall": 0
+      }
+    }
+  },
+  "after": {
+    "egress": {
+      "circuit_rotations": 48,
+      "control_port_error": null,
+      "direct_provider_requests": 0,
+      "direct_requests": 0,
+      "hedges": 26,
+      "mode": "tor",
+      "prewarms": 0,
+      "reason": null,
+      "since": 1796391830,
+      "tor_enabled": true
+    },
+    "serving_local": true,
+    "peers": 2,
+    "lag_blocks": 0,
+    "fallback_provider": "ethereum-sepolia-rpc.publicnode.com",
+    "served_head_verified": false,
+    "peer_data": {
+      "answered": 8,
+      "last_unanswered": {
+        "method": "eth_getTransactionByHash",
+        "reason": "deadline has elapsed"
+      },
+      "receipt_lookups_withheld": 0,
+      "sent_to_provider": 12
+    },
+    "provider_free": {
+      "answered_locally": 15,
+      "execution_reasons": {
+        "other_block": 2,
+        "state_lookup_failed": 2,
+        "unsupported_request": 2
+      },
+      "rate": 1.0,
+      "read_reasons": {
+        "other_block": 2,
+        "proof_failed": 4
+      },
+      "would_need_provider": 0
+    },
+    "local_reads": 9,
+    "fallback_reads": 6,
+    "local_execution": {
+      "access_lists": 2,
+      "budget_ms": 12000,
+      "calls": 2,
+      "cold_ms_avg": null,
+      "cold_requests": 0,
+      "dependency_waves": {
+        "max": null,
+        "per_cold_request": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "samples": 0
+        }
+      },
+      "estimate_gas_buffer_bps": 0,
+      "estimates": 2,
+      "expired_snapshots": 0,
+      "fallback_reasons": {
+        "other_block": 2,
+        "state_lookup_failed": 2,
+        "unsupported_request": 2
+      },
+      "fallbacks": 6,
+      "forward_over_budget": true,
+      "late_misses": 2,
+      "latency_ms": {
+        "eth_call": {
+          "p50": 1126,
+          "p95": 1126,
+          "p99": 1126,
+          "samples": 2
+        },
+        "eth_createAccessList": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "samples": 2
+        },
+        "eth_estimateGas": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "samples": 2
+        }
+      },
+      "local_state_hits": 80,
+      "over_budget": 0,
+      "proof_misses": 0,
+      "reverts": 0,
+      "speculative_keys": 3,
+      "speculative_passes": 3,
+      "timing_ms": {
+        "by_method": {
+          "eth_call": 1126,
+          "eth_createAccessList": 0,
+          "eth_estimateGas": 0
+        },
+        "evm": 1,
+        "local_state": 0,
+        "waiting_on_proofs": 1125,
+        "wall": 1126
+      }
+    }
+  },
+  "probes": [
+    {
+      "probe": "chain id",
+      "method": "eth_chainId",
+      "answers": [
+        {
+          "source": "verified",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "source": "verified",
+          "ok": true,
+          "error": null,
+          "ms": 15
+        }
+      ]
+    },
+    {
+      "probe": "block number",
+      "method": "eth_blockNumber",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 11937
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 1766
+        }
+      ]
+    },
+    {
+      "probe": "newest block",
+      "method": "eth_getBlockByNumber",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2703
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 1734
+        }
+      ]
+    },
+    {
+      "probe": "gas price",
+      "method": "eth_gasPrice",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 1516
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "probe": "priority fee",
+      "method": "eth_maxPriorityFeePerGas",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 15
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        }
+      ]
+    },
+    {
+      "probe": "fee history",
+      "method": "eth_feeHistory",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 3766
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        }
+      ]
+    },
+    {
+      "probe": "balance, latest",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": false,
+          "error": "State RPC unavailable or returned an invalid response",
+          "ms": 25016
+        },
+        {
+          "source": "provider",
+          "ok": false,
+          "error": "State RPC unavailable or returned an invalid response",
+          "ms": 25015
+        }
+      ]
+    },
+    {
+      "probe": "nonce, latest",
+      "method": "eth_getTransactionCount",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 3719
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "probe": "nonce, pending",
+      "method": "eth_getTransactionCount",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 15
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "probe": "code, latest",
+      "method": "eth_getCode",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 15
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        }
+      ]
+    },
+    {
+      "probe": "storage slot, latest",
+      "method": "eth_getStorageAt",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 3703
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 32
+        }
+      ]
+    },
+    {
+      "probe": "call, latest",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 1156
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "probe": "estimate",
+      "method": "eth_estimateGas",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 32
+        }
+      ]
+    },
+    {
+      "probe": "access list",
+      "method": "eth_createAccessList",
+      "answers": [
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 31
+        },
+        {
+          "source": "provisional",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        }
+      ]
+    },
+    {
+      "probe": "balance, 5 blocks back",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 8250
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2250
+        }
+      ]
+    },
+    {
+      "probe": "call, 5 blocks back",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 5782
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2641
+        }
+      ]
+    },
+    {
+      "probe": "balance, 5000 blocks back",
+      "method": "eth_getBalance",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2422
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 5547
+        }
+      ]
+    },
+    {
+      "probe": "call, 5000 blocks back",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2859
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 2531
+        }
+      ]
+    },
+    {
+      "probe": "call with a state override",
+      "method": "eth_call",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 1797
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 1781
+        }
+      ]
+    },
+    {
+      "probe": "account proof",
+      "method": "eth_getProof",
+      "answers": [
+        {
+          "source": "verified",
+          "ok": true,
+          "error": null,
+          "ms": 360
+        },
+        {
+          "source": "verified",
+          "ok": true,
+          "error": null,
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "probe": "logs of a contract, last 20 blocks",
+      "method": "eth_getLogs",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 11782
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 8313
+        }
+      ]
+    },
+    {
+      "probe": "logs of a contract, 5000 blocks back",
+      "method": "eth_getLogs",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 14610
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 10782
+        }
+      ]
+    },
+    {
+      "probe": "receipt of an unknown transaction",
+      "method": "eth_getTransactionReceipt",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 6985
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 5172
+        }
+      ]
+    },
+    {
+      "probe": "an unknown transaction",
+      "method": "eth_getTransactionByHash",
+      "answers": [
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 11594
+        },
+        {
+          "source": "provider",
+          "ok": true,
+          "error": null,
+          "ms": 5860
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"id": "nlupp-banking-f1-9", "text": "i see but When will you finally enable contactless payments with Marks and Spencer?", "intents": ["acknowledge", "contactless", "make_open_apply_setup_get_activate", "transfer_payment_deposit", "when"]}
+{"id": "nlupp-banking-f5-69", "text": "schedule transferring 190 ETH at 0:10 to the current account", "intents": ["account", "current", "make_open_apply_setup_get_activate", "transfer_payment_deposit"]}
+{"id": "nlupp-banking-f8-78", "text": "schedule the payment to jovani gabaldon at 4 15 in the morning", "intents": ["make_open_apply_setup_get_activate", "transfer_payment_deposit"]}

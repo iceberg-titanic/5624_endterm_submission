@@ -1,0 +1,25 @@
+split: tune
+BETTER:
+  G2 no payment intent: no send verb found, NLU++: 94.8% (655/691) -> 97.7% (675/691)
+  M2 per mention type: datetimeV2.date: 12.3% (15/122) -> 35.2% (43/122)
+  M2 per mention type: datetimeV2.daterange: 11.3% (23/203) -> 21.7% (44/203)
+  M2 per mention type: datetimeV2.datetime: 30.0% (9/30) -> 63.3% (19/30)
+  M2 per mention type: datetimeV2.datetimerange: 18.6% (11/59) -> 62.7% (37/59)
+  M2 per mention type: datetimeV2.set: 46.2% (12/26) -> 57.7% (15/26)
+  M2 per mention type: datetimeV2.time: 0.0% (0/19) -> 57.9% (11/19)
+  M2 per mention type: datetimeV2.timerange: 12.9% (4/31) -> 48.4% (15/31)
+  M2a sentences with a date or time slot: advisory fires, NLU++: 13.5% (35/260) -> 39.6% (103/260)
+  M2a sentences with a time mention: advisory fires, NTX: 17.9% (81/452) -> 38.5% (174/452)
+  M2b advisory word lies inside a labelled mention, NTX: 15.7% (71/452) -> 37.6% (170/452)
+  M2d strict command-like rows with a date or time slot: advisory fires, NLU++: 41.7% (5/12) -> 100.0% (12/12)
+  M3a command-like rows: a send verb is found: 66.0% (31/47) -> 72.3% (34/47)
+  M3b command-like rows: read as an instruction to send: 48.9% (23/47) -> 53.2% (25/47)
+  M3d question-like rows with a verb: not read as an instruction to send: 60.6% (40/66) -> 65.4% (34/52)
+  M3e strict command-like rows: a send verb is found: 83.3% (30/36) -> 91.7% (33/36)
+  M3f strict command-like rows: read as an instruction to send: 63.9% (23/36) -> 69.4% (25/36)
+  M3h question-like rows: not read as an instruction to send: 94.5% (446/472) -> 96.2% (454/472)
+WORSE:
+  G1 no date or time slot: timing advisory stays quiet, NLU++: 99.1% (772/779) -> 99.0% (771/779)
+  M3c command-like rows with a verb: not all verbs marked question or negated: 74.2% (23/31) -> 73.5% (25/34)
+  M3g strict command-like rows with a verb: not all verbs marked question or negated: 76.7% (23/30) -> 75.8% (25/33)
+VERDICT: REJECT

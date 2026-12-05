@@ -1,0 +1,8 @@
+chain = "hoodi"
+rpc_listen_addr = "127.0.0.1:8000"
+p2p_listen_addr = "0.0.0.0:30303"
+discv4_listen_addr = "0.0.0.0:30304"
+max_peers_outbound = 15
+max_peers_inbound = 10
+debug_logging = false
+discovery_list_url = "https://raw.githubusercontent.com/ethereum/discv4-dns-lists/master"

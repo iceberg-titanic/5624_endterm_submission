@@ -1,0 +1,19 @@
+PolicyWalletKnownViolationsSpendFocus.invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: c: same, vault limit
+
+minimised call sequence (5 calls):
+  1. sender=0x0000000000000000000000000000000000002568 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[52230826404046641611074057644756 [5.223e31], 42217022389563937054802024590715917038876436612629687446246 [4.221e58]]
+  2. sender=0x0000000000000000000000000000000000003FEC addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[38022156967405825331016578147142297036 [3.802e37], 15183818797344668389631301425720 [1.518e31]]
+  3. sender=0x0000000000000000000000000000000000000597 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[2678400 [2.678e6], 1000000000000000 [1e15]]
+  4. sender=0xd43A13ce539F83C32aaf878CF51a011A916B0D1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[19, 313953172 [3.139e8]]
+  5. sender=0x0000000000000000000000000000000000000E6B addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[11, 8155]
+
+forge output:
+[FAIL: finding c: vault deposits within 24 h exceeded vaultDailyLimit: 1 != 0]
+	[Sequence] (original: 44, shrunk: 5)
+		sender=0x0000000000000000000000000000000000002568 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[52230826404046641611074057644756 [5.223e31], 42217022389563937054802024590715917038876436612629687446246 [4.221e58]]
+		sender=0x0000000000000000000000000000000000003FEC addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[38022156967405825331016578147142297036 [3.802e37], 15183818797344668389631301425720 [1.518e31]]
+		sender=0x0000000000000000000000000000000000000597 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[2678400 [2.678e6], 1000000000000000 [1e15]]
+		sender=0xd43A13ce539F83C32aaf878CF51a011A916B0D1F addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=warp(uint256,uint256) args=[19, 313953172 [3.139e8]]
+		sender=0x0000000000000000000000000000000000000E6B addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[11, 8155]
+ invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit() (runs: 0, calls: 0, reverts: 0)

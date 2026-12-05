@@ -1,0 +1,3 @@
+pillar2: wrote benchmarks/pillar2_verifier/results_pillar2.json, benchmarks/pillar2_verifier/pillar_2_verifier_metamorphic.md
+pillar2: cases=796 silent_bypasses=9 dropped_warnings=0 over_defense_violations=18 vanity_misses=124
+pillar2: harness_errors=0 elapsed=3.7s commit=7196c27a (dirty tree)

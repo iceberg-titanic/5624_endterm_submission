@@ -1,0 +1,1803 @@
+No files changed, compilation skipped
+
+Ran 7 tests for test/PolicyWallet.t.sol:PolicyWalletSetupTest
+[PASS] test_setup_allInOneTransaction() (gas: 4618833)
+[PASS] test_setup_bareDeployStillWorks() (gas: 4407000)
+[PASS] test_setup_gasAboveValueReverts() (gas: 122637)
+[PASS] test_setup_gasToRejectingKeyReverts() (gas: 183180)
+[PASS] test_setup_gasWithoutSessionReverts() (gas: 73569)
+[PASS] test_setup_sessionKeyCannotBeOwner() (gas: 73736)
+[PASS] test_setup_zeroRecipientReverts() (gas: 76068)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 5.15ms (3.75ms CPU time)
+
+Ran 1 test for test/PolicyWalletLendingFork.t.sol:PolicyWalletLendingForkTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 1.66ms (0.00ns CPU time)
+
+Ran 2 tests for test/PolicyWallet.t.sol:PolicyWalletMandateExpiryTest
+[PASS] test_mandate_keepsRunningAfterTheSessionKeyExpires() (gas: 131490)
+[PASS] test_mandate_stillRespectsLimitsAfterExpiry() (gas: 52748)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.78ms (195.70µs CPU time)
+
+Ran 3 tests for test/Audit.t.sol:AuditNftTest
+[PASS] test_FINDING_j_mintCapTwiceAtUtcMidnight() (gas: 556148)
+[PASS] test_HELD_j_capAtUint32MaxDoesNotWrapWithinReach() (gas: 156774)
+[PASS] test_HELD_j_minterOwnerCapsAndRecipient() (gas: 255596)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.96ms (907.00µs CPU time)
+
+Ran 10 tests for test/PolicyWallet.t.sol:PolicyWalletFreezeTest
+[PASS] test_freeze_blocksPrivateDeposits() (gas: 66611)
+[PASS] test_freeze_guardianCanFreeze() (gas: 22372)
+[PASS] test_freeze_guardianCannotSpendOrUnfreezeOrReconfigure() (gas: 54972)
+[PASS] test_freeze_limitsReadZeroWhileFrozen() (gas: 25724)
+[PASS] test_freeze_ownerCanStillRescueFunds() (gas: 62115)
+[PASS] test_freeze_ownerUnfreeze_restoresPayments() (gas: 92724)
+[PASS] test_freeze_revokedSessionKeyCannotFreeze() (gas: 20860)
+[PASS] test_freeze_sessionKeyCanFreeze_thenCannotSpend() (gas: 49113)
+[PASS] test_freeze_stolenSessionKeyCannotUnfreeze() (gas: 25289)
+[PASS] test_freeze_strangerCannotFreeze() (gas: 17501)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 4.46ms (2.27ms CPU time)
+
+Ran 18 tests for test/PolicyWallet.t.sol:PolicyWalletTimelockTest
+[PASS] test_tl_cannotExecuteDifferentDataOrTwice() (gas: 131602)
+[PASS] test_tl_delayIsCapped() (gas: 11180)
+[PASS] test_tl_directOwnerActionsAreRefused() (gas: 90839)
+[PASS] test_tl_failingQueuedCallBubblesTheRealError() (gas: 152776)
+[PASS] test_tl_guardianKeyStolen_guardianCanOnlyFreezeAndCancel() (gas: 50025)
+[PASS] test_tl_guardianKeyStolen_ownerReplacesGuardianViaSlowPath() (gas: 104726)
+[PASS] test_tl_onlyOwnerQueuesAndExecutes() (gas: 29652)
+[PASS] test_tl_ownerKeyStolen_attackerCannotCancelTheRealOwnersRescue() (gas: 137721)
+[PASS] test_tl_ownerKeyStolen_cannotInstallOwnSessionKeyFast() (gas: 122552)
+[PASS] test_tl_ownerKeyStolen_cannotUndoTheGuardiansFreeze() (gas: 54401)
+[PASS] test_tl_ownerKeyStolen_guardianCancelsTheAttack() (gas: 224575)
+[PASS] test_tl_ownerKeyStolen_slowPathLosesTheRace() (gas: 258448)
+[PASS] test_tl_queuedActionRunsOnlyAfterTheDelay() (gas: 127121)
+[PASS] test_tl_queuedRescueMovesFundsAfterDelay() (gas: 134674)
+[PASS] test_tl_safeOwnerActionsStayInstant() (gas: 37418)
+[PASS] test_tl_sessionKeyStillWorksWithinLimits() (gas: 84710)
+[PASS] test_tl_strangerAndSessionCannotCancel() (gas: 98553)
+[PASS] test_tl_withoutGuardianTheOwnerCanCancel() (gas: 154318)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 4.70ms (2.11ms CPU time)
+
+Ran 5 tests for test/Audit.t.sol:AuditVaultTest
+[PASS] test_HELD_k_depositChecks() (gas: 453767)
+[PASS] test_HELD_k_recipientBindingFrontRunAndNullifierReuse() (gas: 590263)
+[PASS] test_HELD_k_reentrantRecipientGetsOneNote() (gas: 786899)
+[PASS] test_HELD_k_rootChecks_andStaleAfter30Deposits() (gas: 3429816)
+[PASS] test_NOTE_k_zeroCommitmentAccepted() (gas: 222115)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 10.22ms (9.39ms CPU time)
+
+Ran 3 tests for test/PolicyWallet.t.sol:PolicyWalletSetupGuardianTest
+[PASS] test_setupGuardian_gasAboveValueReverts() (gas: 148046)
+[PASS] test_setupGuardian_gasWithoutGuardianReverts() (gas: 73491)
+[PASS] test_setupGuardian_setAndFunded() (gas: 4553999)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.63ms (513.30µs CPU time)
+
+Ran 24 tests for test/Audit.t.sol:AuditWalletTest
+[PASS] test_FINDING_c_ethDailyLimitTwiceWithinOneSecondAtUtcMidnight() (gas: 130416)
+[PASS] test_FINDING_c_tokenAndVaultDailyLimitTwiceAtUtcMidnight() (gas: 371060)
+[PASS] test_FINDING_d_vaultDepositIgnoresAllowlistAndEthLimits_totalIsDplusV() (gas: 221339)
+[PASS] test_FINDING_g_itemQueuedBeforeTimelockRunsInstantlyAfterTimelockIsOn() (gas: 166837)
+[PASS] test_FINDING_j_nftMintSurvivesPauseExpiryAndRevoke() (gas: 20998042)
+[PASS] test_HELD_a_guardianHasOnlyPowerReducingCalls() (gas: 286594)
+[PASS] test_HELD_a_sessionKeyAndStrangerCannotCallAnyOwnerFunction() (gas: 266688)
+[PASS] test_HELD_b_noAllowanceLeftAfterSwapSupplyRepay() (gas: 528626)
+[PASS] test_HELD_bh_reentryAsSessionKeyFromRouterPoolRecipientMandate() (gas: 7348398)
+[PASS] test_HELD_c_keyRotationAndLimitChangesKeepTodaysSpend() (gas: 143452)
+[PASS] test_HELD_c_noUint128TruncationOnHugeValue() (gas: 86433)
+[PASS] test_HELD_d_borrowThenSendCountsTwice() (gas: 199190)
+[PASS] test_HELD_d_supplyWithdrawLoopBurnsLimitNeverBypasses() (gas: 354152)
+[PASS] test_HELD_e_separateSwapWethAndLendingWeth() (gas: 696294)
+[PASS] test_HELD_e_swapAliasingPairAndFeeOnTransfer() (gas: 844037)
+[PASS] test_HELD_f_pauseStopsEverySessionSpendAndMandates_ownerStillActs() (gas: 455733)
+[PASS] test_HELD_g_multicallAndQueuedMulticallCannotBypassTimelock() (gas: 331068)
+[PASS] test_HELD_g_queuedItemAfterOwnershipTransferOnlyNewOwnerCanRun() (gas: 166559)
+[PASS] test_HELD_i_constructorChecks() (gas: 5127357)
+[PASS] test_NOTE_b_partialFillLeavesWethInWallet() (gas: 254678)
+[PASS] test_NOTE_d_borrowThenDumpAtMinOut1_createsDebtForNothing() (gas: 346661)
+[PASS] test_NOTE_d_mandateSharesDailyLimit_survivesExpiry_diesOnRevoke() (gas: 249947)
+[PASS] test_NOTE_f_expiredSessionKeyCanStillGrief() (gas: 172460)
+[PASS] test_NOTE_g_raisingDelayDoesNotExtendAlreadyQueuedItems_andIsInstant() (gas: 257112)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 16.43ms (10.56ms CPU time)
+
+Ran 2 tests for test/PolicyWallet.t.sol:PolicyWalletSetupThenTimelockTest
+[PASS] test_setupTl_delayStartsAtZeroUntilSet() (gas: 4406926)
+[PASS] test_setupTl_sessionFromConstructorPaysAndOwnerMustQueue() (gas: 194851)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 3.23ms (538.50µs CPU time)
+
+Ran 18 tests for test/PolicyWallet.t.sol:PolicyWalletMandateTest
+[PASS] test_mandate_boundsAreEnforced() (gas: 73857)
+[PASS] test_mandate_cancelDuringCoolingOffMeansNoMoneyEverMoves() (gas: 152022)
+[PASS] test_mandate_cannotExceedPerTxLimit() (gas: 24587)
+[PASS] test_mandate_cannotPayEarly() (gas: 210231)
+[PASS] test_mandate_cannotPayTwiceInOnePeriod() (gas: 209927)
+[PASS] test_mandate_cannotStackMoreThanThree() (gas: 291811)
+[PASS] test_mandate_countsAgainstTheDailyLimit() (gas: 219670)
+[PASS] test_mandate_frozenWalletStopsSubscriptions() (gas: 174168)
+[PASS] test_mandate_missedPaymentsDoNotBurst() (gas: 210050)
+[PASS] test_mandate_ownerCreatesAndAnyoneTriggersWhenDue() (gas: 216507)
+[PASS] test_mandate_recipientMustBeAllowlisted() (gas: 23020)
+[PASS] test_mandate_removingTheContactStopsIt() (gas: 166660)
+[PASS] test_mandate_runsToCompletionThenStops() (gas: 238661)
+[PASS] test_mandate_sessionKeyAndGuardianCanCancel() (gas: 258157)
+[PASS] test_mandate_sessionKeyCannotCreate() (gas: 16021)
+[PASS] test_mandate_strangerCannotCancel() (gas: 145182)
+[PASS] test_mandate_strangerCannotCreate() (gas: 16018)
+[PASS] test_mandate_unknownIdReverts() (gas: 35050)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 3.88ms (2.20ms CPU time)
+
+Ran 10 tests for test/PolicyWallet.t.sol:PolicyWalletVaultTest
+[PASS] test_vault_dailyLimitStopsTheFourthNote() (gas: 188634)
+[PASS] test_vault_disabledWhenNotSet() (gas: 54693)
+[PASS] test_vault_expiredSessionCannotDeposit() (gas: 61321)
+[PASS] test_vault_limitIsSeparateFromNormalPayments() (gas: 171047)
+[PASS] test_vault_ownerIsUnrestricted() (gas: 338230)
+[PASS] test_vault_resetsNextDay() (gas: 209197)
+[PASS] test_vault_revokedSessionCannotDeposit() (gas: 61941)
+[PASS] test_vault_sessionCanDepositWithinLimit() (gas: 128980)
+[PASS] test_vault_sessionCannotChangeVaultOrLimit() (gas: 15556)
+[PASS] test_vault_strangerCannotDeposit() (gas: 58408)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 4.48ms (1.26ms CPU time)
+
+Ran 13 tests for test/PolicyWallet.t.sol:PolicyWalletLimitsTest
+[PASS] test_limits_cannotLowerToZero() (gas: 18172)
+[PASS] test_limits_expiredSessionKeyCannotSpendOrLower() (gas: 60095)
+[PASS] test_limits_guardianCanLower() (gas: 26554)
+[PASS] test_limits_loweringBelowTodaysSpendStopsFurtherSpending() (gas: 99273)
+[PASS] test_limits_loweringTakesEffectImmediately() (gas: 55132)
+[PASS] test_limits_needAnActiveSession() (gas: 19152)
+[PASS] test_limits_noChangeIsRejected() (gas: 18302)
+[PASS] test_limits_ownerCanAlsoLower() (gas: 25762)
+[PASS] test_limits_ownerCanRaise() (gas: 25842)
+[PASS] test_limits_ownerRotatesToANewSessionKey() (gas: 115521)
+[PASS] test_limits_sessionKeyCanLower() (gas: 24349)
+[PASS] test_limits_sessionKeyCannotRaiseEither() (gas: 44192)
+[PASS] test_limits_strangerCannotChangeAnything() (gas: 21803)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 4.89ms (1.02ms CPU time)
+
+Ran 12 tests for test/IcebergNFT.t.sol:IcebergNFTTest
+[PASS] testFuzz_uri_round_trips(bytes) (runs: 1000, μ: 154876, ~: 152878)
+[PASS] test_approved_operator_can_transfer() (gas: 182545)
+[PASS] test_daily_cap_resets_each_utc_day_and_owner_sets_it() (gas: 327879)
+[PASS] test_holder_transfers_and_safe_transfer_checks_receiver() (gas: 421457)
+[PASS] test_interfaces_and_missing_token() (gas: 16121)
+[PASS] test_max_mint_gas_is_bounded() (gas: 5017115)
+[PASS] test_max_size_uri_fits() (gas: 5267149)
+[PASS] test_mint_goes_to_owner_with_exact_uri() (gas: 160678)
+[PASS] test_minter_cannot_move_or_approve_tokens() (gas: 156976)
+[PASS] test_only_minter_mints_and_bad_uris_revert() (gas: 100230)
+[PASS] test_owner_rotates_and_disables_the_minter() (gas: 23083)
+[PASS] test_uri_data_contract_cannot_be_executed() (gas: 145027)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 213.09ms (214.34ms CPU time)
+
+Ran 23 tests for test/PolicyWalletLending.t.sol:PolicyWalletLendingTest
+[PASS] testFuzz_lendingNeverExceedsDaily(uint64[8],bool[8]) (runs: 1000, μ: 437448, ~: 437991)
+[PASS] test_borrowBelowTheFloorIsRefused_atTheFloorAllowed() (gas: 327127)
+[PASS] test_borrowTokenLimitsApply_andOnlyAllowedTokens() (gas: 116327)
+[PASS] test_constructorRefusesLendingWithoutAFloorOrWeth() (gas: 166516)
+[PASS] test_constructorSetsLending() (gas: 16265)
+[PASS] test_ethCannotBeBorrowedOrRepaid() (gas: 64164)
+[PASS] test_floorRaisedInstantly_loweredOnlyThroughTheTimelock_neverBelowOne() (gas: 42906)
+[PASS] test_lendingBlockedWhenPausedExpiredStrangerOrDisabled() (gas: 162787)
+[PASS] test_multicallSetsFloorThenPool() (gas: 4516414)
+[PASS] test_noPoolMeansLendingDisabled() (gas: 4665758)
+[PASS] test_ownerIsUnlimited_ignoresTheFloor_butTimelocked() (gas: 257392)
+[PASS] test_poolIsOwnerOnly_timelockedToSet_instantToRemove() (gas: 41989)
+[PASS] test_poolReentryIsBlocked() (gas: 133686)
+[PASS] test_repayExact_andAll_resetsTheAllowance_noLimit() (gas: 238031)
+[PASS] test_sessionBorrowsToken_countsAgainstTokenLimits_paidToTheWallet() (gas: 167695)
+[PASS] test_sessionSuppliesAllowedToken_onlyAllowedTokens() (gas: 201711)
+[PASS] test_sessionSuppliesEth_wrapsAndCountsAgainstEthLimits() (gas: 152881)
+[PASS] test_sessionWithdrawsEth_unwrapsAndNeedsNoLimit() (gas: 266723)
+[PASS] test_supplyAllowanceIsResetEvenIfThePoolPullsLess() (gas: 145318)
+[PASS] test_supplyEthLimitsApply() (gas: 228110)
+[PASS] test_supplyWithUsdtStyleToken() (gas: 452476)
+[PASS] test_withdrawBelowTheFloorIsRefused() (gas: 214343)
+[PASS] test_zeroAmountRefused() (gas: 35634)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 1.15s (1.15s CPU time)
+
+Ran 37 tests for test/PolicyWalletTokens.t.sol:PolicyWalletTokensTest
+[PASS] testFuzz_tokenSpendNeverExceedsDaily(uint64[8],bool[8]) (runs: 1000, μ: 628500, ~: 648247)
+[PASS] test_anyoneSafeMayLowerOrDisallowATokenInstantly() (gas: 46939)
+[PASS] test_badSwapsAreRefused() (gas: 170017)
+[PASS] test_badTokenLimitsAreRefused() (gas: 17730)
+[PASS] test_constructorRefusesBadTokenLimits() (gas: 143233)
+[PASS] test_constructorSetsTokenLimitsInTheDeployTransaction() (gas: 4492238)
+[PASS] test_constructorTurnsSwapsOnAndAllowsPairs() (gas: 4669475)
+[PASS] test_multicallAppliesEveryChangeInOneTransaction() (gas: 92850)
+[PASS] test_multicallIsOwnerOnlyAllOrNothingAndKeepsTheTimelock() (gas: 88957)
+[PASS] test_onlyOwnerAddsOrRaisesTokenLimits_andTheTimelockApplies() (gas: 46336)
+[PASS] test_ownerRescuesAnyTokenButThroughTheTimelock() (gas: 207181)
+[PASS] test_ownerSwapIsUnlimitedButTimelocked() (gas: 230519)
+[PASS] test_ownerWrapIsTimelocked() (gas: 85381)
+[PASS] test_reentrantTokenCannotReenter() (gas: 457409)
+[PASS] test_routerAndPairsAreOwnerOnly_timelockedToAdd_instantToRemove() (gas: 49724)
+[PASS] test_sessionCannotSendTokenNotAllowlisted() (gas: 75643)
+[PASS] test_sessionCannotSendTokenToUnknownRecipient() (gas: 47644)
+[PASS] test_sessionSendsAllowlistedTokenWithinLimits() (gas: 94173)
+[PASS] test_sessionTokenSendBlockedWhenPausedExpiredOrStranger() (gas: 111880)
+[PASS] test_sessionWrapsAndUnwraps_withoutUsingAnyLimit() (gas: 114957)
+[PASS] test_swapBlockedWhenPausedExpiredStrangerOrDisabled() (gas: 130734)
+[PASS] test_swapEthForToken_countsAgainstEthLimits() (gas: 243267)
+[PASS] test_swapEthLimitsAreSharedWithSends() (gas: 318803)
+[PASS] test_swapExpiredSession() (gas: 52212)
+[PASS] test_swapOutputBelowMinIsRefused_evenIfTheRouterIgnoresIt() (gas: 466437)
+[PASS] test_swapOutputSentElsewhereIsRefused() (gas: 247434)
+[PASS] test_swapReentryFromTheRouterIsBlocked() (gas: 255443)
+[PASS] test_swapTokenForEth_countsAgainstTokenLimits_andUnwraps() (gas: 253672)
+[PASS] test_swapTokenForToken() (gas: 333507)
+[PASS] test_swapTokenLimitsApply() (gas: 53317)
+[PASS] test_swapWithUsdtStyleTokenTwice() (gas: 652412)
+[PASS] test_tokenPerTxAndDailyLimits() (gas: 204367)
+[PASS] test_tokenWithoutReturnValueWorks_andFalseReturnIsRefused() (gas: 784591)
+[PASS] test_unusedAllowanceIsResetToZero() (gas: 250651)
+[PASS] test_wrapBlockedWhenPausedExpiredStrangerZeroOrDisabled() (gas: 197124)
+[PASS] test_wrapMoreThanTheBalanceReverts() (gas: 90269)
+[PASS] test_wrappedWethIsStillHeldToItsTokenLimits() (gas: 144140)
+Suite result: ok. 37 passed; 0 failed; 0 skipped; finished in 1.73s (1.74s CPU time)
+
+Ran 17 tests for test/invariants/PolicyWalletInvariants.t.sol:PolicyWalletInvariantsSpendFocus
+[PASS] invariant_ethThroughLimitedPathsPerUtcDayNeverExceedsDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 30    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 30    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 32    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 31    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 34    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 22    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_everyRecipientOfASendWasAllowlistedAtThatTime() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 34    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 35    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 32    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_limitsNeverIncreaseWithoutAnOwnerCallThatWaitedTheTimelock() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 34    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 18    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noMandatePaymentWhilePaused() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 18    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noPowerIsAddedWithoutAnOwnerCallThatWaitedTheTimelock() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 31    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 32    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 22    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noSessionSpendExceedsPerTxLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 40    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 20    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noWalletSpendSucceedsWhilePausedExpiredRevokedOrWithARotatedOutKey() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 30    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_ownerOnlyFunctionsNeverSucceedForSessionKeyOrStranger() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 28    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionBorrowOrWithdrawNeverLeavesHealthFactorBelowFloor() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 35    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 30    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionCallsMoveOnlyTheAssetAndAmountTheyName() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 32    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 31    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 35    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 38    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionKeyCallNeverChangesExpiryAllowlistVenuesOwnerGuardianOrDelay() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 38    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 32    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 34    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 25    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionKeyCallNeverRaisesALimitOrAddsAPower() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 35    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 28    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_tokenOutflowPerUtcDayNeverExceedsTokenDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 31    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 30    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 29    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 14    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_vaultDepositsPerUtcDayNeverExceedVaultDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 34    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 26    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 29    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_walletEthCounterMatchesMeasuredOutflow() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 31    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 25    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 30    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 21    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 24    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 24    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_walletLeavesNoAllowanceToRouterOrPool() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 22    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 33    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 28    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 27    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 23    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 30    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 20    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] test_handlerReachesEveryAction() (gas: 5866510)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.52s (13.81s CPU time)
+
+Ran 17 tests for test/PolicyWallet.t.sol:PolicyWalletTest
+[PASS] testFuzz_sessionNeverExceedsLimits(uint96[6]) (runs: 1000, μ: 157126, ~: 159005)
+[PASS] test_attack_dailyLimitViaManySmallTxs() (gas: 103023)
+[PASS] test_attack_expiredSession() (gas: 47167)
+[PASS] test_attack_ownerCannotBeSessionKey() (gas: 18384)
+[PASS] test_attack_perTxLimit() (gas: 47969)
+[PASS] test_attack_reentrancyRevertsAndRecordsNothing() (gas: 186875)
+[PASS] test_attack_revokedSession() (gas: 43357)
+[PASS] test_attack_sessionCannotGrantItselfMore() (gas: 23692)
+[PASS] test_attack_sessionCannotPayUnknownRecipient() (gas: 47528)
+[PASS] test_attack_strangerCannotRevokeOrConfigure() (gas: 19436)
+[PASS] test_attack_strangerCannotSpend() (gas: 37924)
+[PASS] test_attack_zeroValue() (gas: 35654)
+[PASS] test_failedTransferDoesNotCountTowardLimit() (gas: 137133)
+[PASS] test_legit_dailyLimitResetsNextDay() (gas: 168516)
+[PASS] test_legit_ownerIsUnrestricted() (gas: 57137)
+[PASS] test_legit_sessionCanPayAllowlisted() (gas: 88026)
+[PASS] test_sessionCanRevokeItself() (gas: 16691)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.75s (2.75s CPU time)
+
+Ran 17 tests for test/invariants/PolicyWalletInvariants.t.sol:PolicyWalletInvariants
+[PASS] invariant_ethThroughLimitedPathsPerUtcDayNeverExceedsDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 7     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_everyRecipientOfASendWasAllowlistedAtThatTime() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 4     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 12    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_limitsNeverIncreaseWithoutAnOwnerCallThatWaitedTheTimelock() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 7     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noMandatePaymentWhilePaused() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 7     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noPowerIsAddedWithoutAnOwnerCallThatWaitedTheTimelock() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 6     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noSessionSpendExceedsPerTxLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 4     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 11    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_noWalletSpendSucceedsWhilePausedExpiredRevokedOrWithARotatedOutKey() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 9     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_ownerOnlyFunctionsNeverSucceedForSessionKeyOrStranger() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 3     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 16    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionBorrowOrWithdrawNeverLeavesHealthFactorBelowFloor() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 10    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionCallsMoveOnlyTheAssetAndAmountTheyName() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 4     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 4     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 8     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionKeyCallNeverChangesExpiryAllowlistVenuesOwnerGuardianOrDelay() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 20    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 19    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_sessionKeyCallNeverRaisesALimitOrAddsAPower() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 8     | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_tokenOutflowPerUtcDayNeverExceedsTokenDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 10    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_vaultDepositsPerUtcDayNeverExceedVaultDailyLimit() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 5     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 10    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_walletEthCounterMatchesMeasuredOutflow() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 17    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 18    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 19    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 11    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] invariant_walletLeavesNoAllowanceToRouterOrPool() (runs: 8, calls: 320, reverts: 0)
+
+╭----------------+-----------------------+-------+---------+----------╮
+| Contract       | Selector              | Calls | Reverts | Discards |
++=====================================================================+
+| SessionHandler | anyone_triggerMandate | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_cancelQueued | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_lowerLimit   | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | guardian_pause        | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_executeQueued   | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_lowerLimit      | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_pause           | 16    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queue           | 10    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_queueRecovery   | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_removeRecipient | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_revoke          | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | owner_tryDirect       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_borrow             | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_cancelMandate      | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_lowerLimit         | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_nftMint            | 8     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_pause              | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_repay              | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_revoke             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendEth            | 13    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_sendToken          | 15    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_setTokenLimits     | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_supply             | 11    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_swap               | 7     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_tryOwnerOnly       | 12    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_vaultDeposit       | 6     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | sk_withdraw           | 14    | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | venue_misbehave       | 9     | 0       | 0        |
+|----------------+-----------------------+-------+---------+----------|
+| SessionHandler | warp                  | 10    | 0       | 0        |
+╰----------------+-----------------------+-------+---------+----------╯
+
+[PASS] test_handlerReachesEveryAction() (gas: 5866510)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.86s (17.73s CPU time)
+
+Ran 19 test suites in 2.89s (11.29s CPU time): 238 tests passed, 0 failed, 1 skipped (239 total tests)

@@ -1,0 +1,15 @@
+PolicyWalletKnownViolationsSpendFocus.invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit  (FOUNDRY_PROFILE=invariant, commit 5775db24 + uncommitted contracts/)
+audit finding: d: vault deposits stack on the ETH daily limit
+
+minimised call sequence (3 calls):
+  1. sender=0x396CD28cdCFE772F9C6c1B4EEBE0273e700A464b addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[227407758147179159895029705326382779103030005842200712783627091367172 [2.274e68], 5200354064296879096213952580828925390016757131311 [5.2e48]]
+  2. sender=0x0000000000000000000000000000000000000945 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_sendEth(uint256,uint256,uint256) args=[18, 70000000 [7e7], 500]
+  3. sender=0x0000000000000000000000000000000007485F41 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_sendEth(uint256,uint256,uint256) args=[7469713116536076068783923790244387441411 [7.469e39], 4832015148480208379202584 [4.832e24], 84814528899767412841900060935877660 [8.481e34]]
+
+forge output:
+[FAIL: finding d: ETH out by session key in one UTC day (vault deposits included) exceeded dailyLimit: 1 != 0]
+	[Sequence] (original: 21, shrunk: 3)
+		sender=0x396CD28cdCFE772F9C6c1B4EEBE0273e700A464b addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_vaultDeposit(uint256,uint256) args=[227407758147179159895029705326382779103030005842200712783627091367172 [2.274e68], 5200354064296879096213952580828925390016757131311 [5.2e48]]
+		sender=0x0000000000000000000000000000000000000945 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_sendEth(uint256,uint256,uint256) args=[18, 70000000 [7e7], 500]
+		sender=0x0000000000000000000000000000000007485F41 addr=[test/invariants/SessionHandler.sol:SessionHandler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=sk_sendEth(uint256,uint256,uint256) args=[7469713116536076068783923790244387441411 [7.469e39], 4832015148480208379202584 [4.832e24], 84814528899767412841900060935877660 [8.481e34]]
+ invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit() (runs: 2, calls: 240, reverts: 0)

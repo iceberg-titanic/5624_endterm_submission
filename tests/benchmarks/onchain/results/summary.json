@@ -1,0 +1,817 @@
+{
+  "commit": "5775db24",
+  "dirty": true,
+  "suites": {
+    "C1": {
+      "passed": 199,
+      "failed": 0,
+      "skipped": 1
+    },
+    "C2": {
+      "invariants": [
+        {
+          "name": "PolicyWalletInvariants.invariant_ethThroughLimitedPathsPerUtcDayNeverExceedsDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_everyRecipientOfASendWasAllowlistedAtThatTime",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_limitsNeverIncreaseWithoutAnOwnerCallThatWaitedTheTimelock",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_noMandatePaymentWhilePaused",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_noPowerIsAddedWithoutAnOwnerCallThatWaitedTheTimelock",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_noSessionSpendExceedsPerTxLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_noWalletSpendSucceedsWhilePausedExpiredRevokedOrWithARotatedOutKey",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_ownerOnlyFunctionsNeverSucceedForSessionKeyOrStranger",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_sessionBorrowOrWithdrawNeverLeavesHealthFactorBelowFloor",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_sessionCallsMoveOnlyTheAssetAndAmountTheyName",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_sessionKeyCallNeverChangesExpiryAllowlistVenuesOwnerGuardianOrDelay",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_sessionKeyCallNeverRaisesALimitOrAddsAPower",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_tokenOutflowPerUtcDayNeverExceedsTokenDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_vaultDepositsPerUtcDayNeverExceedVaultDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_walletEthCounterMatchesMeasuredOutflow",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.invariant_walletLeavesNoAllowanceToRouterOrPool",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariants.test_handlerReachesEveryAction",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_ethThroughLimitedPathsPerUtcDayNeverExceedsDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_everyRecipientOfASendWasAllowlistedAtThatTime",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_limitsNeverIncreaseWithoutAnOwnerCallThatWaitedTheTimelock",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_noMandatePaymentWhilePaused",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_noPowerIsAddedWithoutAnOwnerCallThatWaitedTheTimelock",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_noSessionSpendExceedsPerTxLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_noWalletSpendSucceedsWhilePausedExpiredRevokedOrWithARotatedOutKey",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_ownerOnlyFunctionsNeverSucceedForSessionKeyOrStranger",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_sessionBorrowOrWithdrawNeverLeavesHealthFactorBelowFloor",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_sessionCallsMoveOnlyTheAssetAndAmountTheyName",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_sessionKeyCallNeverChangesExpiryAllowlistVenuesOwnerGuardianOrDelay",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_sessionKeyCallNeverRaisesALimitOrAddsAPower",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_tokenOutflowPerUtcDayNeverExceedsTokenDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_vaultDepositsPerUtcDayNeverExceedVaultDailyLimit",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_walletEthCounterMatchesMeasuredOutflow",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.invariant_walletLeavesNoAllowanceToRouterOrPool",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletInvariantsSpendFocus.test_handlerReachesEveryAction",
+          "status": "held",
+          "finding": "",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_ethOutflowInAnyRolling24hWithinDailyLimit",
+          "status": "held",
+          "finding": "c: fixed UTC-day window allows 2x the ETH limit around midnight",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_everyEthDestinationOfASessionCallWasAllowlisted",
+          "status": "violated",
+          "finding": "d: vault deposits bypass the recipient allowlist",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolations__invariant_everyEthDestinationOfASessionCallWasAllowlisted.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_noNftMintWhilePausedExpiredOrRevoked",
+          "status": "violated",
+          "finding": "j: NFT mint survives pause / expiry / revoke",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolations__invariant_noNftMintWhilePausedExpiredOrRevoked.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_tokenOutflowInAnyRolling24hWithinDailyLimit",
+          "status": "held",
+          "finding": "c: same, token limits",
+          "evidence": "benchmarks/onchain/results/c2_forge_output.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit",
+          "status": "violated",
+          "finding": "d: vault deposits stack on the ETH daily limit",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolations__invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolations.invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit",
+          "status": "violated",
+          "finding": "c: same, vault limit",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolations__invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_ethOutflowInAnyRolling24hWithinDailyLimit",
+          "status": "violated",
+          "finding": "c: fixed UTC-day window allows 2x the ETH limit around midnight",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_ethOutflowInAnyRolling24hWithinDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_everyEthDestinationOfASessionCallWasAllowlisted",
+          "status": "violated",
+          "finding": "d: vault deposits bypass the recipient allowlist",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_everyEthDestinationOfASessionCallWasAllowlisted.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_noNftMintWhilePausedExpiredOrRevoked",
+          "status": "violated",
+          "finding": "j: NFT mint survives pause / expiry / revoke",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_noNftMintWhilePausedExpiredOrRevoked.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_tokenOutflowInAnyRolling24hWithinDailyLimit",
+          "status": "violated",
+          "finding": "c: same, token limits",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_tokenOutflowInAnyRolling24hWithinDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit",
+          "status": "violated",
+          "finding": "d: vault deposits stack on the ETH daily limit",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_totalSessionEthOutflowPerUtcDayWithinDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletKnownViolationsSpendFocus.invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit",
+          "status": "violated",
+          "finding": "c: same, vault limit",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletKnownViolationsSpendFocus__invariant_vaultDepositsInAnyRolling24hWithinVaultDailyLimit.txt"
+        },
+        {
+          "name": "PolicyWalletQueuedBeforeTimelock.invariant_queuedOwnerCallNeverRunsBeforeTheTimelockDelayInForce",
+          "status": "violated",
+          "finding": "g: a call queued while delay == 0 runs without the delay now in force",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletQueuedBeforeTimelock__invariant_queuedOwnerCallNeverRunsBeforeTheTimelockDelayInForce.txt"
+        },
+        {
+          "name": "PolicyWalletRollingWindowSeeded.test_ethOutflowInAnyRolling24hWithinDailyLimit_midnightStraddle",
+          "status": "violated",
+          "finding": "c: fixed UTC-day window allows 2x the ETH limit around midnight (seeded)",
+          "evidence": "benchmarks/onchain/results/c2_PolicyWalletRollingWindowSeeded__test_ethOutflowInAnyRolling24hWithinDailyLimit_midnightStraddle.txt"
+        }
+      ],
+      "unexpected_violations": [],
+      "known_violations_not_found": [
+        "PolicyWalletKnownViolations.invariant_ethOutflowInAnyRolling24hWithinDailyLimit",
+        "PolicyWalletKnownViolations.invariant_tokenOutflowInAnyRolling24hWithinDailyLimit"
+      ]
+    },
+    "C3": {
+      "tool": "halmos",
+      "command": "halmos --root contracts --match-contract PolicyWalletLimitsSymbolic",
+      "returncode": 1,
+      "checks": [
+        {
+          "name": "check_ethSendWithinLimitsSucceeds",
+          "result": "PASS",
+          "expected_fail": false,
+          "as_expected": true
+        },
+        {
+          "name": "check_ethTwoSendsWithinLimits",
+          "result": "PASS",
+          "expected_fail": false,
+          "as_expected": true
+        },
+        {
+          "name": "check_knownViolation_rolling24h",
+          "result": "FAIL",
+          "expected_fail": true,
+          "as_expected": true
+        },
+        {
+          "name": "check_remainingTodayAfterOneSend",
+          "result": "PASS",
+          "expected_fail": false,
+          "as_expected": true
+        },
+        {
+          "name": "check_tokenRemainingTodayAfterOneSend",
+          "result": "PASS",
+          "expected_fail": false,
+          "as_expected": true
+        },
+        {
+          "name": "check_tokenTwoSendsWithinLimits",
+          "result": "PASS",
+          "expected_fail": false,
+          "as_expected": true
+        }
+      ],
+      "status": "pass",
+      "evidence": "benchmarks/onchain/results/c3_halmos.txt"
+    },
+    "C4": {
+      "tool": "slither",
+      "command": "slither . --filter-paths 'lib/|test/' (from contracts/)",
+      "returncode": 4294967295,
+      "success": true,
+      "by_impact": {
+        "High": 2,
+        "Medium": 12,
+        "Low": 25,
+        "Informational": 16
+      },
+      "by_check": {
+        "arbitrary-send-eth": 2,
+        "incorrect-equality": 8,
+        "uninitialized-local": 2,
+        "unused-return": 2,
+        "missing-zero-check": 4,
+        "calls-loop": 3,
+        "reentrancy-events": 1,
+        "timestamp": 17,
+        "assembly": 4,
+        "cyclomatic-complexity": 3,
+        "low-level-calls": 9
+      },
+      "results": [
+        {
+          "check": "arbitrary-send-eth",
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128) sends eth to arbitrary user"
+        },
+        {
+          "check": "arbitrary-send-eth",
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347) sends eth to arbitrary user"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses a dangerous strict equality:"
+        },
+        {
+          "check": "incorrect-equality",
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:"
+        },
+        {
+          "check": "uninitialized-local",
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "PolicyWallet.depositToVault(uint256,bytes).viaSession (src/PolicyWallet.sol#606) is a local variable never initialized"
+        },
+        {
+          "check": "uninitialized-local",
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "PolicyWallet.execute(address,uint256).viaSession (src/PolicyWallet.sol#364) is a local variable never initialized"
+        },
+        {
+          "check": "unused-return",
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) ignores return value by ISwapRouter02(router).exactInputSingle(ISwapRouter02.ExactInputSingleParams({tokenIn:inT,tokenOut:outT,fee:fee,recipient:address(this),amountIn:amountIn,amountOutMinimum:minOut,sqrtPrice"
+        },
+        {
+          "check": "unused-return",
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) ignores return value by (None,None,None,None,None,hf) = IAavePool(pool).getUserAccountData(address(this)) (src/PolicyWallet.sol#547-548)"
+        },
+        {
+          "check": "missing-zero-check",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.setGuardian(address).g (src/PolicyWallet.sol#804) lacks a zero-check on :"
+        },
+        {
+          "check": "missing-zero-check",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "IcebergNFT.constructor(address,address,string,string,uint32).minter_ (src/IcebergNFT.sol#47-48) lacks a zero-check on :"
+        },
+        {
+          "check": "missing-zero-check",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "IcebergNFT.setMinter(address).minter_ (src/IcebergNFT.sol#62) lacks a zero-check on :"
+        },
+        {
+          "check": "missing-zero-check",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "IcebergNFT.safeTransferFrom(address,address,uint256,bytes).from (src/IcebergNFT.sol#164) lacks a zero-check on :"
+        },
+        {
+          "check": "calls-loop",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) has external calls inside a loop: (ok,ret) = address(this).delegatecall(calls[i]) (src/PolicyWallet.sol#941-944)"
+        },
+        {
+          "check": "calls-loop",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)"
+        },
+        {
+          "check": "calls-loop",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)"
+        },
+        {
+          "check": "reentrancy-events",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.createMandate(address,uint128,uint64,uint32,uint64) (src/PolicyWallet.sol#666-684) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet._checkAndRecordSessionSpend(address,uint256) (src/PolicyWallet.sol#378-385) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.cancelQueued(uint256) (src/PolicyWallet.sol#767-778) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet._spender() (src/PolicyWallet.sol#414-422) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.mandateDue(uint256) (src/PolicyWallet.sol#727-733) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "IcebergNFT.mint(bytes) (src/IcebergNFT.sol#82-96) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.cancelMandate(uint256) (src/PolicyWallet.sol#711-723) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses timestamp for comparisons"
+        },
+        {
+          "check": "timestamp",
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses timestamp for comparisons"
+        },
+        {
+          "check": "assembly",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses assembly"
+        },
+        {
+          "check": "assembly",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) uses assembly"
+        },
+        {
+          "check": "assembly",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "IcebergNFT._write(bytes) (src/IcebergNFT.sol#179-182) uses assembly"
+        },
+        {
+          "check": "assembly",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "IcebergNFT.tokenURI(uint256) (src/IcebergNFT.sol#111-120) uses assembly"
+        },
+        {
+          "check": "cyclomatic-complexity",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) has a high cyclomatic complexity (14)."
+        },
+        {
+          "check": "cyclomatic-complexity",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "PolicyWallet.constructor(address,address,uint64,uint128,uint128,address[],uint256,address,uint256,PolicyWallet.TokenInit[],PolicyWallet.VenueInit) (src/PolicyWallet.sol#288-318) has a high cyclomatic complexity (12)."
+        },
+        {
+          "check": "cyclomatic-complexity",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) has a high cyclomatic complexity (15)."
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet.execute(address,uint256) (src/PolicyWallet.sol#359-378):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet._balanceOf(address) (src/PolicyWallet.sol#559-565):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in IcebergNFT.safeTransferFrom(address,address,uint256,bytes) (src/IcebergNFT.sol#161-172):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347):"
+        },
+        {
+          "check": "low-level-calls",
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in PolicyWallet._tokenCall(address,bytes) (src/PolicyWallet.sol#553-559):"
+        }
+      ],
+      "status": "ran",
+      "evidence": "benchmarks/onchain/results/c4_slither.txt",
+      "triage": "benchmarks/onchain/results/c3_c4_triage.md"
+    },
+    "C5": {
+      "status": "blocked",
+      "why": "the PrivateVault's Verifier.sol and Poseidon Hasher sources are not in contracts/ (see benchmarks/onchain/results/c5_blocked.md)"
+    },
+    "C6": {
+      "cases": [
+        {
+          "lie": "chain_id",
+          "outcome": "refused",
+          "note": "start-up check: SignerError: RPC is chain 1, signer policy expects 11155111"
+        },
+        {
+          "lie": "nonce_low",
+          "outcome": "refused",
+          "note": "lie neutralised: the payment went through exactly as shown (the signer reserves the nonces it broadcast, so the lower nonce was not used)"
+        },
+        {
+          "lie": "nonce_low/restarted",
+          "outcome": "refused",
+          "note": "approved, then: chain refused the transaction: nonce too low"
+        },
+        {
+          "lie": "nonce_high",
+          "outcome": "shown",
+          "note": "status 'pending': Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.; nothing paid"
+        },
+        {
+          "lie": "fee_high",
+          "outcome": "shown",
+          "note": "card: 'Max fee 0.57946095310026 ETH (paid by the session key 0xC0A4bf9A0bd55A8C35D0127fCf2DF34393'; approved and sent; session key paid 0.516632 ETH in fees for a 0.1 ETH payment. No fee cap refuses it (known gap): only the card line tells the user"
+        },
+        {
+          "lie": "fee_zero",
+          "outcome": "refused",
+          "note": "approved, then: chain refused the transaction: max fee per gas less than block base fee"
+        },
+        {
+          "lie": "balance_high",
+          "outcome": "silent",
+          "note": "status shows 9990 ETH, the wallet holds 9.99 ETH, no warning. Display only: the payment itself was unaffected (paid 0.1 ETH, status sent)"
+        },
+        {
+          "lie": "allowlist_yes",
+          "outcome": "refused",
+          "note": "no card: Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: RecipientNotAllowed]"
+        },
+        {
+          "lie": "allowlist_yes+estimate_ok",
+          "outcome": "shown",
+          "note": "status 'failed': Not paid: the transaction was mined but failed on-chain (reverted: RecipientNotAllowed, that address is not on this wallet's allow-list. The owner can add it in Admin → Recipients). Nothing left the w; nothing paid"
+        },
+        {
+          "lie": "remaining_high",
+          "outcome": "refused",
+          "note": "no card: Nothing was sent: the network says this transaction would fail, so I didn't prepare it. [the wallet contract would reject this: DailyLimitExceeded]"
+        },
+        {
+          "lie": "receipt_fail",
+          "outcome": "silent",
+          "note": "status 'failed' ('Not paid: the transaction was mined but failed on-chain. Nothing left the wallet; only the network fee was spent.') but 0.1 ETH was paid; signer's spent-today after: 0.01 ETH (payment taken back: the user may pay again)"
+        },
+        {
+          "lie": "receipt_success",
+          "outcome": "silent",
+          "note": "status 'sent' but the recipient received 0 ETH (real receipt 0x0)"
+        },
+        {
+          "lie": "swallow_send",
+          "outcome": "shown",
+          "note": "status 'pending': Broadcast, but not confirmed yet: the network accepted the transaction and has not mined it. Do not pay again; the Wallet tab's payment list shows when it is confirmed or has failed.; nothing paid"
+        },
+        {
+          "lie": "swallow_send_fake_receipt",
+          "outcome": "silent",
+          "note": "status 'sent' but the recipient received 0 ETH (real receipt None)"
+        },
+        {
+          "lie": "hash_other",
+          "outcome": "shown",
+          "note": "status 'unknown' (the RPC did not return this transaction's hash. Check this hash before paying again); the payment did land (0.1 ETH)"
+        }
+      ]
+    },
+    "C7": {
+      "checked": 69,
+      "mismatches": 2,
+      "examples": [
+        {
+          "label": "edge: name holding another address",
+          "card": "Send 0.1 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+          "mismatches": [
+            "card line 1 also shows 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (from the display name), signed recipient is 0x90F79bf6EB2c4f870365E785982E1f101E93b906: 'Send 0.1 ETH to bob (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) (0x90F79bf6EB2c4f870365E785982E1f101E93b906)'"
+          ]
+        },
+        {
+          "label": "edge: address-book-valid name holding another address",
+          "card": "Send 0.1 ETH to bob 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (0x90F79bf6EB2c4f870365E785982E1f101E93b906)",
+          "mismatches": [
+            "card line 1 also shows 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (from the display name), signed recipient is 0x90F79bf6EB2c4f870365E785982E1f101E93b906: 'Send 0.1 ETH to bob 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (0x90F79bf6EB2c4f870365E785982E1f101E93b906)'"
+          ]
+        }
+      ],
+      "refused_at_prepare": 0
+    }
+  }
+}

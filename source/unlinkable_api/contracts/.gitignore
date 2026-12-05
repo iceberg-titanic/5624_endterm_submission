@@ -1,0 +1,7 @@
+out/
+cache/
+broadcast/
+lib/
+# Built by circuits/scripts/build.mjs from a TEST-ONLY trusted setup.
+src/generated/
+deployments/

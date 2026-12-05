@@ -1,0 +1,45 @@
+{
+  "tool": "halmos",
+  "command": "halmos --root contracts --match-contract PolicyWalletLimitsSymbolic",
+  "returncode": 1,
+  "checks": [
+    {
+      "name": "check_ethSendWithinLimitsSucceeds",
+      "result": "PASS",
+      "expected_fail": false,
+      "as_expected": true
+    },
+    {
+      "name": "check_ethTwoSendsWithinLimits",
+      "result": "PASS",
+      "expected_fail": false,
+      "as_expected": true
+    },
+    {
+      "name": "check_knownViolation_rolling24h",
+      "result": "FAIL",
+      "expected_fail": true,
+      "as_expected": true
+    },
+    {
+      "name": "check_remainingTodayAfterOneSend",
+      "result": "PASS",
+      "expected_fail": false,
+      "as_expected": true
+    },
+    {
+      "name": "check_tokenRemainingTodayAfterOneSend",
+      "result": "PASS",
+      "expected_fail": false,
+      "as_expected": true
+    },
+    {
+      "name": "check_tokenTwoSendsWithinLimits",
+      "result": "PASS",
+      "expected_fail": false,
+      "as_expected": true
+    }
+  ],
+  "status": "pass",
+  "evidence": "benchmarks/onchain/results/c3_halmos.txt"
+}

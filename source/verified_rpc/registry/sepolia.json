@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "chainId": 11155111,
+  "note": "Initial coverage, not a list of everything an operation reads (plan 5.3). Addresses are the candidates in wallet/assets.sepolia.json. Code hashes and proxy implementations were read from this crawler's verified state at Sepolia block 12257496 (2026-12-02), with no execution provider. A registered contract with other code, or a proxy pointing at another implementation, refuses the operation until this file is updated.",
+  "contracts": [
+    {"name": "USDC (Circle test token, proxy)", "role": "token", "address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238", "coverage": "account",
+     "codeHash": "0xcd3f29e2ea9c61dadd48bfeaf8b2884b6de9dfee7bf45329452c4c33d0868ceb",
+     "implementation": {"slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3", "address": "0xda317c1d3e835dd5f1be459006471acaa1289068"}},
+    {"name": "USDC implementation", "role": "token", "address": "0xda317c1d3e835dd5f1be459006471acaa1289068", "coverage": "account",
+     "codeHash": "0xf4898b096a273d86cda13cce6503404da4005565fae6026a94919b231229d85b"},
+    {"name": "WETH", "role": "token", "address": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14", "coverage": "account",
+     "codeHash": "0xc864e10689f2da18833652a3b075d43106e87f0f90d95ee64f6f0b33bc026083"},
+    {"name": "Uniswap V3 factory", "role": "swap", "address": "0x0227628f3f023bb0b980b67d528571c95c6dac1c", "coverage": "account",
+     "codeHash": "0xacb5afea1f8877239fadd30358add13f2f9d4fb80175402c686d392295224fef"},
+    {"name": "Uniswap V3 SwapRouter02", "role": "swap", "address": "0x3bfa4769fb09eefc5a80d6e87c3b9c650f7ae48e", "coverage": "account",
+     "codeHash": "0xe7f98ee73dfe6d5c96cbf8936920f496b1b82f24326d6a415b4144a2252271de"},
+    {"name": "Uniswap V3 QuoterV2", "role": "swap", "address": "0xed1f6473345f45b75f8179591dd5ba1888cf2fb3", "coverage": "account",
+     "codeHash": "0xe4068c0e5f3f2d9980793dd4314d2222dca27d03fd999cb5dca580fd90ceea0e"},
+    {"name": "Uniswap V3 pool USDC/WETH 0.3%", "role": "swap", "address": "0x6ce0896eae6d4bd668fde41bb784548fb8f59b50", "coverage": "whole",
+     "codeHash": "0xabc68deb7d5a32706cf736ea5d662949f81b9f7552950b0630aef3d2eec4abcd"}
+  ],
+  "derivation": {
+    "maxMappingIndex": 64,
+    "structOffsets": 2,
+    "namespacedBases": [
+      "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00"
+    ]
+  }
+}

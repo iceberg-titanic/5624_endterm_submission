@@ -1,0 +1,395 @@
+   Compiling tokio v1.54.1
+   Compiling tokio-util v0.7.14
+   Compiling reth-network-peers v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling tower v0.5.2
+   Compiling tokio-rustls v0.26.2
+   Compiling hickory-net v0.26.3
+   Compiling tokio-socks v0.5.3
+   Compiling tokio-tungstenite v0.24.0
+   Compiling reth-chainspec v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-network-types v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling tokio-stream v0.1.17
+   Compiling h2 v0.4.21
+   Compiling reth-metrics v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling delay_map v0.4.1
+   Compiling tower-http v0.6.11
+   Compiling reth-tasks v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-eth-wire-types v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-storage-api v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling discv5 v0.10.4 (https://github.com/sigp/discv5?rev=7663c00#7663c00e)
+   Compiling sqlx-core v0.8.6
+   Compiling reth-tokio-util v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-ecies v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling hickory-resolver v0.26.3
+   Compiling reth-evm v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-trie v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-evm-ethereum v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-network-p2p v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-chain-state v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling hyper v1.12.0
+   Compiling reth-network-api v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-transaction-pool v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling hyper-util v0.1.21
+   Compiling reth-discv5 v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling hyper-rustls v0.27.5
+   Compiling reqwest v0.13.5
+   Compiling sqlx-postgres v0.8.6
+   Compiling reth-dns-discovery v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-eth-wire v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reqwest v0.12.15
+   Compiling axum v0.7.9
+   Compiling reth-net-nat v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling reth-discv4 v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling sqlx v0.8.6
+   Compiling reth-network v2.10.0 (https://github.com/paradigmxyz/reth?tag=v2.10.0#f5192ac7)
+   Compiling eth-p2p-crawler v0.1.0 (<repo>\rpc-handler)
+warning: method `seed_empty_block` is never used
+    --> src\bal.rs:2194:12
+     |
+1726 | impl BalSync {
+     | ------------ method in this implementation
+...
+2194 |     pub fn seed_empty_block(&self, header: &ExecHead) {
+     |            ^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `state` and `with_state` are never used
+  --> src\evm\strict_transfer.rs:58:19
+   |
+48 | impl PreparedTransfer {
+   | --------------------- methods in this implementation
+...
+58 |     pub(crate) fn state(&self) -> &PreparedState {
+   |                   ^^^^^
+...
+64 |     pub(crate) fn with_state(&self, db: PreparedState) -> Self {
+   |                   ^^^^^^^^^^
+
+warning: field `connections` is never read
+  --> src\net_tests.rs:29:5
+   |
+27 | struct Server {
+   |        ------ field in this struct
+28 |     port: u16,
+29 |     connections: Arc<AtomicUsize>,
+   |     ^^^^^^^^^^^
+
+warning: methods `connections` and `direct` are never used
+  --> src\net_tests.rs:48:8
+   |
+32 | impl Server {
+   | ----------- methods in this implementation
+...
+48 |     fn connections(&self) -> usize {
+   |        ^^^^^^^^^^^
+...
+53 |     fn direct(&self, path: &str) -> String {
+   |        ^^^^^^
+
+warning: field `listener` is never read
+   --> src\net_tests.rs:126:5
+    |
+123 | pub(crate) struct Proxy {
+    |                   ----- field in this struct
+...
+126 |     listener: JoinHandle<()>,
+    |     ^^^^^^^^
+
+warning: method `stop` is never used
+   --> src\net_tests.rs:148:14
+    |
+129 | impl Proxy {
+    | ---------- method in this implementation
+...
+148 |     async fn stop(self) {
+    |              ^^^^
+
+warning: methods `with_contract` and `with_accounts` are never used
+    --> src\snap.rs:1441:16
+     |
+1440 |     impl Server {
+     |     ----------- methods in this implementation
+1441 |         pub fn with_contract(mut self, balance: U256, code: Bytes) -> Self {
+     |                ^^^^^^^^^^^^^
+...
+1450 |         pub fn with_accounts(mut self, accounts: impl IntoIterator<Item = (B256, TrieAccount)>) -> Self {
+     |                ^^^^^^^^^^^^^
+
+warning: method `seed` is never used
+   --> src\eth_data.rs:143:12
+    |
+135 | impl EthData {
+    | ------------ method in this implementation
+...
+143 |     pub fn seed(&self, block: VerifiedBlock) {
+    |            ^^^^
+
+warning: `eth-p2p-crawler` (bin "eth-p2p-crawler" test) generated 8 warnings
+    Finished `release` profile [optimized] target(s) in 1m 46s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src\main.rs (target\release\deps\eth_p2p_crawler-963f4836cf57b2bd.exe)
+
+running 257 tests
+test api::tests::a_deliberately_exposed_listener_accepts_its_addresses_but_still_no_domains ... ok
+test api::tests::scripts_and_allowed_extensions_pass ... ok
+test api::tests::web_pages_and_rebound_domains_are_refused ... ok
+test bal::tests::a_catch_up_that_applies_nothing_for_the_stall_limit_restarts_the_state ... ok
+test bal::tests::a_log_range_past_the_served_block_is_refused_not_cut_short ... ok
+test api::tests::wildcard_and_partial_origins_are_refused_in_the_configuration ... ok
+test bal::tests::block_access_list_must_match_the_header_commitment ... ok
+test bal::tests::archive_rows_that_do_not_link_are_refused ... ok
+test bal::tests::block_receipts_accept_a_bare_block_hash_like_geth ... ok
+test bal::tests::block_selectors_name_one_block_or_none ... ok
+test bal::tests::bloom_prefilter_never_skips_a_matching_block ... ok
+test bal::tests::headers_are_accepted_only_as_a_hash_linked_chain ... ok
+test bal::tests::headers_requested_by_number_must_start_there_and_link_downwards ... ok
+test bal::tests::a_header_batch_no_peer_answered_is_asked_again ... ok
+test bal::tests::headers_of_another_chain_are_never_accepted_for_a_log_range ... ok
+test bal::tests::a_log_range_below_the_history_is_tied_to_the_verified_chain ... ok
+test bal::tests::headers_of_another_chain_never_enter_the_history_archive ... ok
+test bal::tests::healing::a_false_empty_storage_reply_never_yields_completeness ... ok
+test bal::tests::an_archive_batch_that_never_committed_is_absent_after_a_kill ... ok
+test bal::tests::hedging::a_slow_peer_is_hedged_after_its_delay_and_the_first_valid_answer_wins ... ok
+test bal::tests::hedging::an_invalid_answer_moves_on_at_once_and_penalizes_the_peer ... ok
+test bal::tests::hedging::peers_that_lack_the_block_are_not_penalized_and_the_reason_is_kept ... ok
+test bal::tests::healing::a_lifecycle_wipe_between_anchor_and_pinned_block_stops_healing ... ok
+test bal::tests::lag_is_measured_when_the_head_is_known_and_estimated_from_time_otherwise ... ok
+test bal::tests::latency_summary_reports_median_and_p95 ... ok
+test bal::tests::healing::a_wipe_between_the_served_root_and_the_target_never_publishes_completeness ... ok
+test bal::tests::new_heads_connect_by_extension_or_common_ancestor ... ok
+test bal::tests::healing::a_reply_proven_against_another_root_is_rejected ... ok
+test bal::tests::hedging::silent_peers_are_bounded_in_flight_and_in_total ... ok
+test beacon::tests::a_failed_primary_is_skipped_until_its_cooldown_passes ... ok
+test beacon::tests::an_event_update_parses_and_verifies_like_a_fetched_one ... ok
+test bal::tests::healing::completeness_is_published_at_the_served_root_when_the_target_root_is_never_served ... ok
+test beacon::tests::period_updates_are_fetched_only_when_needed_and_stale_ones_skipped ... ok
+test beacon::tests::bootstrap_must_match_the_trusted_checkpoint ... ok
+test bal::tests::healing::unavailable_tip_storage_restarts_at_ancestor_and_checks_target_root ... ok
+test beacon::tests::earlier_finality_is_verified_but_not_required ... ok
+test beacon::tests::server_sent_events_are_taken_by_topic_with_their_data_and_partial_events_kept ... ok
+test chain::tests::current_discovery_seeds_have_valid_signatures_and_udp_ports ... ok
+test beacon::tests::real_sepolia_updates_yield_a_verified_execution_head ... ok
+test chain::tests::sepolia_fork_ids_match_independent_crc_vectors ... ok
+test config::tests::keys_appended_to_the_sepolia_profile_stay_top_level ... ok
+test config::tests::nat_accepts_only_router_or_fixed_addresses ... ok
+test config::tests::custom_genesis_and_hoodi_are_resolved_without_mainnet_fallback ... ok
+test bal::tests::healing::an_expired_pivot_advances_and_earlier_pages_are_healed_with_bals ... ok
+test config::tests::sepolia_config_selects_testnet_and_automatic_seeds ... ok
+test config::tests::the_strict_iceberg_profile_contacts_no_execution_endpoint_and_keeps_its_own_state ... ok
+test config::tests::tor_enabled_false_from_the_app_also_turns_broadcast_off ... ok
+test config::tests::the_iceberg_profile_is_the_sepolia_profile_with_its_own_state_files ... ok
+test dial_backoff::tests::a_peer_that_is_full_is_not_redialed_for_minutes_while_others_stay_due ... ok
+test dial_backoff::tests::a_useful_session_resets_but_an_excluded_peer_is_left_alone ... ok
+test config::tests::tor_refuses_remote_proxies_and_plain_http_upstreams ... ok
+test dial_backoff::tests::dials_that_never_connect_back_off_exponentially_up_to_a_cap ... ok
+test dial_backoff::tests::reasons_map_to_classes ... ok
+test beacon::tests::tampered_optimistic_updates_are_rejected ... ok
+test discovery::tests::an_altered_copy_is_refused ... ok
+test discovery::tests::a_changed_list_does_not_verify ... ok
+test discovery::tests::live_github_lists_verify ... ignored
+test discovery::tests::live_github_over_tor_lists_verify ... ignored
+test discovery::tests::rejects_keys_that_are_not_node_ids ... ok
+test discovery::tests::small_trees_match_the_go_ethereum_shape ... ok
+test discovery::tests::tells_entry_lookups_from_root_lookups ... ok
+test discovery::tests::answers_root_and_entries_and_falls_through_a_broken_copy ... ok
+test discovery::tests::the_rebuilt_tree_carries_the_foundations_signature ... ok
+test config::tests::network_specs_have_distinct_ids_and_seeds ... ok
+test discovery::tests::the_dns_book_keeps_each_peer_once_and_stays_bounded ... ok
+test eth_data::tests::receipts_are_verified_without_the_body ... ok
+test eth_data::tests::empty_blocks_are_verified_and_commitment_tampering_is_rejected ... ok
+test evm::operations::tests::declared_dependencies_cover_the_wallet_slots_and_every_account ... ok
+test evm::operations::tests::only_approved_deployments_selectors_and_shapes_resolve ... ok
+test evm::operations::tests::prepared_state_never_turns_a_gap_into_zero ... ok
+test discovery::tests::reth_accepts_the_served_tree_and_yields_its_peers ... ok
+test eth_data::tests::blocks_stop_counting_as_queued_when_their_fetch_is_cancelled ... ok
+test bal::tests::healing::healed_pages_that_do_not_match_the_final_root_are_never_marked_complete ... ok
+test bal::tests::watched::a_baseline_uses_the_watching_wallets_circuit_or_one_of_the_addresss_own ... ok
+test evm::tests::access_lists_keep_slots_of_excluded_contracts ... ok
+test bal::tests::healing::values_proven_below_the_layered_state_are_rolled_forward_through_retained_bals ... ok
+test evm::tests::a_known_nonce_is_reported_only_while_the_state_is_served ... ok
+test bal::tests::a_crash_inside_an_archive_batch_leaves_the_run_unchanged_and_resumable ... ok
+test evm::tests::access_list_execution_zeroes_base_fee_only_for_fee_free_calls ... ok
+test evm::tests::a_retained_older_block_is_answered_locally_at_that_block ... ok
+test evm::tests::access_lists_preserve_unused_entries_and_meter_them ... ok
+test evm::tests::cold_work_past_the_budget_is_forwarded_or_refused ... ok
+test evm::tests::cold_misses_are_verified_once_and_warm_requests_stay_local ... ok
+test evm::tests::an_older_block_above_the_newest_verified_one_is_not_answered ... ok
+test evm::tests::estimate_searches_in_memory_and_its_result_is_sufficient ... ok
+test bal::tests::the_history_archive_follows_finality_and_grows_down_as_one_linked_run ... ok
+test evm::tests::fee_free_calls_read_a_zero_base_fee_and_estimates_the_real_one ... ok
+test evm::tests::generated_access_lists_charge_the_same_gas_with_legacy_price_fields ... ok
+test evm::tests::other_estimates_follow_the_reference_search ... ok
+test evm::tests::revert_reasons_are_decoded ... ok
+test evm::tests::requests_that_cannot_be_answered_exactly_are_forwarded ... ok
+test evm::tests::sepolia_execution_rules_follow_the_fork_schedule ... ok
+test evm::tests::proven_state_is_kept_and_only_watched_rows_are_pinned ... ok
+test evm::tests::reverts_return_their_data ... ok
+test evm::tests::proof_endpoints_are_asked_only_for_state_peers_could_not_provide ... ok
+test evm::tests::transfers_that_run_no_code_are_estimated_exactly ... ok
+test evm::tests::verified_blocks_update_reads_and_execution_without_lookups ... ok
+test evm::tests::watched_reads_make_no_outbound_calls_when_synced ... ok
+test bal::tests::healing::a_storage_scan_over_the_staged_byte_cap_stops_at_the_target_and_at_an_ancestor ... ok
+test evm::tests::with_no_snap_peer_connected_the_endpoints_answer_at_once ... ok
+test flat_store::tests::a_crash_before_a_learn_commit_never_leaves_completeness_without_its_slots ... ok
+test evm::tests::without_endpoints_state_peers_cannot_provide_is_not_answered ... ok
+test flat_store::tests::a_crash_before_the_flatten_commit_leaves_neither_slots_nor_completeness ... ok
+test flat_store::tests::a_reset_hides_older_rows_at_once_and_flattens_delete_them ... ok
+test flat_store::tests::a_layer_tree_on_sqlite_reads_through_layers_and_disk ... ok
+test evm::tests::a_request_just_behind_waits_for_the_next_block_instead_of_forwarding ... ok
+test flat_store::tests::a_reset_is_atomic_and_hides_older_completeness_after_a_restart ... ok
+test flat_store::tests::cached_reads_follow_writes_and_wipes ... ok
+test flat_store::tests::a_wipe_that_fails_to_commit_keeps_coverage_and_one_that_commits_ends_it ... ok
+test flat_store::tests::data_block_and_epoch_survive_a_reopen_and_other_chains_are_refused ... ok
+test flat_store::tests::complete_coverage_persists_heals_and_is_invalidated_by_wipes ... ok
+test good_peers::tests::a_damaged_file_starts_empty ... ok
+test good_peers::tests::at_most_four_saved_peers_share_a_range_and_better_ones_replace_the_weakest ... ok
+test flat_store::tests::a_failed_flatten_changes_nothing ... ok
+test good_peers::tests::exploration_sometimes_tries_another_available_peer_first ... ok
+test good_peers::tests::hedge_delay_uses_p95_after_twenty_samples_within_bounds ... ok
+test good_peers::tests::failures_penalize_order_and_revoke_saved_peers ... ok
+test good_peers::tests::penalties_grow_and_are_capped ... ok
+test good_peers::tests::silence_counts_running_time_across_restarts_and_revokes_after_24_hours ... ok
+test good_peers::tests::the_previous_file_format_still_loads ... ok
+test heal::tests::accounts_take_each_later_field_change ... ok
+test heal::tests::ranges_heal_only_their_own_keys_and_refuse_lifecycle_changes ... ok
+test heal::tests::slots_follow_writes_and_a_wipe_makes_them_unknown_until_rewritten ... ok
+test evm::tests::an_estimate_stays_on_its_block_while_newer_blocks_are_published ... ok
+test good_peers::tests::peers_are_saved_reloaded_and_bounded ... ok
+test layers::tests::a_reorg_deeper_than_the_retained_layers_is_refused_not_served ... ok
+test layers::tests::apply_reorg_cap_and_snapshot_guard ... ok
+test layers::tests::a_reset_expires_snapshots_even_to_a_lower_anchor ... ok
+test layers::tests::block_hashes_come_from_the_snapshot_own_chain ... ok
+test layers::tests::complete_coverage_is_known_until_a_wipe ... ok
+test evm::tests::misses_are_found_first_and_fetched_together ... ok
+test layers::tests::coverage_learned_on_an_abandoned_branch_never_reaches_the_new_branch ... ok
+test layers::tests::complete_range_heals_through_bal_and_stops_at_lifecycle_wipe ... ok
+test layers::tests::history_outlives_layers_follows_reorgs_and_never_mixes_branches ... ok
+test layers::tests::pinned_old_branch_never_reads_new_branch_disk_values ... ok
+test layers::tests::reads_are_counted_by_where_they_were_answered ... ok
+test layers::tests::reset_starts_over_from_the_anchor_block ... ok
+test layers::tests::rule_1_and_2_last_entry_wins_and_empty_code_is_the_empty_hash ... ok
+test layers::tests::pinned_readers_keep_their_values_while_the_tree_reorgs_and_flattens ... ok
+test layers::tests::rule_3_possibly_destroyed_accounts_are_wiped_and_their_writes_not_trusted ... ok
+test layers::tests::rule_4_fields_merge_top_down_and_a_wipe_ends_the_storage_search ... ok
+test layers::tests::rule_5_learned_facts_go_to_their_block_or_are_discarded ... ok
+test flat_store::tests::eviction_keeps_pinned_rows_and_respects_the_budget ... ok
+test net::tests::a_cold_connection_is_opened_ahead_once_per_wallet_and_then_reused ... ok
+test net::tests::a_failure_that_is_not_a_timeout_is_neither_retried_nor_sent_directly ... ok
+test layers::tests::a_journal_restores_layers_and_learned_facts_only_on_the_same_disk ... ok
+test net::tests::a_shared_proof_lookup_uses_the_requesting_wallets_circuit ... ok
+test net::tests::a_rate_limited_or_blocked_exit_is_left_once_for_another ... ok
+test net::tests::a_403_with_a_json_rpc_error_keeps_the_circuit ... ok
+test net::tests::background_work_uses_the_wallets_key_or_the_addresss_own ... ok
+test net::tests::names_are_resolved_by_the_proxy_and_every_key_gets_its_own_circuit ... ok
+test net::tests::only_json_rpc_errors_count_as_the_services_answer ... ok
+test net::tests::only_this_module_builds_clients_or_spawns_raw_tasks ... ok
+test net::tests::a_slow_first_circuit_is_overtaken_and_the_faster_one_is_kept ... ok
+test evm::tests::the_budget_bounds_slow_providers ... ok
+test layers::tests::property_known_values_always_match_the_true_state ... ok
+test net::tests::the_first_attempt_is_not_abandoned_when_a_second_starts ... ok
+test net::tests::the_wallet_key_follows_spawned_tasks_and_blocking_threads ... ok
+test net::tests::hedged_attempts_end_at_the_limit_and_are_only_two ... ok
+test net::tests::wallet_keys_and_cookie_paths_are_parsed_strictly ... ok
+test owner::tests::a_running_process_is_alive_and_an_exited_one_is_not ... ok
+test owner::tests::no_owner_is_never_gone ... ok
+test proof_rpc::tests::a_block_that_left_the_verified_state_does_not_demote_endpoints ... ok
+test net::tests::the_retry_succeeds_when_only_the_first_circuit_hangs ... ok
+test net::tests::the_return_of_tor_is_reported ... ok
+test evm::tests::head_advancement_beyond_retention_does_not_invalidate_execution ... ok
+test proof_rpc::tests::every_provider_lying_fails_the_lookup ... ok
+test proof_rpc::tests::hosts_name_each_endpoint_once_without_its_path_or_key ... ok
+test proof_rpc::tests::an_endpoint_that_refuses_a_block_is_skipped_for_it_but_not_demoted ... ok
+test bal::tests::healing::a_stalled_acquisition_hits_its_deadline_and_publishes_nothing ... ok
+test proof_rpc::tests::each_lookup_is_one_request_and_lookups_rotate_providers ... ok
+test proof_rpc::tests::proofs_verify_and_tampering_is_detected ... ok
+test relay::tests::a_pending_nonce_is_raised_only_over_contiguous_pending_transactions ... ok
+test relay::tests::a_quiet_transaction_is_only_noted_never_stored_requested_or_asked_for ... ok
+test relay::tests::announcements_deduplicate_fetches_and_suppress_echoes ... ok
+test proof_rpc::tests::probing_disables_endpoints_on_another_chain ... ok
+test relay::tests::chain_isolation_expiry_and_disabled_mode ... ok
+test beacon::tests::primary_recovers_after_verified_bootstrap_from_fallback ... ok
+test relay::tests::local_and_received_share_gossip_without_echoes_or_duplicates ... ok
+test relay::tests::full_local_reserve_refuses_new_work_without_evicting_existing_entries ... ok
+test relay::tests::only_returned_bodies_are_observation_evidence_and_retirement_stops_gossip ... ok
+test relay::tests::staged_submission_cannot_gossip_until_durable_acceptance ... ok
+test relay::tests::stateless_relay_does_not_force_legacy_intrinsic_gas_floor ... ok
+test relay::tests::versions_have_matching_announcement_metadata ... ok
+test rpc::tests::accepts_sepolia_encoding_and_rejects_cross_network_submission ... ok
+test rpc::tests::accepts_signed_mainnet_transaction ... ok
+test rpc::tests::forwarded_latest_state_requests_are_pinned_to_the_served_block ... ok
+test rpc::tests::receipts_are_looked_up_only_once_the_sender_nonce_has_passed ... ok
+test rpc::tests::rejects_malformed_transactions ... ok
+test rpc::tests::rejects_oversized_input ... ok
+test rpc::tests::rejects_wrong_chain_and_trailing_bytes ... ok
+test rpc::tests::simulation_backends_are_loopback_only_and_cannot_target_the_listener ... ok
+test relay::tests::local_reserve_promotes_received_bodies_and_mixes_priority_batches ... ok
+test rpc_metrics::source::tests::each_request_keeps_its_own_marker_and_the_weakest_source_wins ... ok
+test proof_rpc::tests::a_session_deadline_bounds_retries_and_jitter ... ok
+test rpc_metrics::tests::monitoring_does_not_count_itself_and_history_is_bounded ... ok
+test snap::tests::a_bucket_holds_its_key_and_spans_the_masked_bits ... ok
+test snap::tests::a_range_that_leaves_out_the_key_is_rejected ... ok
+test net::tests::a_timeout_is_retried_once_on_a_new_circuit_and_never_goes_direct ... ok
+test snap::tests::a_dropped_slot_is_rejected ... ok
+test rpc::tests::the_journal_keeps_which_wallet_submitted_a_transaction ... ok
+test net::tests::retries_and_later_requests_share_one_deadline ... ok
+test snap::tests::eth_get_proof_paths_are_extracted_from_range_proofs_and_verify ... ok
+test snap::tests::exact_account_presence_absence_neighbour_and_tampering ... ok
+test snap::tests::an_invalid_peer_is_excluded_and_an_honest_one_answers ... ok
+test snap::tests::complete_storage_pages_are_proven_and_checked_against_the_root ... ok
+test snap::tests::masked_ranges_prove_presence_absence_and_where_to_continue ... ok
+test snap::tests::negotiation_picks_the_highest_shared_snap_version ... ok
+test snap::tests::masked_account_reads_never_name_the_account ... ok
+test snap::tests::sessions_measure_outages_and_recovery ... ok
+test snap::tests::slim_encoding_and_code_integrity ... ok
+test snap::tests::storage_presence_absence_complete_and_wrong_root ... ok
+test snap::tests::the_density_estimate_targets_the_bucket_size ... ok
+test snap::tests::unavailable_roots_are_not_penalized_and_are_reported_as_unavailable ... ok
+test proof_rpc::tests::wrong_answers_are_rejected_and_retried_on_another_provider ... ok
+test state_store::tests::an_older_schema_is_cleared_but_watches_are_kept ... ok
+test snap::tests::peers_that_stop_answering_are_left_alone_for_a_while ... ok
+test state_store::tests::headers_are_recorded_truncated_reset_and_pruned ... ok
+test snap::tests::a_slow_peer_is_hedged_and_the_first_valid_answer_wins ... ok
+test state_store::tests::watches_are_added_once_and_removed ... ok
+test state_store::tests::the_history_archive_is_stored_by_number_and_survives_a_state_rebuild ... ok
+test submissions::tests::a_failed_handoff_record_only_makes_a_retry_stricter ... ok
+test submissions::tests::a_failure_at_any_statement_of_a_strict_admission_leaves_no_partial_operation ... ok
+test submissions::tests::accepted_submissions_persist_and_advance_nonce_exactly_once ... ok
+test submissions::tests::queue_source_is_not_duplicated_in_external_history ... ok
+test telemetry::tests::bounded_history_preserves_peer_identity_and_reports_lost_cursor ... ok
+test telemetry::tests::direction_totals_survive_event_expiry ... ok
+test submissions::tests::an_admission_in_flight_at_a_kill_is_absent_and_a_committed_one_is_delivery_unknown ... ok
+test snap::tests::identical_account_lookups_share_one_request ... ok
+test submissions::tests::strict_delivery_state_survives_restart_and_unrecorded_handoff_becomes_unknown ... ok
+test submissions::tests::strict_reservation_rolls_back_with_nonce_failure_and_survives_lost_reply ... ok
+test flat_store::tests::property_holds_on_the_sqlite_disk_layer ... ok
+test proof_rpc::tests::identical_lookups_share_one_request_and_others_run_at_once ... ok
+test relay::tests::cache_and_fetch_reservations_are_bounded ... ok
+test net::tests::this_computer_is_reached_directly_and_onion_names_only_over_tor ... ok
+test tor_broadcast::tests::candidates_are_snap_servers_only_saved_ones_first_each_once ... ok
+test tor_broadcast::tests::a_guard_that_expires_after_announcement_keeps_the_body_from_a_pulling_peer ... ok
+test tor_broadcast::tests::a_guard_that_refuses_stops_the_announcement ... ok
+test tor_broadcast::tests::the_fallback_head_states_the_current_forks ... ok
+test tor_broadcast::tests::the_prepared_bytes_are_the_signed_transaction ... ok
+test tor_snap::tests::a_forgotten_peer_loses_its_lease_and_another_is_taken ... ok
+test tor_snap::tests::a_status_report_inside_a_wallets_request_leases_nothing ... ok
+test tor_snap::tests::each_wallet_gets_its_own_sessions_and_cannot_use_another_wallets ... ok
+test tor_snap::tests::leases_stop_at_the_global_limit ... ok
+test tor_snap::tests::requests_without_a_wallet_get_no_tor_peers ... ok
+test tor_wire::tests::snap_ids_are_shifted_by_the_offset_and_back ... ok
+test tor_broadcast::tests::a_leased_session_carries_snap_requests_and_the_broadcast_reserve_is_kept ... ok
+test evm::tests::a_lagging_head_is_served_only_within_the_bound ... ok
+test tor_broadcast::tests::a_connect_that_hangs_is_retried_on_a_second_circuit ... ok
+test tor_broadcast::tests::a_request_the_peer_does_not_answer_times_out_without_ending_the_lease ... ok
+test evm::tests::staleness_bounds_differ_by_request_class_and_forwards_say_why ... ok
+test tor_broadcast::tests::nothing_is_dialed_or_sent_while_tor_is_not_in_use ... ok
+test tor_broadcast::tests::an_announced_transaction_is_pulled_with_its_exact_bytes_over_tor ... ok
+test tor_broadcast::tests::crawlers_are_never_used_and_nothing_is_announced_without_a_session ... ok
+test tor_broadcast::tests::a_guard_that_expires_after_announcement_keeps_the_body_from_a_silent_peer ... ok
+test tor_broadcast::tests::a_peer_that_does_not_ask_is_sent_the_body_after_the_timeout ... ok
+test snap::tests::a_silent_peer_is_skipped_and_the_others_answer ... ok
+
+test result: ok. 255 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.40s
+

@@ -1,0 +1,14 @@
+[package]
+name = "openrouter-http"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Byte-exact HTTP/1.1 requests and response parsing for the OpenRouter key API. No IO."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+zeroize = { workspace = true }

@@ -1,0 +1,360 @@
+{
+  "tool": "slither",
+  "command": "slither . --filter-paths 'lib/|test/' (from contracts/)",
+  "returncode": 4294967295,
+  "success": true,
+  "by_impact": {
+    "High": 2,
+    "Medium": 12,
+    "Low": 25,
+    "Informational": 16
+  },
+  "by_check": {
+    "arbitrary-send-eth": 2,
+    "incorrect-equality": 8,
+    "uninitialized-local": 2,
+    "unused-return": 2,
+    "missing-zero-check": 4,
+    "calls-loop": 3,
+    "reentrancy-events": 1,
+    "timestamp": 17,
+    "assembly": 4,
+    "cyclomatic-complexity": 3,
+    "low-level-calls": 9
+  },
+  "results": [
+    {
+      "check": "arbitrary-send-eth",
+      "impact": "High",
+      "confidence": "Medium",
+      "description": "PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128) sends eth to arbitrary user"
+    },
+    {
+      "check": "arbitrary-send-eth",
+      "impact": "High",
+      "confidence": "Medium",
+      "description": "PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347) sends eth to arbitrary user"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses a dangerous strict equality:"
+    },
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses a dangerous strict equality:"
+    },
+    {
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "description": "PolicyWallet.depositToVault(uint256,bytes).viaSession (src/PolicyWallet.sol#606) is a local variable never initialized"
+    },
+    {
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "description": "PolicyWallet.execute(address,uint256).viaSession (src/PolicyWallet.sol#364) is a local variable never initialized"
+    },
+    {
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) ignores return value by ISwapRouter02(router).exactInputSingle(ISwapRouter02.ExactInputSingleParams({tokenIn:inT,tokenOut:outT,fee:fee,recipient:address(this),amountIn:amountIn,amountOutMinimum:minOut,sqrtPrice"
+    },
+    {
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "description": "PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) ignores return value by (None,None,None,None,None,hf) = IAavePool(pool).getUserAccountData(address(this)) (src/PolicyWallet.sol#547-548)"
+    },
+    {
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.setGuardian(address).g (src/PolicyWallet.sol#804) lacks a zero-check on :"
+    },
+    {
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "IcebergNFT.constructor(address,address,string,string,uint32).minter_ (src/IcebergNFT.sol#47-48) lacks a zero-check on :"
+    },
+    {
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "IcebergNFT.setMinter(address).minter_ (src/IcebergNFT.sol#62) lacks a zero-check on :"
+    },
+    {
+      "check": "missing-zero-check",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "IcebergNFT.safeTransferFrom(address,address,uint256,bytes).from (src/IcebergNFT.sol#164) lacks a zero-check on :"
+    },
+    {
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) has external calls inside a loop: (ok,ret) = address(this).delegatecall(calls[i]) (src/PolicyWallet.sol#941-944)"
+    },
+    {
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)"
+    },
+    {
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PrivateVault._hash(uint256,uint256) (src/PrivateVault.sol#130-135) has external calls inside a loop: hasher.poseidon((left,right)) (src/PrivateVault.sol#133)"
+    },
+    {
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "Reentrancy in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.createMandate(address,uint128,uint64,uint32,uint64) (src/PolicyWallet.sol#666-684) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet._checkAndRecordSessionSpend(address,uint256) (src/PolicyWallet.sol#378-385) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.remainingToday() (src/PolicyWallet.sol#586-590) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.cancelQueued(uint256) (src/PolicyWallet.sol#767-778) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet._spender() (src/PolicyWallet.sol#414-422) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet._recordTokenSpend(address,uint256) (src/PolicyWallet.sol#422-435) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.depositToVault(uint256,bytes) (src/PolicyWallet.sol#600-622) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.tokenRemainingToday(address) (src/PolicyWallet.sol#574-582) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.mandateDue(uint256) (src/PolicyWallet.sol#727-733) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "IcebergNFT.mint(bytes) (src/IcebergNFT.sol#82-96) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet._recordEthSpend(uint256) (src/PolicyWallet.sol#398-407) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.cancelMandate(uint256) (src/PolicyWallet.sol#711-723) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "IcebergNFT.mintsLeftToday() (src/IcebergNFT.sol#73-78) uses timestamp for comparisons"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "PolicyWallet.vaultRemainingToday() (src/PolicyWallet.sol#623-630) uses timestamp for comparisons"
+    },
+    {
+      "check": "assembly",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761) uses assembly"
+    },
+    {
+      "check": "assembly",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946) uses assembly"
+    },
+    {
+      "check": "assembly",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "IcebergNFT._write(bytes) (src/IcebergNFT.sol#179-182) uses assembly"
+    },
+    {
+      "check": "assembly",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "IcebergNFT.tokenURI(uint256) (src/IcebergNFT.sol#111-120) uses assembly"
+    },
+    {
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "PolicyWallet.swap(address,address,uint256,uint256,uint256) (src/PolicyWallet.sol#458-489) has a high cyclomatic complexity (14)."
+    },
+    {
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "PolicyWallet.constructor(address,address,uint64,uint128,uint128,address[],uint256,address,uint256,PolicyWallet.TokenInit[],PolicyWallet.VenueInit) (src/PolicyWallet.sol#288-318) has a high cyclomatic complexity (12)."
+    },
+    {
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "PolicyWallet._lend(uint8,address,uint256) (src/PolicyWallet.sol#518-552) has a high cyclomatic complexity (15)."
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PrivateVault.withdraw(uint256[2],uint256[2][2],uint256[2],uint256,uint256,address) (src/PrivateVault.sol#106-128):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet.multicall(bytes[]) (src/PolicyWallet.sol#939-946):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet.execute(address,uint256) (src/PolicyWallet.sol#359-378):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet._balanceOf(address) (src/PolicyWallet.sol#559-565):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in IcebergNFT.safeTransferFrom(address,address,uint256,bytes) (src/IcebergNFT.sol#161-172):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet.executeQueued(uint256,bytes) (src/PolicyWallet.sol#751-761):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet.triggerMandate(uint256) (src/PolicyWallet.sol#688-709):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet._forward(address,uint256) (src/PolicyWallet.sol#344-347):"
+    },
+    {
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "description": "Low level call in PolicyWallet._tokenCall(address,bytes) (src/PolicyWallet.sol#553-559):"
+    }
+  ],
+  "status": "ran",
+  "evidence": "benchmarks/onchain/results/c4_slither.txt",
+  "triage": "benchmarks/onchain/results/c3_c4_triage.md"
+}

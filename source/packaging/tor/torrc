@@ -1,0 +1,32 @@
+# TUNABLE PARAMETERS: every setting of the Tor client Iceberg's RPC Handler uses.
+# Tor 0.4.8 or newer. Setup and verification: packaging/tor/README.md.
+#
+# The ports must match tor_socks_addr and tor_control_addr in the crawler
+# profile. 9150/9151 are also Tor Browser's ports: if it runs on this computer,
+# change both here and in the profile, or the crawler will use its Tor.
+
+# Local only. IsolateSOCKSAuth (Tor's default, stated because the crawler
+# depends on it) puts each SOCKS username and password on its own circuits.
+SocksPort 127.0.0.1:9150 IsolateSOCKSAuth
+# The crawler asks here whether Tor is bootstrapped.
+ControlPort 127.0.0.1:9151
+CookieAuthentication 1
+
+# Client only: never relay other people's traffic.
+ClientOnly 1
+
+# DataDirectory is given on the command line (make tor-run). Keep it between
+# runs: the entry guards must stay the same, and the cached directory makes
+# Tor start in seconds.
+
+# Latency.
+# Choose stable relays for the long-lived HTTPS connections.
+LongLivedPorts 443
+# Keep using a circuit with the same credentials for 30 minutes.
+MaxCircuitDirtiness 1800
+# Split streams over two paths where the exit supports it, preferring latency.
+ConfluxEnabled auto
+ConfluxClientUX latency
+
+# Deliberately unset, because each trades anonymity for speed: ExitNodes,
+# single-hop modes, and a shorter or fixed CircuitBuildTimeout.

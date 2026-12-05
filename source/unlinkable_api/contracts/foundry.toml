@@ -1,0 +1,21 @@
+# TUNABLE PARAMETERS
+# ffi: tests call the Node prover in ../circuits (needs `npm run build` there).
+# fs_permissions: tests read the generated Poseidon bytecode; Deploy.s.sol writes ./deployments.
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+ffi = true
+fs_permissions = [
+    { access = "read", path = "./src/generated" },
+    { access = "read-write", path = "./deployments" },
+]
+
+# Generated and vendored code is not linted.
+[lint]
+lint_on_build = false

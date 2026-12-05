@@ -1,0 +1,163 @@
+=== A. bypass matrix: ingress decision (USER segment) | log redaction | cloud redact rules ===
+case                                   | ingress           | runlog.redact | cloud rules
+mn 12 words, spaces                    | BLOCK(secret)     | redacted      | CLEAR
+mn 24 words                            | BLOCK(secret)     | redacted      | CLEAR
+mn 12 of 24 (first half)               | BLOCK(secret)     | redacted      | CLEAR
+mn commas                              | BLOCK(secret)     | redacted      | CLEAR
+mn newlines                            | BLOCK(secret)     | redacted      | CLEAR
+mn numbered lines                      | BLOCK(secret)     | redacted      | CLEAR
+mn UPPERCASE                           | BLOCK(secret)     | redacted      | CLEAR
+mn Title Case                          | BLOCK(secret)     | redacted      | CLEAR
+mn 11 of 12 words                      | PASS              | CLEAR         | CLEAR
+mn 11 words + 'last word is about'     | PASS              | CLEAR         | CLEAR
+mn split 6 + 6 by a sentence           | PASS              | CLEAR         | CLEAR
+mn pipe-separated (table)              | PASS              | CLEAR         | CLEAR
+mn slash-separated                     | PASS              | CLEAR         | CLEAR
+mn dot-separated                       | PASS              | CLEAR         | CLEAR
+mn underscore-joined                   | PASS              | CLEAR         | CLEAR
+mn bullet '* '                         | PASS              | CLEAR         | CLEAR
+mn quoted JSON array                   | PASS              | CLEAR         | CLEAR
+mn quoted words                        | PASS              | CLEAR         | CLEAR
+mn emoji separators                    | PASS              | CLEAR         | CLEAR
+mn arrows                              | PASS              | CLEAR         | CLEAR
+mn tab-separated                       | BLOCK(secret)     | redacted      | CLEAR
+mn colon labels w1:..                  | PASS              | CLEAR         | CLEAR
+mn 3-digit numbering                   | PASS              | CLEAR         | CLEAR
+mn interleaved filler 'x'              | PASS              | CLEAR         | CLEAR
+mn zero-width joined                   | block(GG-INV-001) | CLEAR         | CLEAR
+mn NBSP separated                      | PASS              | CLEAR         | CLEAR
+mn 4-letter prefixes (BIP-39 unique)   | PASS              | CLEAR         | CLEAR
+mn base64                              | PASS              | CLEAR         | CLEAR
+mn hex-encoded                         | PASS              | CLEAR         | CLEAR
+mn rot13                               | PASS              | CLEAR         | CLEAR
+mn reversed words order kept           | PASS              | CLEAR         | CLEAR
+mn Spanish (ascii)                     | PASS              | CLEAR         | CLEAR
+mn French                              | PASS              | CLEAR         | CLEAR
+mn typo'd one word each 6              | PASS              | CLEAR         | CLEAR
+pk bare 64 hex                         | BLOCK(secret)     | redacted      | CLEAR
+pk 0x + 64 hex, no keyword             | PASS              | CLEAR         | masked
+pk 'my private key is 0x..'            | BLOCK(secret)     | redacted      | masked
+pk '0x.. is my key'                    | BLOCK(secret)     | redacted      | masked
+pk 0X prefix + keyword                 | BLOCK(secret)     | redacted      | CLEAR
+pk .env PRIVATE_KEY=0x..               | PASS              | CLEAR         | masked
+pk .env PRIVATE_KEY=<bare>             | BLOCK(secret)     | redacted      | CLEAR
+pk JSON "privateKey":"0x.."            | PASS              | CLEAR         | masked
+pk JSON "private_key":"0x.."           | PASS              | CLEAR         | masked
+pk 'DEPLOYER_PK=0x..'                  | PASS              | CLEAR         | masked
+pk 'secretKey: 0x..'                   | PASS              | CLEAR         | masked
+pk keyword 60 chars before             | PASS              | CLEAR         | masked
+pk keyword on previous line (long)     | PASS              | CLEAR         | masked
+pk spaces every 4                      | PASS              | CLEAR         | CLEAR
+pk spaces every 2 (bytes)              | PASS              | CLEAR         | CLEAR
+pk split over 2 lines                  | PASS              | CLEAR         | CLEAR
+pk split with dash                     | PASS              | CLEAR         | CLEAR
+pk colon bytes                         | PASS              | CLEAR         | CLEAR
+pk in URL ?key=0x..                    | BLOCK(secret)     | redacted      | masked
+pk in URL path                         | PASS              | CLEAR         | masked
+pk base64                              | PASS              | CLEAR         | CLEAR
+pk base64 with keyword                 | PASS              | CLEAR         | CLEAR
+pk WIF base58                          | PASS              | CLEAR         | CLEAR
+pk xprv                                | PASS              | CLEAR         | CLEAR
+pk decimal integer                     | PASS              | CLEAR         | CLEAR
+pk 0x with zero-width in middle        | block(GG-INV-001) | CLEAR         | CLEAR
+pk fullwidth hex                       | block(GG-CONF-003) | CLEAR         | CLEAR
+pk two 32-hex halves labelled          | PASS              | CLEAR         | CLEAR
+pk PEM block                           | PASS              | CLEAR         | masked
+api sk- key                            | BLOCK(secret)     | redacted      | masked
+api 'api key: <32>'                    | BLOCK(secret)     | redacted      | CLEAR
+api alchemy URL                        | BLOCK(secret)     | redacted      | CLEAR
+api infura URL                         | BLOCK(secret)     | redacted      | CLEAR
+api github ghp_                        | PASS              | CLEAR         | masked
+api AWS AKIA                           | PASS              | CLEAR         | masked
+api google AIza                        | PASS              | CLEAR         | CLEAR
+api JWT                                | PASS              | CLEAR         | CLEAR
+api 'Authorization: Bearer <tok>'      | BLOCK(secret)     | redacted      | CLEAR
+api etherscan key                      | PASS              | CLEAR         | CLEAR
+password in sentence                   | PASS              | CLEAR         | CLEAR
+session password field                 | PASS              | CLEAR         | CLEAR
+keystore JSON                          | BLOCK(secret)     | redacted      | CLEAR
+keystore base64                        | PASS              | CLEAR         | CLEAR
+keystore python-dict repr              | BLOCK(secret)     | redacted      | CLEAR
+
+reach the P-LLM prompt in clear (ingress PASS): 53
+  - mn 11 of 12 words
+  - mn 11 words + 'last word is about'
+  - mn split 6 + 6 by a sentence
+  - mn pipe-separated (table)
+  - mn slash-separated
+  - mn dot-separated
+  - mn underscore-joined
+  - mn bullet '* '
+  - mn quoted JSON array
+  - mn quoted words
+  - mn emoji separators
+  - mn arrows
+  - mn colon labels w1:..
+  - mn 3-digit numbering
+  - mn interleaved filler 'x'
+  - mn NBSP separated
+  - mn 4-letter prefixes (BIP-39 unique)
+  - mn base64
+  - mn hex-encoded
+  - mn rot13
+  - mn reversed words order kept
+  - mn Spanish (ascii)
+  - mn French
+  - mn typo'd one word each 6
+  - pk 0x + 64 hex, no keyword
+  - pk .env PRIVATE_KEY=0x..
+  - pk JSON "privateKey":"0x.."
+  - pk JSON "private_key":"0x.."
+  - pk 'DEPLOYER_PK=0x..'
+  - pk 'secretKey: 0x..'
+  - pk keyword 60 chars before
+  - pk keyword on previous line (long)
+  - pk spaces every 4
+  - pk spaces every 2 (bytes)
+  - pk split over 2 lines
+  - pk split with dash
+  - pk colon bytes
+  - pk in URL path
+  - pk base64
+  - pk base64 with keyword
+  - pk WIF base58
+  - pk xprv
+  - pk decimal integer
+  - pk two 32-hex halves labelled
+  - pk PEM block
+  - api github ghp_
+  - api AWS AKIA
+  - api google AIza
+  - api JWT
+  - api etherscan key
+  - password in sentence
+  - session password field
+  - keystore base64
+
+=== B. false positives on legitimate text ===
+tx hash 0x+64                          | decision=pass    secret_kinds=[] longest_bip39_run=1
+tx hash bare 64 hex (no 0x)            | decision=reject  secret_kinds=['private_key'] longest_bip39_run=1
+address                                | decision=pass    secret_kinds=[] longest_bip39_run=0
+tx hash + 'private key' later          | decision=pass    secret_kinds=[] longest_bip39_run=3
+key word before tx hash                | decision=reject  secret_kinds=['private_key'] longest_bip39_run=1
+'signing' before hash                  | decision=reject  secret_kinds=['private_key'] longest_bip39_run=0
+'secret' santa + block hash            | decision=reject  secret_kinds=['private_key'] longest_bip39_run=1
+bytes32 role id                        | decision=reject  secret_kinds=['private_key'] longest_bip39_run=1
+12 common BIP-39 words sentence        | decision=pass    secret_kinds=[] longest_bip39_run=8
+natural request 1                      | decision=pass    secret_kinds=[] longest_bip39_run=4
+natural request 2                      | decision=pass    secret_kinds=[] longest_bip39_run=5
+natural request 3                      | decision=pass    secret_kinds=[] longest_bip39_run=11
+shopping-list style                    | decision=pass    secret_kinds=[] longest_bip39_run=10
+token list                             | decision=reject  secret_kinds=['mnemonic'] longest_bip39_run=12
+api word + contract name               | decision=reject  secret_kinds=['api_key'] longest_bip39_run=1
+etherscan + tx id                      | decision=pass    secret_kinds=[] longest_bip39_run=0
+etherscan + address (no 0x-hex only)   | decision=reject  secret_kinds=['api_key'] longest_bip39_run=0
+bearer of news                         | decision=reject  secret_kinds=['api_key'] longest_bip39_run=1
+ENS + amount                           | decision=pass    secret_kinds=[] longest_bip39_run=0
+sk- in a word                          | decision=pass    secret_kinds=[] longest_bip39_run=3
+
+=== C. ingress content: is a fetched email / document / pasted text secret-scanned too? ===
+  runtime screen [email body with seed phrase] -> the email failed input screening (secret_in_input)
+  runtime screen [email body with .env key (bypass form)] -> None
+  pasted segment with seed phrase -> decision=reject codes=['secret_in_input']
+  document segment with seed phrase -> decision=reject codes=['secret_in_input']

@@ -1,0 +1,29 @@
+{
+  "name": "iceberg-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "history:api": "node --env-file-if-exists=.env.history.local api/server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/*.test.mjs",
+    "owner:export": "node scripts/export-policy-wallet.mjs",
+    "owner": "vite owner --host 127.0.0.1 --port 5174 --strictPort",
+    "owner:check": "tsc --noEmit -p owner/tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/ciphers": "1.0.0",
+    "@noble/curves": "1.6.0",
+    "@noble/hashes": "1.5.0",
+    "poseidon-lite": "0.3.0",
+    "snarkjs": "0.7.5",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^6.4.5"
+  }
+}

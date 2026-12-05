@@ -1,0 +1,20 @@
+{
+  "source": "NTX time",
+  "licence": "CC-BY-SA-4.0",
+  "hf_revision": "9ff952bb5e1099dc4705173ad57aabb4ad885137",
+  "file": "ntxt-EN-t.jsonl",
+  "file_sha256": "28b5a9f2caaefc572fb882d283bd7f455b462c8d4e3b14405a2e76d22bc827a1",
+  "rows": 955,
+  "rows_without_mention": 67,
+  "mention_types": {
+    "datetimeV2.daterange": 392,
+    "datetimeV2.date": 228,
+    "datetimeV2.datetimerange": 98,
+    "datetimeV2.datetime": 86,
+    "datetimeV2.timerange": 57,
+    "datetimeV2.duration": 55,
+    "datetimeV2.set": 51,
+    "datetimeV2.time": 49,
+    "datetimeV2.timezone": 1
+  }
+}

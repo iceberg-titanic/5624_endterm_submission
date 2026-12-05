@@ -1,0 +1,6 @@
+# Reviewed endpoint hosts embedded in the Iceberg build (plan 5.9 AB2).
+# One per line: host, then the reason it is not a path to a provider.
+github.com     Documentation links in dependency error and panic messages; never requested.
+docs.rs        Documentation links in dependency error messages; never requested.
+ipinfo.io      reth net-nat PublicIp resolver. Unreachable: config::nat_resolver accepts only none, upnp and extip:<ip> (tested in config.rs).
+icanhazip.com  reth net-nat PublicIp resolver, as above. The scanner may read it glued to the next string.

@@ -1,0 +1,28 @@
+[package]
+name = "openrouter-mpc"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "OpenRouter HTTP management protocol over two-party joint TLS (milestone M4, spec section 7.7)"
+
+[dependencies]
+anyhow = { workspace = true }
+joint-tls = { path = "../joint-tls" }
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88" }
+openrouter-http = { path = "../openrouter-http" }
+rand = "0.10"
+tokio = { workspace = true }
+zeroize = { workspace = true }
+
+[dev-dependencies]
+crypto_box = { workspace = true }
+delivery = { path = "../delivery" }
+futures = "0.3"
+mpz-common = { git = "https://github.com/privacy-scaling-explorations/mpz", rev = "23e2cc08ed11ae86d71f72fb968f1273d70c9e88", features = ["test-utils"] }
+rand_08 = { package = "rand", version = "0.8" }
+rustls = { workspace = true }
+rustls-pemfile = { workspace = true }
+serde_json = { workspace = true }
+tokio-rustls = { workspace = true }
+tokio-util = { version = "0.7", features = ["compat"] }

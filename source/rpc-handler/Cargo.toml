@@ -1,0 +1,135 @@
+[package]
+name = "eth-p2p-crawler"
+version = "0.1.0"
+edition = "2024"
+authors = ["Suyash Nayan"]
+description = "Ethereum P2P Network Crawler and Mempool Analyzer"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["ethereum", "p2p", "blockchain", "mempool", "crawler"]
+categories = ["cryptocurrency", "network-programming"]
+
+[workspace]
+
+[dependencies]
+reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-network = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-network-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-discv4 = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-dns-discovery = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-eth-wire = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+# Sessions of the Tor transaction broadcaster (broadcast.rs), outside the network manager.
+reth-ecies = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-network-peers = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false, features = ["secp256k1"] }
+tokio-socks = "0.5"
+reth-primitives = { package = "reth-ethereum-primitives", git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-tasks = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-storage-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-metrics = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.10.0", default-features = false }
+reth-primitives-traits = { version = "0.8.2", default-features = false }
+
+secp256k1 = { version = "0.30", features = [ "global-context", "recovery" ] }
+
+ethers-core = "2.0.14"
+tokio = { version = "1.44.2", features = ["full"] }
+futures-core = "0.3.31"
+async-trait = "0.1.88"
+
+# CLI & Error Handling
+clap = { version = "4.5.35", features = ["derive"] }
+anyhow = "1.0.97" # Keep error handling
+
+# Logging
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter", "fmt"] }
+
+# Utilities
+hex = "0.4.3"
+rand = "0.9.0"
+futures-util = "0.3.31"
+enr = "0.13"
+# Base32 entry hashes of the published peer lists (discovery.rs); the version reth-dns-discovery already uses.
+data-encoding = "2.8.0"
+dashmap = "6.1.0"
+alloy-consensus = { version = "2.5.0", features = ["secp256k1"] }
+alloy-primitives = "=1.6.1"
+# Match the Reth release lockfile (0.9.9 changed HashBuilder layout).
+alloy-trie = "=0.9.8"
+config = "0.15.11"
+serde = { version = "1.0.219", features = ["derive"] }
+tracing-appender = "0.2.3"
+num-format = "0.4.4"
+sqlx = { version = "0.8.4", features = [ "runtime-tokio-rustls", "postgres", "sqlite", "macros", "chrono" ] }
+axum = { version = "0.7", features = ["ws"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde_json = "1.0"
+alloy-eips = "2.5.0"
+# EIP-7928 block access lists; versions match the Reth release lockfile.
+alloy-eip7928 = { version = "=0.4.11", features = ["rlp"] }
+alloy-rlp = "0.3"
+# Sync-committee light-client verification (consensus only; the Helios
+# execution layer is not used).
+helios-consensus-core = { git = "https://github.com/a16z/helios", tag = "0.12.1" }
+# Same version helios-consensus-core uses; needed to hash beacon headers.
+tree_hash = "=0.10.0"
+# Local execution for eth_call / eth_estimateGas / eth_createAccessList.
+# The optional_* features let calls skip checks the way node RPCs do.
+revm = { version = "=43.0.3", default-features = false, features = [
+    "std",
+    "secp256k1",
+    "portable",
+    "c-kzg",
+    "blst",
+    "optional_balance_check",
+    "optional_no_base_fee",
+    "optional_eip3607",
+] }
+alloy-genesis = "2.5.0"
+# socks: outbound requests through the local Tor client. http2: lookups
+# share one connection.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "socks", "http2"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+[dev-dependencies]
+# Paused, auto-advancing time for timing tests (same crate, test-only feature).
+tokio = { version = "1.44.2", features = ["full", "test-util"] }
+
+# Debug and test builds: every dependency is optimized (reth, revm, sqlx and
+# SQLite's C code, the pure-Rust BLS used by the light client, RLP and trie
+# code); only this crate stays unoptimized, so rebuilds after an edit stay
+# fast. The first build takes longer; later ones reuse the optimized
+# dependencies. Line tables only: backtraces keep file and line, while
+# binaries shrink and link much faster.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+# The crypto crates at opt-level 3, as before (the relay cache test alone
+# recovers 16k signatures).
+[profile.dev.package.secp256k1-sys]
+opt-level = 3
+[profile.dev.package.k256]
+opt-level = 3
+[profile.dev.package.blst]
+opt-level = 3
+[profile.dev.package.c-kzg]
+opt-level = 3
+[profile.dev.package.keccak]
+opt-level = 3
+[profile.dev.package.sha3]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.tiny-keccak]
+opt-level = 3
+
+[patch.crates-io]
+reth-codecs = { git = "https://github.com/paradigmxyz/reth-core", rev = "275ce4cf5befeb9f1e8acd935ff2882d2d25fc61" }
+reth-codecs-derive = { git = "https://github.com/paradigmxyz/reth-core", rev = "275ce4cf5befeb9f1e8acd935ff2882d2d25fc61" }
+reth-primitives-traits = { git = "https://github.com/paradigmxyz/reth-core", rev = "275ce4cf5befeb9f1e8acd935ff2882d2d25fc61" }
+reth-zstd-compressors = { git = "https://github.com/paradigmxyz/reth-core", rev = "275ce4cf5befeb9f1e8acd935ff2882d2d25fc61" }
+
+[patch."https://github.com/alloy-rs/evm2"]
+evm2 = { git = "https://github.com/DaniPopes/evm2", rev = "592bf18c4e22fff54ac9b4db606c4ee276e345cb" }
