@@ -118,10 +118,22 @@ source/
 
 ### 5.1 Prebuilt releases
 
-Installers for Windows x86_64 and Linux x86_64 are on this repository's Releases page. The full installer needs no build:
-it bundles Python 3.12 with every package, Ollama and both models, Prompt Guard 2, Tor, Node, the Cedar CLI and cvc5.
-The installers are not code-signed; check each against its `.sha256`. After installing, `iceberg --doctor` checks every
-installed file and `iceberg --smoke status '{}'` boots the engine.
+Installers for Windows x86_64 and Linux x86_64 are on this repository's
+[Releases page](https://github.com/iceberg-titanic/5624_endterm_submission/releases), built by `cargo xtask` (5.5). The
+full installer needs no build: it bundles Python 3.12 with every package, Ollama and both models, Prompt Guard 2, Tor,
+Node, the Cedar CLI and cvc5. GitHub limits a release file to 2 GiB, so each installer is uploaded in parts of 1.9 GB;
+download every file of your platform into one folder.
+
+| | Windows x86_64 | Linux x86_64 |
+|---|---|---|
+| Files | `Iceberg-0.2.0-windows-x86_64-full.exe` + `…-full-1.bin`, `-2.bin`, … | `Iceberg-0.2.0-linux-x86_64-full.tar.xz.001`, `.002`, … |
+| Check | compare `Get-FileHash <file>` with `Iceberg-0.2.0-windows-x86_64-full.sha256` | `sha256sum -c Iceberg-0.2.0-linux-x86_64-full.sha256` |
+| Install | run the `.exe` (it reads the `.bin` files beside it). The installer is not code-signed: on the SmartScreen prompt choose **More info → Run anyway**. Installs for the current user, no admin | `cat Iceberg-*.tar.xz.0* > iceberg.tar.xz`, `tar -xJf iceberg.tar.xz`, `./Iceberg/install.sh` (copies to `~/.local/share/iceberg-app` and adds a menu entry) |
+| Program | `%LOCALAPPDATA%\Programs\Iceberg\bin\iceberg.exe` | `~/.local/share/iceberg-app/bin/iceberg` |
+| Data folder | `%LOCALAPPDATA%\Iceberg` | `~/.local/share/iceberg` |
+
+After installing, `iceberg --doctor` checks every installed file against its hash and `iceberg --smoke status '{}'` boots
+the engine. The only thing to add yourself is a Gmail `credentials.json` (5.4).
 
 ### 5.2 Dependencies (building from source)
 
